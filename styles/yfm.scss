@@ -7,7 +7,6 @@
     font-family: var(--g-text-body-font-family);
     color: var(--g-color-text-primary);
 
-<<<<<<< HEAD
     @include add-specificity(&) {
         code,
         kbd,
@@ -15,13 +14,6 @@
             font-family: var(--g-font-family-monospace);
             color: var(--g-color-text-primary);
         }
-=======
-    code,
-    kbd,
-    pre {
-        font-family: var(--g-text-code-font-family);
-        color: var(--g-color-text-primary);
->>>>>>> dfa04afb (chore: remove --g-text-accent-font-weight key (#1519))
     }
 
     @include add-specificity(&) {
