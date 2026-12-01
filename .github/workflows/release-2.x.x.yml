@@ -7,11 +7,14 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: gravity-ui/release-action@v1
+      - uses: gravity-ui/release-action@v2
         with:
           github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
-          npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
-          node-version: 20
+          node-version: 24
           npm-dist-tag: untagged
           default-branch: version-2.x.x
