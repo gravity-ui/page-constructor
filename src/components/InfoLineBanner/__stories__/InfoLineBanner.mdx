@@ -9,6 +9,11 @@ import * as InfoLineBannerStories from './InfoLineBanner.stories.tsx';
 
 ## InfoLineBanner
 
+The `Backgrounds` story shows the contrast, brand and custom backgrounds together.
+It supplies the design's blue brand token locally; the component uses the host theme's
+`--g-color-base-brand`. The purple background is passed through `backgroundColor`.
+The `WithIcon` story shows the default icon before the text.
+
 The entire strip is a link. The close button hides the current banner instance. Pass
 `showCloseButton={false}` to hide the close button and keep the strip visible.
 `mobileText` can shorten the message on narrow screens. Colour, prefix marker and suffix
