@@ -67,6 +67,13 @@ $block: '.#{$ns}FoldableListBlockItem';
         @include text-size(body-2);
 
         margin-top: $indentXXS;
+
+        @include add-specificity(&) {
+            .yfm-anchor,
+            .yfm-clipboard-anchor {
+                margin-left: 0;
+            }
+        }
     }
 
     &__button {

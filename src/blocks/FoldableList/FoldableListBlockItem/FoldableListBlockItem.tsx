@@ -1,3 +1,5 @@
+import * as React from 'react';
+
 import {useActionHandlers} from '@gravity-ui/uikit';
 
 import {Foldable, ToggleArrow, YFMWrapper} from '../../../components';
@@ -8,6 +10,38 @@ import {block} from '../../../utils';
 import './FoldableListBlockItem.scss';
 
 const b = block('FoldableListBlockItem');
+
+const handleContentClick = async (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
+
+    const anchor = event.target.closest<HTMLButtonElement>('button.yfm-clipboard-anchor');
+    const href = anchor?.dataset.href;
+
+    if (!anchor || !href || !event.currentTarget.contains(anchor)) {
+        return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const url = new URL(href, window.location.href).href;
+
+    try {
+        await navigator.clipboard.writeText(url);
+    } catch {
+        const textarea = document.createElement('textarea');
+        textarea.value = url;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        textarea.remove();
+        anchor.focus({preventScroll: true});
+    }
+};
 
 export const FoldableListBlockItem = ({
     title: itemTitle,
@@ -48,7 +82,11 @@ export const FoldableListBlockItem = ({
                 </YFMWrapper>
             </button>
             <Foldable isOpened={isOpened}>
-                <div className={b('text')} aria-hidden={!isOpened}>
+                <div
+                    className={b('text')}
+                    aria-hidden={!isOpened}
+                    onClickCapture={handleContentClick}
+                >
                     <YFMWrapper
                         content={itemText}
                         modifiers={{
