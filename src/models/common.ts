@@ -43,6 +43,7 @@ export enum DefaultEventNames {
     BackLink = 'back-link-click',
     Breadcrumb = 'breadcrumb-click',
     VideoPreview = 'video-preview-click',
+    InfoLineBannerClose = 'info-line-banner-close-click',
 }
 
 export type AnalyticsCounters = {

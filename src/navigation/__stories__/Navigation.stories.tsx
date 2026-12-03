@@ -21,9 +21,21 @@ export const DefaultNavigation = DefaultTemplate.bind({});
 export const NavigationWithBorder = DefaultTemplate.bind({});
 export const NavigationWithCustomItems = DefaultTemplate.bind({});
 export const NavigationWithCustomMobileHeaderItems = DefaultTemplate.bind({});
+export const NavigationWithInfoLineBanner = DefaultTemplate.bind({});
 
 DefaultNavigation.args = {
     navigation: data.navigation as NavigationData,
+};
+
+NavigationWithInfoLineBanner.args = {
+    navigation: {
+        ...data.navigation,
+        infoLineBanner: {
+            text: 'Открыта регистрация на конференцию Yandex AI Studio Series.',
+            mobileText: 'Открыта регистрация на конференцию Yandex AI Studio Series.',
+            url: 'https://example.com/conference',
+        },
+    } as NavigationData,
 };
 
 NavigationWithBorder.args = {
