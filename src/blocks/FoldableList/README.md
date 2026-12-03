@@ -67,9 +67,11 @@ Renders a two-column block: a content panel on the left (title, text, links, but
 
 ### Headings inside expanded items
 
-Markdown headings in an item's `text` have anchor buttons that appear on hover or keyboard focus. Click `#` to copy the heading's URL. Copying is handled by the block itself.
+Markdown headings in an item's `text` have anchor buttons that appear on hover or keyboard focus. Click `#` to copy the heading's URL and see a `Copied` confirmation. Copying is handled by the block itself.
 
 Use a custom ID, for example `### Installation {#foldable-installation}`, to link to a heading via `#foldable-installation`. Keep heading IDs unique within the page.
+
+Opening a URL with a heading's hash automatically expands its item and scrolls to the heading after the opening animation. Hash changes on the current page work the same way.
 
 ### Common properties
 

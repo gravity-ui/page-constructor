@@ -69,11 +69,24 @@ $block: '.#{$ns}FoldableListBlockItem';
         margin-top: $indentXXS;
 
         @include add-specificity(&) {
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                scroll-margin-top: calc(var(--header-height, 0px) + #{$indentS});
+            }
+
             .yfm-anchor,
             .yfm-clipboard-anchor {
                 margin-left: 0;
             }
         }
+    }
+
+    &__copied-message {
+        padding: $indentXXXS $indentXXS;
     }
 
     &__button {
