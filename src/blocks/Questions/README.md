@@ -65,6 +65,12 @@ Renders an FAQ block: a left content panel (title, text, links, buttons) and a l
 | `link`             | `LinkProps`        | —        | Link rendered below the answer.                                                         |
 | `listStyle`        | `'dash' \| 'disk'` | `'dash'` | Marker style for lists inside the answer.                                               |
 
+### Headings inside answers
+
+Markdown headings in an item's `text` have anchor links that appear on hover or keyboard focus. Use a custom ID, for example `### Installation {#faq-installation}`, to link to a heading via `#faq-installation`. Keep heading IDs unique within the page.
+
+Click the heading's `#` button to copy its URL. This requires the YFM client script: add `import '@diplodoc/transform/dist/js/yfm';` once in your application's browser entry point. Storybook loads this script in its preview configuration.
+
 ### Common properties
 
 Inherits common block properties: `anchor`, `visible`, `indent` (`{top?, bottom?}`), `qa`, `className`, `animated`, `theme` (`'light' | 'dark'`), `when`, `context`. See the root README for details.
