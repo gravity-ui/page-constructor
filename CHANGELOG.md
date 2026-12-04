@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.26.0](https://github.com/gravity-ui/page-constructor/compare/v8.25.1...v8.26.0) (2026-12-04)
+
+
+### Features
+
+* add anchor to titles into faq ([#1564](https://github.com/gravity-ui/page-constructor/issues/1564)) ([b0ca07a](https://github.com/gravity-ui/page-constructor/commit/b0ca07a98e128d58a7bd964c091fecd9bd6d71e0))
+
 ## [8.25.1](https://github.com/gravity-ui/page-constructor/compare/v8.25.0...v8.25.1) (2026-11-25)
 
 
