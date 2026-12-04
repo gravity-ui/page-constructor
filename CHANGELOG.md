@@ -5,7 +5,7 @@
 
 ### Features
 
-* add anchor to titles into faq ([#1564](https://github.com/gravity-ui/page-constructor/issues/1564)) ([#1568](https://github.com/gravity-ui/page-constructor/issues/1568)) ([75fe60b](https://github.com/gravity-ui/page-constructor/commit/75fe60b50c64cfd867f630fc9ce062a30dfe6dd2))
+* add anchor to titles into foldable block ([#1564](https://github.com/gravity-ui/page-constructor/issues/1564)) ([#1568](https://github.com/gravity-ui/page-constructor/issues/1568)) ([75fe60b](https://github.com/gravity-ui/page-constructor/commit/75fe60b50c64cfd867f630fc9ce062a30dfe6dd2))
 
 ## [9.0.0](https://github.com/gravity-ui/page-constructor/compare/v8.25.1...v9.0.0) (2026-11-27)
 
