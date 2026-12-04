@@ -60,6 +60,11 @@ const config: PlaywrightTestConfig = {
         ctCacheDir: process.env.IS_DOCKER ? '.cache-docker' : '.cache',
         ctViteConfig: {
             publicDir: pathFromRoot('.storybook/public'),
+            build: {
+                commonjsOptions: {
+                    ignore: ['highlight.js'],
+                },
+            },
             json: {
                 stringify: true,
             },

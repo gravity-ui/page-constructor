@@ -63,6 +63,14 @@ $block: '.#{$ns}FoldableListBlockItem';
         }
     }
 
+    .#{$ns}foldable-block {
+        margin-left: -$indentSM;
+
+        &__content-container {
+            padding-left: $indentSM;
+        }
+    }
+
     &__text {
         @include text-size(body-2);
 
@@ -76,11 +84,6 @@ $block: '.#{$ns}FoldableListBlockItem';
             h5,
             h6 {
                 scroll-margin-top: calc(var(--header-height, 0px) + #{$indentS});
-            }
-
-            .yfm-anchor,
-            .yfm-clipboard-anchor {
-                margin-left: 0;
             }
         }
     }
