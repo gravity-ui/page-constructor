@@ -1,11 +1,24 @@
 import {test} from '../../../../playwright/core/index';
 
-import {Default, TextWithListBullet, TextWithListDash, WithContentList} from './helpers';
+import {
+    Default,
+    TextWithListBullet,
+    TextWithListDash,
+    WithContentList,
+    WithHeadings,
+} from './helpers';
 
 test.describe('FoldableList', () => {
     test('render stories <Default>', async ({mount, expectScreenshot, defaultDelay}) => {
         await mount(<Default />);
         await defaultDelay();
+        await expectScreenshot({skipTheme: 'dark'});
+    });
+
+    test('render stories <WithHeadings>', async ({page, mount, expectScreenshot, defaultDelay}) => {
+        await mount(<WithHeadings />);
+        await defaultDelay();
+        await page.locator('#getting-started').hover();
         await expectScreenshot({skipTheme: 'dark'});
     });
 
