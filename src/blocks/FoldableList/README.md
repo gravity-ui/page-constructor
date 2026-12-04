@@ -67,7 +67,7 @@ Renders a two-column block: a content panel on the left (title, text, links, but
 
 ### Headings inside expanded items
 
-Markdown headings in an item's `text` have anchor buttons that appear on hover or keyboard focus. Click `#` to copy the heading's URL and see a `Copied` confirmation. Copying is handled by the block itself.
+Markdown headings in an item's `text` have anchor buttons that appear on hover or keyboard focus. Copying the heading's URL and showing a confirmation follow the application's shared YFM integration, just like in Content.
 
 Use a custom ID, for example `### Installation {#foldable-installation}`, to link to a heading via `#foldable-installation`. Keep heading IDs unique within the page.
 

@@ -88,10 +88,6 @@ $block: '.#{$ns}FoldableListBlockItem';
         }
     }
 
-    &__copied-message {
-        padding: $indentXXXS $indentXXS;
-    }
-
     &__button {
         @include reset-button-style();
 
