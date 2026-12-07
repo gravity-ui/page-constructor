@@ -34,14 +34,15 @@ The following components in the src/components directory have Storybook stories:
 20. **Media**: Handles various media types. ✅ [Usage documented](usage/media.md)
 21. **MetaInfo**: Displays metadata information. ✅ [Usage documented](usage/metaInfo.md)
 22. **OverflowScroller**: Creates scrollable containers for overflowing content. ✅ [Usage documented](usage/overflowScroller.md)
-23. **ReactPlayer**: Wraps the react-player library for video playback. ✅ [Usage documented](usage/reactPlayer.md)
-24. **Table**: Renders table components. ✅ [Usage documented](usage/table.md)
-25. **Title**: Displays styled title elements. ✅ [Usage documented](usage/title.md)
-26. **ToggleArrow**: Provides toggle functionality with arrow indicators. ✅ [Usage documented](usage/toggleArrow.md)
-27. **UnpublishedLabel**: Displays a label for unpublished content. ✅ [Usage documented](usage/unpublishedLabel.md)
-28. **VideoBlock**: Handles video content display. ✅ [Usage documented](usage/videoBlock.md)
-29. **YandexForm**: Integrates with Yandex Forms. ✅ [Usage documented](usage/yandexForm.md)
-30. **YFMWrapper**: Renders Yandex Flavored Markdown content. ✅ [Usage documented](usage/yfmWrapper.md)
+23. **PromoBanner**: Responsive L/M/S promotional component (`Components/Banners/PromoBanner`). ✅ [Usage documented](usage/promoBanner.md)
+24. **ReactPlayer**: Wraps the react-player library for video playback. ✅ [Usage documented](usage/reactPlayer.md)
+25. **Table**: Renders table components. ✅ [Usage documented](usage/table.md)
+26. **Title**: Displays styled title elements. ✅ [Usage documented](usage/title.md)
+27. **ToggleArrow**: Provides toggle functionality with arrow indicators. ✅ [Usage documented](usage/toggleArrow.md)
+28. **UnpublishedLabel**: Displays a label for unpublished content. ✅ [Usage documented](usage/unpublishedLabel.md)
+29. **VideoBlock**: Handles video content display. ✅ [Usage documented](usage/videoBlock.md)
+30. **YandexForm**: Integrates with Yandex Forms. ✅ [Usage documented](usage/yandexForm.md)
+31. **YFMWrapper**: Renders Yandex Flavored Markdown content. ✅ [Usage documented](usage/yfmWrapper.md)
 
 ### Blocks
 

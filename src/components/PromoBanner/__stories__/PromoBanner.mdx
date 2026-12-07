@@ -1,0 +1,50 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as PromoBannerStories from './PromoBanner.stories.tsx';
+
+<Meta of={PromoBannerStories} />
+
+<StoryTemplate>
+
+## PromoBanner
+
+Responsive promotional banner with independent banner and content sizes.
+
+### Props
+
+| Prop                       | Description                                                                                                                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`, `description`     | HTML produced by YFM: inline markup for the title and optional block markup for the description.                                                                                                |
+| `size`                     | `l` (default) or `m`. L uses two columns; M uses a square image, text, and side actions on desktop. Desktop height limits: 208–472 px for L, 108–332 px for M; overflow is clipped.             |
+| `contentSize`              | `xl`, `l` (default), `m`, or `s`. Controls typography and text spacing. In L also sets the default button size.                                                                                 |
+| `image`                    | `{src, position?, hasPadding?, hasRadius?}`. Sources support URLs, responsive images, and themed values. Required for L; M also accepts `false`. Per-device `hide` is not supported.            |
+| `variant`                  | `base` (default), `contrast`, `brand`, `outline`, or `custom`. Base/outline follow the page theme, contrast uses the opposite palette, and brand uses brand color tokens.                       |
+| `background`               | Required only for `custom`: `{color, textColor?}`, with strings or `{light, dark}` values. Text and buttons follow the page theme unless overridden; `textColor` does not change button themes. |
+| `buttons`                  | Up to two actions, each supporting `size` and `theme` overrides. Default: `xl` for M banners; L banners use `l` with content S and `xl` otherwise.                                              |
+| `style`, `className`, `qa` | Wrapper styles, class, and QA marker.                                                                                                                                                           |
+
+`image.position` defaults to `default`: right for L and left for M on desktop, above content on narrower screens. `reverse` swaps sides. `hasPadding` and `hasRadius` default to `true`; disabling radius also removes image padding. For M below 1081 px, the image stays 104×104 px with a 32 px outer inset. Disabling padding does not change its radius there; `hasRadius={false}` makes it square.
+
+```tsx
+<PromoBanner
+    title="A new chapter"
+    image={{src: '/story-assets/img_8-12_light.png'}}
+    variant="custom"
+    background={{color: '#382345', textColor: '#fff'}}
+    buttons={[{text: 'Learn more', url: '/details', theme: 'normal-contrast'}]}
+/>
+```
+
+### CSS variables
+
+Set these on the banner or an ancestor.
+
+| Variable                                                                                      | Purpose                                                                                                             |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `--pc-promo-banner-padding`                                                                   | Outer spacing; accepts CSS padding shorthand. Default: `48px`, or `48px 24px` below 577 px. Use `0px` to remove it. |
+| `--pc-border-radius`                                                                          | Banner radius (default `24px`). Image radius is `calc(var(--pc-border-radius) - var(--pc-image-padding))`.          |
+| `--pc-image-padding`                                                                          | Image inset when padding is enabled (default `4px`).                                                                |
+| `--g-text-display-font-family`, `--g-text-display-font-weight`, `--g-text-header-font-weight` | Title font from the UIKit theme (defaults: Inter 600). Content size S uses the header weight token.                 |
+
+</StoryTemplate>

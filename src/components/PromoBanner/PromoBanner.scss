@@ -1,0 +1,364 @@
+@import '../../../styles/mixins.scss';
+@import '../../../styles/variables.scss';
+
+$block: '.#{$ns}promo-banner';
+
+#{$block} {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--pc-promo-banner-padding, #{$indentL});
+
+    &__card {
+        box-sizing: border-box;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 208px;
+        max-height: 472px;
+        overflow: hidden;
+        border-radius: var(--pc-border-radius);
+    }
+
+    &_background_base#{&}_text-theme_dark {
+        --g-color-text-light-primary: var(--g-color-private-white-1000-solid);
+        --g-color-text-dark-primary: var(--g-color-private-black-1000-solid);
+        --g-color-base-contrast-light: var(--g-color-private-white-1000-solid);
+
+        #{$block}__card {
+            background-color: var(--g-color-private-black-1000-solid);
+        }
+    }
+
+    &_background_base &__card {
+        background-color: #e7ebf4;
+    }
+
+    &_background_contrast &__card {
+        background-color: var(--g-color-base-contrast);
+    }
+
+    &_background_brand &__card {
+        background-color: var(--g-color-base-brand);
+    }
+
+    &_background_outline &__card {
+        background-color: var(--g-color-base-background);
+        box-shadow: inset 0 0 0 1px var(--g-color-line-generic);
+    }
+
+    &__content,
+    &__media {
+        box-sizing: border-box;
+        flex: 1 1 50%;
+        min-width: 0;
+    }
+
+    &__content {
+        --g-color-text-primary: currentColor;
+        --pc-text-header-color: currentColor;
+
+        display: flex;
+        flex-direction: column;
+        padding: $indentXL;
+        overflow-wrap: anywhere;
+
+        .pc-title-item {
+            @include text-size(display-2);
+
+            font-family: var(--g-text-display-font-family);
+            font-weight: var(--g-text-display-font-weight);
+            letter-spacing: normal;
+
+            .yfm {
+                font-family: inherit;
+                font-weight: inherit;
+            }
+        }
+
+        .pc-content__text .yfm {
+            display: block;
+            font-family: var(--g-text-body-font-family);
+            font-weight: var(--g-text-body-font-weight);
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        .pc-content__buttons {
+            align-items: center;
+            row-gap: $indentXXS;
+        }
+    }
+
+    &_brand-colors &__button_secondary {
+        --g-button-text-color: var(--g-color-text-brand-contrast);
+        --g-button-text-color-hover: var(--g-color-text-brand-contrast);
+        --g-button-border-color: color-mix(
+            in sRGB,
+            var(--g-color-text-brand-contrast) 50%,
+            transparent
+        );
+        --g-button-background-color-hover: color-mix(
+            in sRGB,
+            var(--g-color-text-brand-contrast) 10%,
+            transparent
+        );
+    }
+
+    &_text-theme_light &__button_secondary {
+        --g-button-text-color: var(--g-color-text-dark-primary);
+        --g-button-text-color-hover: var(--g-color-text-dark-primary);
+        --g-button-background-color-hover: var(--g-color-base-contrast-dark-simple-hover);
+        --g-button-focus-outline-color: var(--g-color-text-dark-primary);
+    }
+
+    &_background_contrast#{&}_text-theme_light &__button_secondary {
+        --g-button-border-color: color-mix(
+            in sRGB,
+            var(--g-color-text-dark-primary) 12%,
+            transparent
+        );
+    }
+
+    &_brand-colors &__button_primary {
+        --g-button-background-color: var(--g-color-private-white-1000-solid);
+        --g-button-background-color-hover: var(--g-color-base-contrast-light-hover);
+        --g-button-text-color: var(--g-color-private-black-1000-solid);
+        --g-button-text-color-hover: var(--g-color-private-black-1000-solid);
+    }
+
+    &__media {
+        position: relative;
+        overflow: hidden;
+
+        &:not(#{$block}__media_padding) {
+            --pc-image-padding: 0px;
+        }
+    }
+
+    &__media picture {
+        position: absolute;
+        inset: var(--pc-image-padding);
+        display: block;
+        overflow: hidden;
+        border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &_image-position_default &__media_no-inner-radius picture {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    &_image-position_reverse &__media {
+        order: -1;
+    }
+
+    &_image-position_reverse &__media_no-inner-radius picture {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    &_text-theme_dark &__card {
+        color: var(--g-color-text-light-primary);
+    }
+
+    &_brand-colors &__card {
+        color: var(--g-color-text-brand-contrast);
+    }
+
+    &_text-theme_dark &__content .pc-content__text a,
+    &_brand-colors &__content .pc-content__text a {
+        color: inherit;
+        text-decoration: underline;
+    }
+
+    &_text-theme_light &__card {
+        color: var(--g-color-text-dark-primary);
+    }
+
+    &_content-size_xl &__content .pc-title-item {
+        @include text-size(display-4);
+    }
+
+    &_content-size_m &__content .pc-title-item {
+        @include text-size(display-1);
+    }
+
+    &_content-size_s {
+        #{$block}__content {
+            .pc-title-item {
+                @include text-size(header-1);
+
+                font-weight: var(--g-text-header-font-weight);
+                letter-spacing: 0.1px;
+            }
+
+            .pc-content__text .yfm {
+                @include text-size(body-2);
+            }
+        }
+    }
+
+    &_size_m {
+        #{$block}__card {
+            min-height: 108px;
+            max-height: 332px;
+        }
+
+        #{$block}__media {
+            flex: none;
+            width: var(--pc-promo-banner-card-height, 108px);
+            max-width: 332px;
+        }
+
+        #{$block}__content {
+            flex: 1;
+            justify-content: safe center;
+            padding: $indentM;
+
+            > .pc-content {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                column-gap: $indentXXL;
+
+                &:has(.pc-content__buttons) {
+                    grid-template-columns: minmax(0, 1fr) max-content;
+                }
+            }
+
+            .pc-content__title,
+            .pc-content__text {
+                grid-column: 1;
+            }
+
+            .pc-content:not(:has(.pc-content__text)) .pc-content__title {
+                grid-row: 1 / 3;
+                align-self: center;
+            }
+
+            .pc-content__buttons {
+                grid-column: 2;
+                grid-row: 1 / 3;
+                align-self: center;
+                margin-top: 0;
+            }
+        }
+
+        &:not(#{$block}_has-media) #{$block}__content > .pc-content {
+            column-gap: $indent4XL;
+        }
+
+        &#{$block}_image-position_default #{$block}__media {
+            order: -1;
+        }
+
+        &#{$block}_image-position_reverse #{$block}__media {
+            order: 1;
+        }
+
+        &#{$block}_image-position_default #{$block}__media_no-inner-radius picture {
+            border-radius: var(--pc-border-radius) 0 0 var(--pc-border-radius);
+        }
+
+        &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
+            border-radius: 0 var(--pc-border-radius) var(--pc-border-radius) 0;
+        }
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
+        #{$block}__card {
+            flex-direction: column;
+            max-height: none;
+        }
+
+        &#{$block}_image-position_default #{$block}__media {
+            order: -1;
+        }
+
+        &#{$block}_image-position_reverse #{$block}__media {
+            order: 1;
+        }
+
+        #{$block}__content {
+            align-items: flex-start;
+            padding: $indentM;
+        }
+
+        #{$block}__media {
+            flex: none;
+            width: 100%;
+            height: 344px;
+        }
+
+        &#{$block}_image-position_default {
+            #{$block}__media_no-inner-radius picture {
+                border-top-left-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+                border-bottom-right-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+        }
+
+        &#{$block}_image-position_reverse {
+            #{$block}__media_no-inner-radius picture {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+                border-top-left-radius: 0;
+            }
+        }
+
+        &_size_m {
+            #{$block}__media {
+                --pc-image-padding: inherit;
+
+                width: 104px;
+                height: 104px;
+                margin: $indentM $indentM 0;
+
+                picture {
+                    inset: 0;
+                    border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+                }
+            }
+
+            #{$block}__content {
+                justify-content: flex-start;
+                width: 100%;
+
+                > .pc-content {
+                    display: flex;
+                }
+
+                .pc-content__buttons {
+                    align-self: flex-start;
+                    margin-top: $indentM;
+                }
+            }
+
+            &#{$block}_image-position_reverse #{$block}__media {
+                margin-top: 0;
+                margin-bottom: $indentM;
+            }
+
+            &#{$block}_image-position_default #{$block}__media_no-inner-radius picture,
+            &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
+                border-radius: 0;
+            }
+        }
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
+        padding: var(--pc-promo-banner-padding, #{$indentL} #{$indentSM});
+
+        &:not(#{$block}_size_m) #{$block}__media {
+            height: 184px;
+        }
+    }
+}

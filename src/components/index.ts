@@ -32,6 +32,7 @@ export {default as Media} from './Media/Media';
 export {default as MetaInfo} from './MetaInfo/MetaInfo';
 export {default as OutsideClick} from './OutsideClick/OutsideClick';
 export {default as OverflowScroller} from './OverflowScroller/OverflowScroller';
+export {default as PromoBanner} from './PromoBanner/PromoBanner';
 export {default as ReactPlayer} from './ReactPlayer/ReactPlayer';
 export {default as RouterLink} from './RouterLink/RouterLink';
 export {default as Table} from './Table/Table';

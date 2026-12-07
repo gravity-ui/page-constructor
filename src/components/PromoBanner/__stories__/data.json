@@ -1,0 +1,68 @@
+{
+  "large": {
+    "size": "l",
+    "title": "Tell a story and build a narrative",
+    "description": "We are all storytellers. Stories are a powerful way to communicate ideas and share information. The right story can lead to a better [understanding](https://example.com/understanding) of a situation, make us laugh, or even inspire us to do something in the future.",
+    "image": {
+      "src": {
+        "light": {
+          "desktop": "/story-assets/img_8-12_light.png",
+          "tablet": "/story-assets/img_6-12_light.png",
+          "mobile": "/story-assets/img-mini_4-12_light.png"
+        },
+        "dark": {
+          "desktop": "/story-assets/img_8-12_dark.png",
+          "tablet": "/story-assets/img-mini_6-12_dark.png",
+          "mobile": "/story-assets/img-mini_4-12_dark.png"
+        }
+      }
+    },
+    "buttons": [
+      {
+        "text": "Learn more",
+        "url": "https://example.com"
+      },
+      {
+        "text": "Learn more",
+        "url": "https://example.com/details"
+      }
+    ]
+  },
+  "medium": {
+    "size": "m",
+    "title": "Tell a story and build a narrative",
+    "description": "We are all storytellers. Stories are a powerful way to communicate ideas and share information. The right story can lead to a better [understanding](https://example.com/understanding) of a situation, make us laugh, or even inspire us to do something in the future.",
+    "image": {
+      "src": "/story-assets/img_8-12_light.png"
+    },
+    "buttons": [
+      {
+        "text": "Learn more",
+        "url": "https://example.com"
+      },
+      {
+        "text": "Learn more",
+        "url": "https://example.com/details"
+      }
+    ]
+  },
+  "small": {
+    "size": "l",
+    "contentSize": "s",
+    "title": "Tell a story and build a narrative",
+    "description": "We are all storytellers. Stories are a powerful way to communicate ideas and share information. The right story can lead to a better [understanding](https://example.com/understanding) of a situation, make us laugh, or even inspire us to do something in the future.",
+    "image": {
+      "src": "/story-assets/img_8-12_light.png"
+    },
+    "buttons": [
+      {
+        "text": "Learn more",
+        "url": "https://example.com"
+      },
+      {
+        "text": "Learn more",
+        "url": "https://example.com/details"
+      }
+    ]
+  }
+}
