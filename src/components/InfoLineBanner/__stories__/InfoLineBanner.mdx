@@ -16,8 +16,10 @@ The `WithIcon` story shows the default icon before the text.
 
 The entire strip is a link. The close button hides the current banner instance. Pass
 `showCloseButton={false}` to hide the close button and keep the strip visible.
-`mobileText` can shorten the message on narrow screens. Colour, prefix marker and suffix
-are independently configurable through props. Use `prefix={{type: 'icon', icon: customIcon}}`
+`mobileText` can shorten the message on narrow screens. The `variant` prop selects
+`contrast` or `brand` token backgrounds; `backgroundColor` and `textColor` are available
+only with `variant="custom"`. Prefix marker and suffix are configurable through props. Use
+`prefix={{type: 'icon', icon: customIcon}}`
 or `suffix={{type: 'icon', icon: customIcon}}` to replace the default icons. Use
 `suffix={{type: 'text', text: 'Details'}}` to display custom link text instead.
 Square and rounded prefix labels are hidden on mobile; an icon prefix stays visible.

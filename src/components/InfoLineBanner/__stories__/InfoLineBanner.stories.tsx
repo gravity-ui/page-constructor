@@ -14,11 +14,21 @@ export default {
 
 const BackgroundsTemplate: StoryFn<InfoLineBannerProps> = (args) => (
     <div style={{display: 'grid', gap: 16}}>
-        <InfoLineBanner {...args} colour="contrast" backgroundColor={undefined} />
+        <InfoLineBanner
+            {...args}
+            variant="contrast"
+            backgroundColor={undefined}
+            textColor={undefined}
+        />
         <div style={{'--g-color-base-brand': '#2a9fff'} as React.CSSProperties}>
-            <InfoLineBanner {...args} colour="brand" backgroundColor={undefined} />
+            <InfoLineBanner
+                {...args}
+                variant="brand"
+                backgroundColor={undefined}
+                textColor={undefined}
+            />
         </div>
-        <InfoLineBanner {...args} colour="custom" backgroundColor="#a171f2" />
+        <InfoLineBanner {...args} variant="custom" backgroundColor="#a171f2" />
     </div>
 );
 const Template: StoryFn<InfoLineBannerProps> = (args) => <InfoLineBanner {...args} />;

@@ -10,11 +10,11 @@ $block: '.#{$ns}info-line-banner';
     min-height: 40px;
     color: var(--g-color-text-light-primary);
 
-    &_colour_contrast {
+    &_variant_contrast {
         background-color: var(--pc-color-base-contrast);
     }
 
-    &_colour_brand {
+    &_variant_brand {
         background-color: var(--g-color-base-brand);
     }
 

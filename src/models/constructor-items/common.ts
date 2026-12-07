@@ -252,14 +252,11 @@ export type InfoLineBannerSuffix =
     | {type: 'icon'; icon?: React.ReactNode}
     | {type: 'text'; text: string};
 
-export interface InfoLineBannerData extends AnalyticsEventsBase {
+interface InfoLineBannerBaseData extends AnalyticsEventsBase {
     text: string;
     mobileText?: string;
     url: string;
     target?: React.HTMLAttributeAnchorTarget;
-    colour?: 'contrast' | 'brand' | 'custom';
-    backgroundColor?: ThemeSupporting<string>;
-    textColor?: ThemeSupporting<string>;
     prefix?: InfoLineBannerPrefix;
     suffix?: InfoLineBannerSuffix;
     showCloseButton?: boolean;
@@ -267,11 +264,21 @@ export interface InfoLineBannerData extends AnalyticsEventsBase {
     className?: string;
 }
 
-export interface InfoLineBannerProps extends InfoLineBannerData {
+export type InfoLineBannerData = InfoLineBannerBaseData &
+    (
+        | {variant?: 'contrast' | 'brand'; backgroundColor?: never; textColor?: never}
+        | {
+              variant: 'custom';
+              backgroundColor?: ThemeSupporting<string>;
+              textColor?: ThemeSupporting<string>;
+          }
+    );
+
+export type InfoLineBannerProps = InfoLineBannerData & {
     qa?: string;
     onClick?: React.MouseEventHandler<HTMLAnchorElement>;
     onClose?: () => void;
-}
+};
 
 export interface CustomControlsOptions {
     type?: CustomControlsType;

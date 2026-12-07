@@ -20,7 +20,7 @@ export const InfoLineBanner = ({
     mobileText,
     url,
     target,
-    colour = 'contrast',
+    variant = 'contrast',
     backgroundColor,
     textColor,
     prefix,
@@ -61,12 +61,12 @@ export const InfoLineBanner = ({
     };
 
     const style: React.CSSProperties = {
-        backgroundColor: getThemedValue(backgroundColor, theme),
-        color: getThemedValue(textColor, theme),
+        backgroundColor: variant === 'custom' ? getThemedValue(backgroundColor, theme) : undefined,
+        color: variant === 'custom' ? getThemedValue(textColor, theme) : undefined,
     };
 
     return (
-        <div className={b({colour}, className)} style={style} data-qa={qa}>
+        <div className={b({variant}, className)} style={style} data-qa={qa}>
             <a
                 className={b('link')}
                 href={url}

@@ -1,7 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 
 import {AnalyticsContext} from '../../../context/analyticsContext';
-import {DefaultEventNames} from '../../../models';
+import {DefaultEventNames, InfoLineBannerProps} from '../../../models';
 import InfoLineBanner from '../InfoLineBanner';
 
 const props = {
@@ -79,7 +79,7 @@ describe('InfoLineBanner', () => {
         render(
             <InfoLineBanner
                 {...props}
-                colour="custom"
+                variant="custom"
                 backgroundColor="#a171f2"
                 textColor="#ffffff"
                 mobileText="Register now"
@@ -98,6 +98,22 @@ describe('InfoLineBanner', () => {
             backgroundColor: '#a171f2',
             color: '#ffffff',
         });
+    });
+
+    test.each(['contrast', 'brand'] as const)('uses token colors for the %s variant', (variant) => {
+        const invalidProps = {
+            ...props,
+            variant,
+            backgroundColor: '#a171f2',
+            textColor: '#ffffff',
+        } as unknown as InfoLineBannerProps;
+
+        render(<InfoLineBanner {...invalidProps} qa="info-line-banner" />);
+
+        const banner = screen.getByTestId('info-line-banner');
+        expect(banner).toHaveClass(`pc-info-line-banner_variant_${variant}`);
+        expect(banner.style.backgroundColor).toBe('');
+        expect(banner.style.color).toBe('');
     });
 
     test('accepts custom prefix and suffix icons', () => {

@@ -125,7 +125,7 @@ test.describe('InfoLineBanner', () => {
                 <InfoLineBanner
                     text="Открыта регистрация на конференцию"
                     url="https://example.com/conference"
-                    colour="custom"
+                    variant="custom"
                     backgroundColor="#a171f2"
                     textColor="#ffffff"
                     prefix={{type: 'rounded-label', text: 'New'}}
