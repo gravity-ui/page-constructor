@@ -12,7 +12,7 @@ import {ThemeContext} from '../../../context/theme/ThemeContext';
 import {WindowWidthContext} from '../../../context/windowWidthContext/WindowWidthContext';
 import {Theme as PageTheme} from '../../../models';
 import PromoBanner from '../PromoBanner';
-import type {PromoBannerProps, PromoBannerSize} from '../types';
+import type {PromoBannerContentSize, PromoBannerProps, PromoBannerSize} from '../types';
 
 import data from './data.json';
 
@@ -21,6 +21,10 @@ import './PromoBanner.stories.scss';
 export default {
     title: 'Components/Banners/PromoBanner',
     component: PromoBanner,
+    argTypes: {
+        size: {control: 'radio', options: ['l', 'm']},
+        contentSize: {control: 'radio', options: ['xl', 'l', 'm', 's']},
+    },
 } as Meta;
 
 const BannerExample = (args: PromoBannerProps) => {
@@ -111,7 +115,8 @@ const ResponsiveExample = ({
 };
 
 const storyData = data.large as unknown as PromoBannerProps;
-const sizes: PromoBannerSize[] = ['l', 'm', 's'];
+const sizes: PromoBannerSize[] = ['l', 'm'];
+const contentSizes: PromoBannerContentSize[] = ['xl', 'l', 'm', 's'];
 const positions = ['default', 'reverse'] as const;
 const viewports = [
     {label: 'Desktop', width: 1440},
@@ -155,6 +160,16 @@ export const Size: StoryFn<PromoBannerProps> = (args) => (
             <section key={size}>
                 <h3 style={{margin: '0 48px'}}>{size.toUpperCase()}</h3>
                 <BannerExample {...args} size={size} image={args.image || data.large.image} />
+            </section>
+        ))}
+    </div>
+);
+export const ContentSize: StoryFn<PromoBannerProps> = (args) => (
+    <div style={{maxWidth: 1328, margin: '0 auto'}}>
+        {contentSizes.map((contentSize) => (
+            <section key={contentSize}>
+                <h3 style={{margin: '0 48px'}}>{contentSize.toUpperCase()}</h3>
+                <BannerExample {...args} contentSize={contentSize} />
             </section>
         ))}
     </div>
@@ -250,6 +265,7 @@ export const Spacing: StoryFn<PromoBannerProps> = (args) => (
     </div>
 );
 Size.args = storyData;
+ContentSize.args = storyData;
 Image.args = {...storyData, size: 'm'};
 Position.args = storyData;
 Variant.args = storyData;

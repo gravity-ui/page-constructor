@@ -67,10 +67,10 @@ describe('PromoBanner', () => {
         expect(screen.getAllByRole('listitem')).toHaveLength(2);
     });
 
-    test('renders a small banner with actions and custom colours', () => {
+    test('renders small content with actions and custom colours', () => {
         render(
             <PromoBanner
-                size="s"
+                contentSize="s"
                 title="Event"
                 description="Registration is open"
                 image={{src: '/image.png'}}

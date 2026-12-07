@@ -4,7 +4,8 @@ import type {ImageProps} from '../../models';
 import type {ThemeSupporting} from '../../utils';
 import type {ButtonProps} from '../Button/Button';
 
-export type PromoBannerSize = 'l' | 'm' | 's';
+export type PromoBannerSize = 'l' | 'm';
+export type PromoBannerContentSize = 'xl' | 'l' | 'm' | 's';
 export type PromoBannerVariant = 'base' | 'contrast' | 'brand' | 'outline' | 'custom';
 
 export interface PromoBannerImageProps {
@@ -22,6 +23,7 @@ export interface PromoBannerBackgroundProps {
 interface PromoBannerBaseProps {
     title: string;
     description?: string;
+    contentSize?: PromoBannerContentSize;
     buttons?: readonly [] | readonly [ButtonProps] | readonly [ButtonProps, ButtonProps];
     style?: React.CSSProperties;
     className?: string;

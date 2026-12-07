@@ -5,7 +5,7 @@ import type {Page} from '@playwright/test';
 import {expect, test} from '../../../../playwright/core';
 import {Theme} from '../../../models';
 import PromoBanner from '../PromoBanner';
-import type {PromoBannerProps, PromoBannerSize} from '../types';
+import type {PromoBannerContentSize, PromoBannerProps} from '../types';
 
 const title = 'Tell a story and build a narrative';
 const description =
@@ -26,16 +26,247 @@ const waitForFonts = (page: Page) =>
         await document.fonts.ready;
     });
 
-const sizes: PromoBannerSize[] = ['l', 'm', 's'];
+const contentSizes: PromoBannerContentSize[] = ['xl', 'l', 'm', 's'];
 
 test.describe('PromoBanner', () => {
-    for (const size of sizes) {
-        test(`${size} desktop layout`, async ({mount, expectScreenshot, page}) => {
+    for (const width of [1440, 768, 375]) {
+        test(`medium small content at ${width}px`, async ({mount, expectScreenshot, page}) => {
+            await page.setViewportSize({width, height: 1000});
+            const component = await mount(
+                <div style={{maxWidth: 1328, ...designTheme}}>
+                    <PromoBanner
+                        size="m"
+                        contentSize="s"
+                        title={title}
+                        description={description}
+                        image={{src: '/story-assets/img_8-12_light.png'}}
+                        buttons={buttons}
+                    />
+                </div>,
+            );
+
+            await waitForFonts(page);
+            for (const button of await component.locator('.pc-button-block').all()) {
+                await expect(button).toHaveCSS('height', '44px');
+                await expect(button).toHaveCSS('font-size', '15px');
+            }
+            await expect(component.locator('.pc-title-item')).toHaveCSS('font-size', '20px');
+            await expectScreenshot();
+        });
+
+        test(`medium layout at ${width}px`, async ({mount, expectScreenshot, page}) => {
+            await page.setViewportSize({width, height: 1000});
+            const component = await mount(
+                <div style={{maxWidth: 1328, ...designTheme}}>
+                    <PromoBanner
+                        size="m"
+                        title={title}
+                        description={description}
+                        image={{src: '/story-assets/img_8-12_light.png'}}
+                        buttons={buttons}
+                    />
+                </div>,
+            );
+
+            await waitForFonts(page);
+            const card = await component.locator('.pc-promo-banner__card').boundingBox();
+            const media = await component.locator('.pc-promo-banner__media picture').boundingBox();
+            const heading = await component.locator('.pc-title-item').boundingBox();
+            const actions = await component.locator('.pc-content__buttons').boundingBox();
+
+            if (!card || !media || !heading || !actions) {
+                throw new Error('Medium banner layout was not rendered');
+            }
+
+            expect(media.width).toBe(media.height);
+            if (width >= 1081) {
+                expect(media.height).toBe(card.height - 8);
+                expect(heading.x).toBe(media.x + media.width + 36);
+                expect(actions.x).toBeGreaterThan(heading.x + heading.width);
+                expect(actions.y + actions.height / 2).toBe(card.y + card.height / 2);
+            } else {
+                expect(media.width).toBe(104);
+                expect(media.x - card.x).toBe(32);
+                expect(media.y - card.y).toBe(32);
+                expect(heading.y - media.y - media.height).toBe(32);
+                expect(actions.y).toBeGreaterThan(heading.y + heading.height);
+            }
+
+            await expect(component.locator('.pc-title-item')).toHaveCSS('font-size', '32px');
+            await expectScreenshot();
+        });
+    }
+
+    test('medium title-only content is vertically centered with and without images', async ({
+        mount,
+        page,
+    }) => {
+        await page.setViewportSize({width: 1440, height: 1000});
+        const component = await mount(
+            <div style={{width: 1328}}>
+                {contentSizes.map((contentSize) => (
+                    <div key={contentSize}>
+                        <PromoBanner
+                            size="m"
+                            contentSize={contentSize}
+                            title="A short title"
+                            image={{src: '/story-assets/img_8-12_light.png'}}
+                            buttons={buttons}
+                        />
+                        <PromoBanner
+                            size="m"
+                            contentSize={contentSize}
+                            title="A short title"
+                            image={false}
+                            buttons={buttons}
+                        />
+                    </div>
+                ))}
+            </div>,
+        );
+
+        await waitForFonts(page);
+        for (const banner of await component.locator('.pc-promo-banner').all()) {
+            const centers = await banner.evaluate((element) => {
+                const center = (selector: string) => {
+                    const box = element.querySelector(selector)?.getBoundingClientRect();
+                    return box && box.y + box.height / 2;
+                };
+
+                return {
+                    card: center('.pc-promo-banner__card'),
+                    title: center('.pc-title-item'),
+                    buttons: center('.pc-content__buttons'),
+                };
+            });
+
+            expect(centers.title).toBe(centers.card);
+            expect(centers.buttons).toBe(centers.card);
+        }
+    });
+
+    test('medium long content keeps the title visible at the height limit', async ({
+        mount,
+        page,
+    }) => {
+        const component = await mount(
+            <PromoBanner
+                size="m"
+                title={title}
+                description={`<p>${'A longer description for the banner. '.repeat(60)}</p>`}
+                image={{src: '/story-assets/img_8-12_light.png'}}
+                buttons={buttons}
+            />,
+        );
+
+        await waitForFonts(page);
+        for (const width of [1440, 1081, 1080, 375]) {
+            await page.setViewportSize({width, height: 1000});
+            const card = await component.locator('.pc-promo-banner__card').boundingBox();
+            const heading = await component.locator('.pc-title-item').boundingBox();
+
+            if (!card || !heading) {
+                throw new Error('Medium long content was not rendered');
+            }
+
+            if (width >= 1081) {
+                expect(card.height).toBe(332);
+                expect(heading.y - card.y).toBe(32);
+            } else {
+                expect(card.height).toBeGreaterThan(332);
+                expect(heading.y - card.y).toBe(168);
+            }
+        }
+    });
+
+    test('medium image settings preserve compact layout across the breakpoint', async ({
+        mount,
+        page,
+    }) => {
+        const component = await mount(
+            <div style={{maxWidth: 1328}}>
+                {[true, false].map((hasRadius) => (
+                    <PromoBanner
+                        key={String(hasRadius)}
+                        size="m"
+                        title={title}
+                        description={description}
+                        image={{
+                            src: '/story-assets/img_8-12_light.png',
+                            hasPadding: false,
+                            hasRadius,
+                            position: 'reverse',
+                        }}
+                        buttons={buttons}
+                    />
+                ))}
+            </div>,
+        );
+
+        await waitForFonts(page);
+        for (const width of [1440, 1081, 1080, 768, 375]) {
+            await page.setViewportSize({width, height: 1000});
+            for (const [index, banner] of (
+                await component.locator('.pc-promo-banner').all()
+            ).entries()) {
+                await expect
+                    .poll(() =>
+                        banner.evaluate((element) => {
+                            const card = element.querySelector('.pc-promo-banner__card');
+                            const picture = element.querySelector('picture');
+                            const cardBox = card?.getBoundingClientRect();
+                            const pictureBox = picture?.getBoundingClientRect();
+
+                            return Boolean(
+                                cardBox &&
+                                    pictureBox &&
+                                    pictureBox.width === pictureBox.height &&
+                                    pictureBox.height ===
+                                        (window.innerWidth >= 1081 ? cardBox.height : 104),
+                            );
+                        }),
+                    )
+                    .toBe(true);
+                const card = await banner.locator('.pc-promo-banner__card').boundingBox();
+                const picture = await banner.locator('picture').boundingBox();
+                const content = await banner.locator('.pc-promo-banner__content').boundingBox();
+
+                if (!card || !picture || !content) {
+                    throw new Error('Medium reverse layout was not rendered');
+                }
+
+                expect(picture.width).toBe(picture.height);
+                if (width >= 1081) {
+                    expect(picture.height).toBe(card.height);
+                    expect(picture.x).toBe(content.x + content.width);
+                } else {
+                    expect(picture.width).toBe(104);
+                    expect(picture.x - card.x).toBe(32);
+                    expect(picture.y).toBe(content.y + content.height);
+                    expect(card.y + card.height - picture.y - picture.height).toBe(32);
+                    await expect(banner.locator('picture')).toHaveCSS(
+                        'border-radius',
+                        index === 0 ? '20px' : '0px',
+                    );
+                }
+            }
+        }
+
+        await component.evaluate((element) => {
+            element.style.setProperty('--pc-border-radius', '32px');
+            element.style.setProperty('--pc-image-padding', '8px');
+        });
+        await expect(component.locator('picture').first()).toHaveCSS('border-radius', '24px');
+        await expect(component.locator('picture').nth(1)).toHaveCSS('border-radius', '0px');
+    });
+
+    for (const contentSize of contentSizes) {
+        test(`${contentSize} desktop layout`, async ({mount, expectScreenshot, page}) => {
             await page.setViewportSize({width: 1440, height: 900});
             const component = await mount(
                 <div style={{width: 1328, ...designTheme}}>
                     <PromoBanner
-                        size={size}
+                        contentSize={contentSize}
                         title={title}
                         description={description}
                         image={{src: '/story-assets/img_8-12_light.png'}}
@@ -61,7 +292,7 @@ test.describe('PromoBanner', () => {
             await expect(titleText).toHaveCSS('font-family', /^Inter,/);
             await expect(titleText).toHaveCSS('font-weight', '600');
             await expectScreenshot({
-                skipTheme: size === 'l' ? undefined : 'dark',
+                skipTheme: contentSize === 'l' ? undefined : 'dark',
             });
 
             await component.evaluate((element) => {
@@ -70,18 +301,18 @@ test.describe('PromoBanner', () => {
                 element.style.setProperty('--g-text-header-font-weight', '400');
             });
             await expect(titleText).toHaveCSS('font-family', 'Georgia, serif');
-            await expect(titleText).toHaveCSS('font-weight', size === 's' ? '400' : '700');
+            await expect(titleText).toHaveCSS('font-weight', contentSize === 's' ? '400' : '700');
         });
     }
 
-    test('short content stays aligned to the top in every size', async ({mount, page}) => {
+    test('short content stays aligned to the top in every content size', async ({mount, page}) => {
         await page.setViewportSize({width: 1440, height: 1000});
         const component = await mount(
             <div style={{width: 1328}}>
-                {sizes.map((size) => (
+                {contentSizes.map((contentSize) => (
                     <PromoBanner
-                        key={size}
-                        size={size}
+                        key={contentSize}
+                        contentSize={contentSize}
                         title="A short title"
                         image={{src: '/story-assets/img_8-12_light.png'}}
                     />
@@ -90,8 +321,8 @@ test.describe('PromoBanner', () => {
         );
 
         await waitForFonts(page);
-        for (const size of sizes) {
-            const banner = component.locator(`.pc-promo-banner_size_${size}`);
+        for (const contentSize of contentSizes) {
+            const banner = component.locator(`.pc-promo-banner_content-size_${contentSize}`);
             const card = await banner.locator('.pc-promo-banner__card').boundingBox();
             const heading = await banner.locator('.pc-title-item').boundingBox();
 
@@ -104,14 +335,17 @@ test.describe('PromoBanner', () => {
         }
     });
 
-    test('long content is capped only at desktop widths in every size', async ({mount, page}) => {
+    test('long content is capped only at desktop widths in every content size', async ({
+        mount,
+        page,
+    }) => {
         await page.setViewportSize({width: 1440, height: 1000});
         const component = await mount(
             <div style={{width: 'calc(100vw - 40px)'}}>
-                {sizes.map((size) => (
+                {contentSizes.map((contentSize) => (
                     <PromoBanner
-                        key={size}
-                        size={size}
+                        key={contentSize}
+                        contentSize={contentSize}
                         title={title}
                         description={`<p>${'A longer description for the banner. '.repeat(60)}</p>`}
                         image={{src: '/story-assets/img_8-12_light.png'}}
@@ -124,9 +358,9 @@ test.describe('PromoBanner', () => {
         await waitForFonts(page);
         for (const width of [1440, 1100, 1081, 1080, 768, 375]) {
             await page.setViewportSize({width, height: 1000});
-            for (const size of sizes) {
+            for (const contentSize of contentSizes) {
                 const card = component.locator(
-                    `.pc-promo-banner_size_${size} .pc-promo-banner__card`,
+                    `.pc-promo-banner_content-size_${contentSize} .pc-promo-banner__card`,
                 );
                 const geometry = await card.evaluate((element) => ({
                     isDesktop: window.matchMedia('(min-width: 1081px)').matches,
@@ -152,7 +386,7 @@ test.describe('PromoBanner', () => {
         const component = await mount(
             <div style={{width: 375, ...designTheme}}>
                 <PromoBanner
-                    size="s"
+                    contentSize="s"
                     title={title}
                     description={description}
                     image={{src: '/story-assets/img_8-12_light.png', position: 'reverse'}}
@@ -493,12 +727,15 @@ test.describe('PromoBanner', () => {
         }
     });
 
-    for (const size of sizes) {
-        test(`${size} disabling image radius also removes padding`, async ({mount, page}) => {
+    for (const contentSize of contentSizes) {
+        test(`${contentSize} disabling image radius also removes padding`, async ({
+            mount,
+            page,
+        }) => {
             await page.setViewportSize({width: 1440, height: 900});
             const component = await mount(
                 <PromoBanner
-                    size={size}
+                    contentSize={contentSize}
                     title={title}
                     image={{
                         src: '/story-assets/img_8-12_light.png',

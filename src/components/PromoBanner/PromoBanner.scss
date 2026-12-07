@@ -184,11 +184,15 @@ $block: '.#{$ns}promo-banner';
         color: var(--g-color-text-dark-primary);
     }
 
-    &_size_m &__content .pc-title-item {
+    &_content-size_xl &__content .pc-title-item {
+        @include text-size(display-4);
+    }
+
+    &_content-size_m &__content .pc-title-item {
         @include text-size(display-1);
     }
 
-    &_size_s {
+    &_content-size_s {
         #{$block}__content {
             .pc-title-item {
                 @include text-size(header-1);
@@ -200,6 +204,72 @@ $block: '.#{$ns}promo-banner';
             .pc-content__text .yfm {
                 @include text-size(body-2);
             }
+        }
+    }
+
+    &_size_m {
+        #{$block}__card {
+            min-height: 108px;
+            max-height: 332px;
+        }
+
+        #{$block}__media {
+            flex: none;
+            width: var(--pc-promo-banner-card-height, 108px);
+            max-width: 332px;
+        }
+
+        #{$block}__content {
+            flex: 1;
+            justify-content: safe center;
+            padding: $indentM;
+
+            > .pc-content {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                column-gap: $indentXXL;
+
+                &:has(.pc-content__buttons) {
+                    grid-template-columns: minmax(0, 1fr) max-content;
+                }
+            }
+
+            .pc-content__title,
+            .pc-content__text {
+                grid-column: 1;
+            }
+
+            .pc-content:not(:has(.pc-content__text)) .pc-content__title {
+                grid-row: 1 / 3;
+                align-self: center;
+            }
+
+            .pc-content__buttons {
+                grid-column: 2;
+                grid-row: 1 / 3;
+                align-self: center;
+                margin-top: 0;
+            }
+        }
+
+        &:not(#{$block}_has-media) #{$block}__content > .pc-content {
+            column-gap: $indent4XL;
+        }
+
+        &#{$block}_image-position_default #{$block}__media {
+            order: -1;
+        }
+
+        &#{$block}_image-position_reverse #{$block}__media {
+            order: 1;
+        }
+
+        &#{$block}_image-position_default #{$block}__media_no-inner-radius picture {
+            border-radius: var(--pc-border-radius) 0 0 var(--pc-border-radius);
+        }
+
+        &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
+            border-radius: 0 var(--pc-border-radius) var(--pc-border-radius) 0;
         }
     }
 
@@ -243,12 +313,51 @@ $block: '.#{$ns}promo-banner';
                 border-top-left-radius: 0;
             }
         }
+
+        &_size_m {
+            #{$block}__media {
+                --pc-image-padding: inherit;
+
+                width: 104px;
+                height: 104px;
+                margin: $indentM $indentM 0;
+
+                picture {
+                    inset: 0;
+                    border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+                }
+            }
+
+            #{$block}__content {
+                justify-content: flex-start;
+                width: 100%;
+
+                > .pc-content {
+                    display: flex;
+                }
+
+                .pc-content__buttons {
+                    align-self: flex-start;
+                    margin-top: $indentM;
+                }
+            }
+
+            &#{$block}_image-position_reverse #{$block}__media {
+                margin-top: 0;
+                margin-bottom: $indentM;
+            }
+
+            &#{$block}_image-position_default #{$block}__media_no-inner-radius picture,
+            &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
+                border-radius: 0;
+            }
+        }
     }
 
     @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
         padding: var(--pc-promo-banner-padding, #{$indentL} #{$indentSM});
 
-        #{$block}__media {
+        &:not(#{$block}_size_m) #{$block}__media {
             height: 184px;
         }
     }
