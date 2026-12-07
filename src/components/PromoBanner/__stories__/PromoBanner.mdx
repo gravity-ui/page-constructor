@@ -1,0 +1,49 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as PromoBannerStories from './PromoBanner.stories.tsx';
+
+<Meta of={PromoBannerStories} />
+
+<StoryTemplate>
+
+## PromoBanner
+
+Responsive promotional banner with L, M, and S sizes.
+
+### Props
+
+| Prop                       | Description                                                                                                                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`, `description`     | HTML produced by YFM: inline markup for the title and optional block markup for the description.                                                                                                |
+| `size`                     | `l` (default), `m`, or `s`. Shared layout with different typography, spacing, and button sizes. Desktop cards are capped at 472 px; overflow is clipped.                                        |
+| `image`                    | `{src, position?, hasPadding?, hasRadius?}`. Sources support URLs, responsive images, and themed values. Required for L/S; M also accepts `false`. Per-device `hide` is not supported.          |
+| `variant`                  | `base` (default), `contrast`, `brand`, `outline`, or `custom`. Base/outline follow the page theme, contrast uses the opposite palette, and brand uses brand color tokens.                       |
+| `background`               | Required only for `custom`: `{color, textColor?}`, with strings or `{light, dark}` values. Text and buttons follow the page theme unless overridden; `textColor` does not change button themes. |
+| `buttons`                  | Up to two actions, each supporting `size` and `theme` overrides. Default sizes: `xl` for L/M, `l` for S.                                                                                        |
+| `style`, `className`, `qa` | Wrapper styles, class, and QA marker.                                                                                                                                                           |
+
+`image.position` defaults to `default`: right on desktop, top on narrower screens. `reverse` places it left or bottom. `hasPadding` and `hasRadius` default to `true`; disabling radius also removes image padding.
+
+```tsx
+<PromoBanner
+    title="A new chapter"
+    image={{src: '/story-assets/img_8-12_light.png'}}
+    variant="custom"
+    background={{color: '#382345', textColor: '#fff'}}
+    buttons={[{text: 'Learn more', url: '/details', theme: 'normal-contrast'}]}
+/>
+```
+
+### CSS variables
+
+Set these on the banner or an ancestor.
+
+| Variable                                                                                      | Purpose                                                                                                             |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `--pc-promo-banner-padding`                                                                   | Outer spacing; accepts CSS padding shorthand. Default: `48px`, or `48px 24px` below 577 px. Use `0px` to remove it. |
+| `--pc-border-radius`                                                                          | Banner radius (default `24px`). Image radius is `calc(var(--pc-border-radius) - var(--pc-image-padding))`.          |
+| `--pc-image-padding`                                                                          | Image inset when padding is enabled (default `4px`).                                                                |
+| `--g-text-display-font-family`, `--g-text-display-font-weight`, `--g-text-header-font-weight` | Title font from the UIKit theme (defaults: Inter 600). S uses the header weight token.                              |
+
+</StoryTemplate>

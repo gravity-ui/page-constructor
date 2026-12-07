@@ -1,0 +1,30 @@
+@font-face {
+    font-family: 'YS Display';
+    src: url('https://yastatic.net/s3/home/fonts/ys/1/display-heavy.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'YS Text';
+    src: url('https://yastatic.net/s3/home/fonts/ys/3/text-regular.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+.promo-banner-story {
+    --g-font-family-sans: 'YS Text', 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+    --g-text-body-font-family: var(--g-font-family-sans);
+    --g-text-display-font-family: 'YS Display', var(--g-font-family-sans);
+    --g-text-display-font-weight: 800;
+    --g-text-header-font-weight: 800;
+    --g-border-radius-l: 12px;
+    --g-border-radius-xl: 14px;
+    --g-color-text-dark-primary: var(--g-color-private-black-1000-solid);
+    --g-color-text-light-primary: var(--g-color-private-white-1000-solid);
+    --g-color-text-link: #2a94eb;
+
+    font-family: var(--g-font-family-sans);
+}
