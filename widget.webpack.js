@@ -27,8 +27,10 @@ module.exports = {
     },
     output: {
         path: WIDGET_RESULT_PATH,
-        publicPath: WIDGET_RESULT_PATH,
+        publicPath: '',
         filename: WIDGET_BUNDLE_FILENAME,
+        // The editor injects only the exported script into its iframe.
+        asyncChunks: false,
     },
     mode: 'production',
     module: {
@@ -81,7 +83,11 @@ module.exports = {
     plugins: [
         {
             apply: (compiler) => {
-                compiler.hooks.assetEmitted.tap('InjectWidgetBundlePlugin', (_, {content}) => {
+                compiler.hooks.assetEmitted.tap('InjectWidgetBundlePlugin', (file, {content}) => {
+                    if (file !== WIDGET_BUNDLE_FILENAME) {
+                        return;
+                    }
+
                     const script = JSON.stringify(content.toString());
                     const fileContent = `export default ${script};`;
 
