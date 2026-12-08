@@ -1,0 +1,17 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as InputBannerStories from './InputBanner.stories.tsx';
+
+<Meta of={InputBannerStories} />
+<StoryTemplate>
+
+## Parameters
+
+- `title`, `description`, `contentSize` — text rendered by `Content` (`l` by default).
+- `input`, `button` — required form controls. `button` submits the form; `checkbox` is optional.
+- `onSubmit(value, checkboxChecked, event)` — reports form values. The parent controls `state` (`default` or `success`); `successContent` is required for the success state.
+- `variant` — `base` (default), `contrast`, `brand`, `outline`, or `custom`. `background` is required for `custom`.
+- `style`, `className`, `qa` — CSS overrides and test hooks.
+
+</StoryTemplate>
