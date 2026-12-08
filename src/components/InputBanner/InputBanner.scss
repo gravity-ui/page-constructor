@@ -1,0 +1,317 @@
+@import '../../../styles/mixins.scss';
+@import '../../../styles/variables.scss';
+
+$block: '.#{$ns}input-banner';
+
+#{$block} {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--pc-input-banner-padding, #{$indentL});
+
+    &_theme_dark {
+        --g-color-text-light-primary: var(--g-color-private-white-1000-solid);
+        --pc-input-banner-input-border: var(--g-color-line-light);
+        --pc-input-banner-input-hint: var(--g-color-text-light-hint);
+    }
+
+    &_theme_light {
+        --pc-input-banner-input-border: var(--g-color-line-generic);
+    }
+
+    &__card {
+        overflow: hidden;
+        border-radius: var(--pc-border-radius);
+        padding: $indentM var(--g-spacing-10, 40px);
+    }
+
+    &_variant_base &__card {
+        background-color: #e7ebf4;
+    }
+
+    &_variant_base#{&}_theme_dark &__card {
+        background-color: var(--g-color-private-black-1000-solid);
+    }
+
+    &_variant_contrast &__card {
+        background-color: var(--g-color-base-contrast);
+    }
+
+    &_variant_brand &__card {
+        background-color: var(--g-color-base-brand);
+        color: var(--g-color-text-brand-contrast);
+    }
+
+    &_variant_outline &__card {
+        background-color: var(--g-color-base-background);
+        box-shadow: inset 0 0 0 1px var(--g-color-line-generic);
+    }
+
+    &_theme_dark &__card {
+        color: var(--g-color-text-light-primary);
+    }
+
+    &_theme_light &__card {
+        color: var(--g-color-text-dark-primary);
+    }
+
+    &__panels {
+        display: grid;
+        grid-template-rows: 1fr 0fr;
+        transition: grid-template-rows 350ms $ease-out-cubic;
+    }
+
+    &_state_success &__panels {
+        grid-template-rows: 0fr 1fr;
+    }
+
+    &__panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        align-items: center;
+        column-gap: 72px;
+        min-height: 0;
+        overflow: hidden;
+        transition: opacity 250ms ease;
+    }
+
+    &__panel_success {
+        opacity: 0;
+    }
+
+    &_state_success &__panel_default {
+        opacity: 0;
+    }
+
+    &_state_success &__panel_success {
+        opacity: 1;
+    }
+
+    &__content,
+    &__form,
+    &__button_success {
+        min-width: 0;
+    }
+
+    &__content .pc-title-item {
+        font-family: var(--g-text-header-font-family);
+        font-weight: var(--g-text-header-font-weight);
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+
+        .pc-title-item__text {
+            font-family: inherit;
+            font-weight: inherit;
+        }
+    }
+
+    &__content .pc-title-item_size_sm,
+    &__content .pc-title-item_size_m,
+    &__content .pc-title-item_size_l {
+        font-family: var(--pc-input-banner-title-font-family, var(--g-text-display-font-family));
+        font-weight: var(--pc-input-banner-title-font-weight, var(--g-text-display-font-weight));
+    }
+
+    &__content .pc-content__text .yfm {
+        font-family: var(--pc-input-banner-description-font-family, var(--g-text-body-font-family));
+        font-weight: var(--g-text-body-font-weight);
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+    }
+
+    &_variant_brand &__content,
+    &_variant_custom &__content {
+        --pc-text-header-color: currentColor;
+
+        .pc-content__text .yfm,
+        .pc-content__text .yfm * {
+            color: inherit;
+        }
+    }
+
+    &_variant_brand &__content .pc-title-item__text,
+    &_variant_brand &__content .pc-title-item__text * {
+        color: var(--g-color-private-white-1000-solid);
+    }
+
+    &__content.pc-content .pc-content__text .yfm a {
+        color: var(--pc-input-banner-link-color, #2a94eb);
+        text-decoration: none;
+    }
+
+    &_theme_dark &__content.pc-content .pc-content__text .yfm a,
+    &_variant_brand &__content.pc-content .pc-content__text .yfm a {
+        color: var(--pc-input-banner-link-color, inherit);
+        text-decoration: underline;
+    }
+
+    &__controls {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+    }
+
+    &__input {
+        flex: 1 1 280px;
+        min-width: 0;
+        max-width: 280px;
+
+        .g-text-input__content {
+            border-radius: var(--pc-input-banner-input-radius, 10px);
+        }
+    }
+
+    &_theme_dark &__input {
+        --g-text-input-text-color: var(--g-color-text-light-primary);
+        --g-text-input-placeholder-color: var(--pc-input-banner-input-hint);
+        --g-text-input-border-color: var(--pc-input-banner-input-border);
+        --g-text-input-border-color-hover: var(--pc-input-banner-input-border);
+    }
+
+    &_variant_brand &__input {
+        --pc-input-banner-input-border: var(--g-color-text-brand-contrast);
+        --g-text-input-text-color: var(--g-color-text-brand-contrast);
+        --g-text-input-placeholder-color: var(--g-color-text-brand-contrast);
+        --g-text-input-border-color: var(--pc-input-banner-input-border);
+        --g-text-input-border-color-hover: var(--pc-input-banner-input-border);
+    }
+
+    &__button {
+        --g-button-background-color: var(
+            --pc-input-banner-button-color,
+            var(--_--background-color)
+        );
+        --g-button-background-color-hover: var(
+            --pc-input-banner-button-hover-color,
+            var(--_--background-color-hover)
+        );
+        --g-button-text-color: var(--pc-input-banner-button-text-color, var(--_--text-color));
+
+        flex-shrink: 0;
+    }
+
+    &__button_default {
+        --g-button-background-color: var(--pc-input-banner-button-color, #2a9fff);
+        --g-button-background-color-hover: var(--pc-input-banner-button-hover-color, #168eea);
+        --g-button-text-color: var(--pc-input-banner-button-text-color, #fff);
+
+        min-width: 132px;
+    }
+
+    &_theme_dark &__button_default,
+    &_variant_brand &__button_default {
+        --g-button-background-color: var(
+            --pc-input-banner-button-color,
+            var(--g-color-private-white-1000-solid)
+        );
+        --g-button-background-color-hover: var(
+            --pc-input-banner-button-hover-color,
+            var(--g-color-base-contrast-light-hover)
+        );
+        --g-button-text-color: var(
+            --pc-input-banner-button-text-color,
+            var(--g-color-private-black-1000-solid)
+        );
+    }
+
+    &__checkbox.g-control-label {
+        display: flex;
+        align-items: center;
+        gap: $indentXXXS;
+        margin-top: $indentXXS;
+        color: inherit;
+        font-family: var(--pc-input-banner-description-font-family, var(--g-text-body-font-family));
+
+        .g-control-label__indicator {
+            flex: 0 0 20px;
+            height: 20px;
+        }
+
+        .g-control-label__text {
+            flex: 1 1 0;
+            min-width: 0;
+            margin-inline-start: 0;
+        }
+
+        .g-checkbox__indicator {
+            width: 20px;
+            height: 20px;
+        }
+
+        .g-checkbox__icon-svg_type_tick {
+            width: 14px;
+            height: 11px;
+        }
+
+        .g-checkbox__indicator::before {
+            border-color: var(--pc-input-banner-input-border);
+        }
+
+        a {
+            color: var(--pc-input-banner-link-color, #2a94eb);
+            text-decoration: none;
+        }
+    }
+
+    &_theme_dark &__checkbox a,
+    &_variant_brand &__checkbox a {
+        color: var(--pc-input-banner-link-color, inherit);
+        text-decoration: underline;
+    }
+
+    &__button_success {
+        justify-self: end;
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
+        &__panel {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: $indentM;
+        }
+
+        &__input {
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: none;
+            width: auto;
+        }
+
+        &__controls {
+            gap: $indentXS;
+        }
+
+        &__button_success {
+            justify-self: start;
+        }
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
+        padding: var(--pc-input-banner-padding, #{$indentL} #{$indentSM});
+
+        &__content .pc-title-item_size_m {
+            @include text-size(display-2);
+        }
+
+        &__controls {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        &__input {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+
+        &__button {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__panels,
+        &__panel {
+            transition: none;
+        }
+    }
+}
