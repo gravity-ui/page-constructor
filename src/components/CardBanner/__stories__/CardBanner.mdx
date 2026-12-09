@@ -1,0 +1,35 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as CardBannerStories from './CardBanner.stories.tsx';
+
+<Meta of={CardBannerStories} />
+<StoryTemplate>
+
+## CardBanner
+
+Vertical card banner from the banner design system. Its width follows its container. The card can show an image, a title, an optional description, and up to two buttons.
+
+## Parameters
+
+`title: string` — Banner title. Required.
+
+`description?: string` — Optional description with YFM content.
+
+`size?: 'xl' | 'l' | 'm' | 's'` — Title and button sizes. Defaults to `l`.
+
+`image?: ThemeSupporting<ImageProps & {src: string}>` — Optional themed image with a required source. The image area is 200px high.
+
+`imageBorder?: boolean` — Adds the themed 4px inset around the image. Defaults to `true`.
+
+`buttons?: [] | [ButtonProps] | [ButtonProps, ButtonProps]` — Zero, one, or two actions. The usual card has one button; a search card can have none.
+
+`variant?: 'base' | 'contrast' | 'brand' | 'outline' | 'custom'` — Background palette. Defaults to `base`.
+
+`background?: {color: ThemeSupporting<string>; textColor?: ThemeSupporting<string>}` — Required for `variant="custom"`.
+
+`className?: string`, `style?: React.CSSProperties`, `qa?: string` — Container customization and test hook.
+
+The page theme controls the light and dark palette. The card radius and image inset follow `--pc-border-radius` and `--pc-image-padding`; the base palette uses `--pc-color-base-neutral` and `--pc-color-base-contrast`.
+
+</StoryTemplate>
