@@ -34,6 +34,14 @@ $block: '.#{$ns}quote';
     min-height: 400px;
     height: 100%;
 
+    &_theme_dark {
+        @include add-specificity(&) {
+            #{$block}__text p {
+                color: var(--g-color-text-light-primary);
+            }
+        }
+    }
+
     &__logo {
         height: $indentL;
     }
