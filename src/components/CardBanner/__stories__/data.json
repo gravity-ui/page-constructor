@@ -1,0 +1,35 @@
+{
+  "default": {
+    "title": "Tell a story and build a narrative",
+    "description": "We are all storytellers. Stories are a powerful way to communicate ideas and share information. The right story can lead to a better [understanding](https://example.com/understanding) of a situation, make us laugh, or even inspire us to do something in the future.",
+    "image": {
+      "light": {
+        "src": "/story-assets/img_8-12_light.png",
+        "disableCompress": true
+      },
+      "dark": {
+        "src": "/story-assets/img_8-12_dark.png",
+        "disableCompress": true
+      }
+    },
+    "buttons": [
+      {
+        "text": "Learn more",
+        "url": "https://example.com"
+      }
+    ]
+  },
+  "custom": {
+    "variant": "custom",
+    "background": {
+      "color": {
+        "light": "#e9b8ff",
+        "dark": "#382345"
+      },
+      "textColor": {
+        "light": "#000000",
+        "dark": "#ffffff"
+      }
+    }
+  }
+}
