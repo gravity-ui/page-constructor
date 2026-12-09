@@ -493,8 +493,6 @@ unpredictable css rules order in build */
     min-width: 220px;
     padding: $indentXS;
 
-    border: 1px solid var(--g-color-line-generic);
-    border-top-width: 0;
     border-radius: calc(#{$borderRadius} / 2);
     background: var(--g-color-base-float);
     box-shadow: var(--pc-shadow-base);
