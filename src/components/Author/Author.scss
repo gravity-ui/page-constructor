@@ -4,7 +4,7 @@
 $block: '.#{$ns}author';
 $imageWidth: 80px;
 $imageHeight: 80px;
-$authorBorderRadius: $indentXS;
+$authorBorderRadius: max(calc(#{$borderRadius} / 2), calc(#{$borderRadius} - 8px));
 
 #{$block} {
     $root: &;
@@ -20,7 +20,7 @@ $authorBorderRadius: $indentXS;
         display: flex;
         align-items: center;
         flex: 0 0 auto;
-        border-radius: $authorBorderRadius;
+        border-radius: var(--pc-author-avatar-border-radius, #{$authorBorderRadius});
         overflow: hidden;
 
         img {
