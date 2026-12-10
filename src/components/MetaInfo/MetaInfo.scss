@@ -11,6 +11,8 @@ $block: '.#{$ns}meta-info';
 
     &__item {
         @include add-specificity(&) {
+            @include text-body-2();
+
             &:not(:first-child) {
                 margin-left: $indentXS;
             }
