@@ -29,9 +29,7 @@ $block: '.#{$ns}slider-arrow';
         color: var(--g-color-text-secondary);
         border-radius: 100%;
         background-color: var(--g-color-base-background);
-        box-shadow:
-            0 4px 24px var(--pc-color-sfx-shadow),
-            0 2px 8px var(--pc-color-sfx-shadow);
+        box-shadow: var(--pc-shadow-base);
 
         transition:
             box-shadow 0.3s $ease-out-cubic,
@@ -45,9 +43,7 @@ $block: '.#{$ns}slider-arrow';
 
         &:hover {
             color: var(--g-color-text-primary);
-            box-shadow:
-                0 2px 12px var(--pc-color-sfx-shadow),
-                0 4px 24px var(--pc-color-sfx-shadow);
+            box-shadow: var(--pc-shadow-base);
         }
 
         &_transparent {
