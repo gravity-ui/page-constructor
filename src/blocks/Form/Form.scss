@@ -69,9 +69,7 @@ $yandexFormDesktopMinWidth: 475px;
 
     &:not(#{$root}_with-background) {
         #{$root}__full-form {
-            box-shadow:
-                0 4px 24px var(--pc-color-sfx-shadow),
-                0 2px 8px var(--pc-color-sfx-shadow);
+            box-shadow: var(--pc-shadow-base);
         }
         #{$root}__row {
             &_direction {
