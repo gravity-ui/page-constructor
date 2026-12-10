@@ -41,7 +41,7 @@ $block: '.#{$ns}add-block';
 
     min-width: $controlWidth;
     border-radius: $borderRadius;
-    box-shadow: $editorShadow;
+    box-shadow: var(--pc-shadow-base);
 
     #{$block}__search {
         padding: $indentS $indentS 0;
