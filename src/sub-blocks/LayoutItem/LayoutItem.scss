@@ -23,6 +23,10 @@ $contentMarginL: 80px;
 
     &__meta-info {
         margin: $indentXS 0 calc(-1 * #{$indentXXXS}) 0;
+
+        + #{$block}__content_no-media {
+            margin-top: $indentXS;
+        }
     }
 
     &__content {

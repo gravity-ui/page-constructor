@@ -117,7 +117,12 @@ $block: '.#{$ns}price-card';
     }
 
     @media (max-width: map-get($gridBreakpoints, 'md')) {
-        &__title,
+        &__title {
+            @include add-specificity(&) {
+                margin-bottom: $indentXS;
+            }
+        }
+
         &__price {
             margin-bottom: $indentXS;
         }

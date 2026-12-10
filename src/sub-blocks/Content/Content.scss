@@ -81,6 +81,10 @@ $darkSecondary: var(--g-color-text-dark-secondary);
 
     &_size {
         &_s {
+            #{$block}__text .yfm {
+                @include text-body-2();
+            }
+
             #{$block}__text {
                 margin-top: var(--pc-content-text-margin-top, #{$indentXXXS});
             }
