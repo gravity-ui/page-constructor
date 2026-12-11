@@ -137,6 +137,7 @@ $block: '.#{$ns}info-line-banner';
         &__message {
             display: block;
             flex: 1 1 auto;
+            text-wrap: balance;
         }
 
         &__prefix,
@@ -157,8 +158,12 @@ $block: '.#{$ns}info-line-banner';
             display: inline;
         }
 
-        &__suffix {
-            margin-left: $indent4XS;
+        &__text {
+            margin-right: $indent4XS;
+        }
+
+        &__suffix_type_text {
+            vertical-align: baseline;
         }
 
         &__suffix_type_icon svg {
