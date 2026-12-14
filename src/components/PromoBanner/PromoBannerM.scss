@@ -1,0 +1,184 @@
+@import '../../../styles/variables.scss';
+
+$block: '.#{$ns}promo-banner';
+
+#{$block}_size_m {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--pc-promo-banner-padding, #{$indentL});
+
+    #{$block}__card {
+        box-sizing: border-box;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 108px;
+        max-height: 332px;
+        overflow: hidden;
+        border-radius: var(--pc-border-radius);
+    }
+
+    &#{$block}_background_base #{$block}__card {
+        background-color: var(--pc-promo-banner-base-color, #e7ebf4);
+    }
+
+    &#{$block}_background_contrast #{$block}__card {
+        background-color: var(
+            --pc-promo-banner-contrast-color,
+            var(--g-color-private-black-1000-solid)
+        );
+    }
+
+    &#{$block}_background_brand #{$block}__card {
+        background-color: var(--g-color-base-brand);
+    }
+
+    &#{$block}_background_outline #{$block}__card {
+        box-shadow: inset 0 0 0 1px var(--g-color-line-generic);
+    }
+
+    #{$block}__content,
+    #{$block}__media {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    #{$block}__content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: safe center;
+        padding: $indentM;
+        overflow-wrap: anywhere;
+
+        .pc-content__text .yfm {
+            display: block;
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        .pc-content__buttons {
+            align-items: center;
+            row-gap: $indentXXS;
+            grid-column: 2;
+            grid-row: 1 / 3;
+            align-self: center;
+            margin-top: 0;
+        }
+
+        > .pc-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            column-gap: $indentXXL;
+
+            &:has(.pc-content__buttons) {
+                grid-template-columns: minmax(0, 1fr) max-content;
+            }
+        }
+
+        .pc-content__title,
+        .pc-content__text {
+            grid-column: 1;
+        }
+
+        .pc-content:not(:has(.pc-content__text)) .pc-content__title {
+            grid-row: 1 / 3;
+            align-self: center;
+        }
+    }
+
+    #{$block}__media {
+        position: relative;
+        order: -1;
+        flex: none;
+        width: var(--pc-promo-banner-card-height, 108px);
+        max-width: 332px;
+        overflow: hidden;
+
+        &:not(:where(#{$block}__media_padding)) {
+            --pc-image-padding: 0px;
+        }
+    }
+
+    #{$block}__media picture {
+        position: absolute;
+        inset: var(--pc-image-padding);
+        display: block;
+        overflow: hidden;
+        border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+    }
+
+    #{$block}__image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &#{$block}_background_brand #{$block}__card {
+        color: var(--g-color-text-brand-contrast);
+    }
+
+    &#{$block}_background_brand :is(.pc-content__title, .pc-content__text, .pc-content__links) {
+        --g-color-text-primary: currentColor;
+        --pc-text-header-color: currentColor;
+    }
+
+    &#{$block}_background_brand #{$block}__content .pc-content__text a {
+        color: inherit;
+        text-decoration: underline;
+    }
+
+    &:not(#{$block}_has-media) #{$block}__content > .pc-content {
+        column-gap: $indent4XL;
+    }
+
+    #{$block}__media_no-inner-radius picture {
+        border-radius: var(--pc-border-radius) 0 0 var(--pc-border-radius);
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
+        #{$block}__card {
+            flex-direction: column;
+            max-height: none;
+        }
+
+        #{$block}__content {
+            align-items: flex-start;
+            justify-content: flex-start;
+            width: 100%;
+
+            > .pc-content {
+                display: flex;
+            }
+
+            .pc-content__buttons {
+                align-self: flex-start;
+                margin-top: $indentM;
+            }
+        }
+
+        #{$block}__media {
+            --pc-image-padding: inherit;
+
+            width: 104px;
+            height: 104px;
+            margin: $indentM $indentM 0;
+
+            picture {
+                inset: 0;
+                border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+            }
+        }
+
+        #{$block}__media_no-inner-radius picture {
+            border-radius: 0;
+        }
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
+        padding: var(--pc-promo-banner-padding, #{$indentL} #{$indentSM});
+    }
+}

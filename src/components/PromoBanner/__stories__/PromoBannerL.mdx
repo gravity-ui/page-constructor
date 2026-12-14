@@ -1,0 +1,59 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as PromoBannerLStories from './PromoBannerL.stories.tsx';
+
+<Meta of={PromoBannerLStories} />
+
+<StoryTemplate>
+
+## PromoBannerL
+
+Promotional banner with two equal columns on desktop and a stacked layout below 1081 px. Desktop height: 208–472 px.
+
+### Props
+
+| Prop                       | Description                                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`, `description`     | HTML produced by YFM: inline markup for the title and optional block markup for the description.                                                                |
+| `contentSize`              | `xl`, `l` (default), `m`, or `s`. Controls typography, text spacing, and the default button size.                                                               |
+| `image`                    | `{src, hasPadding?, hasRadius?}`. Sources support URLs, responsive images, and themed values. Required; cannot be disabled. Per-device `hide` is not supported. |
+| `position`                 | `default` (default) or `reverse`. Controls image placement relative to the content.                                                                             |
+| `background`               | `base` (default), `contrast`, `brand`, `outline`, a CSS color, or `{light, dark}` with string values resolved like Hero.                                        |
+| `theme`                    | `default` (default), `light`, or `dark`. Explicit values override the page theme for content and themed background/image sources, as in Hero.                   |
+| `buttons`                  | Up to two actions, each supporting `size` and `theme`. Theme defaults to `normal`; size defaults to `l` with content S and `xl` otherwise.                      |
+| `style`, `className`, `qa` | Wrapper styles, class, and QA marker.                                                                                                                           |
+
+`position` defaults to `default`: right on desktop, above content on narrower screens. `reverse` swaps sides. `image.hasPadding` and `image.hasRadius` default to `true`; disabling radius also removes image padding.
+
+Each background preset uses its own CSS variable. As in Hero, `theme` controls the content palette and `buttons[].theme` controls each button. For a black `contrast` banner, set `theme="dark"` and choose contrast button themes explicitly.
+
+```tsx
+<PromoBannerL
+    title="A new chapter"
+    theme="dark"
+    image={{src: '/story-assets/img_8-12_light.png'}}
+    background="contrast"
+    buttons={[
+        {text: 'Learn more', url: '/details', theme: 'normal-contrast'},
+        {text: 'View examples', url: '/examples', theme: 'outlined-contrast'},
+    ]}
+/>
+```
+
+### CSS variables
+
+Set these on the banner or an ancestor.
+
+| Variable                                              | Purpose                                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `--pc-promo-banner-padding`                           | Outer spacing; accepts CSS padding shorthand. Default: `48px`, or `48px 24px` below 577 px. Use `0px` to remove it. |
+| `--pc-promo-banner-base-color`                        | Base background override. Default: `#e7ebf4` in both themes.                                                        |
+| `--pc-promo-banner-contrast-color`                    | Contrast background override. Default: solid black in both themes.                                                  |
+| `--g-color-base-brand`                                | Brand background.                                                                                                   |
+| `--g-color-line-generic`                              | Outline stroke; the background is transparent.                                                                      |
+| `--pc-border-radius`                                  | Banner radius (default `24px`). Image radius is `calc(var(--pc-border-radius) - var(--pc-image-padding))`.          |
+| `--pc-image-padding`                                  | Image inset when padding is enabled (default `4px`).                                                                |
+| `--g-font-family-sans`, `--g-text-accent-font-weight` | Standard Content font and title weight, as in Hero and cards.                                                       |
+
+</StoryTemplate>

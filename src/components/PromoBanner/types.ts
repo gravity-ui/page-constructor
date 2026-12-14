@@ -1,38 +1,35 @@
 import type * as React from 'react';
 
-import type {ImageProps} from '../../models';
+import type {ContentTheme, ImageProps} from '../../models';
 import type {ThemeSupporting} from '../../utils';
 import type {ButtonProps} from '../Button/Button';
 
-export type PromoBannerSize = 'l' | 'm';
 export type PromoBannerContentSize = 'xl' | 'l' | 'm' | 's';
-export type PromoBannerVariant = 'base' | 'contrast' | 'brand' | 'outline' | 'custom';
+export type PromoBannerBackgroundPreset = 'base' | 'contrast' | 'brand' | 'outline';
 
 export interface PromoBannerImageProps {
     src: ThemeSupporting<ImageProps & {hide?: never}>;
-    position?: 'default' | 'reverse';
     hasPadding?: boolean;
     hasRadius?: boolean;
 }
 
-export interface PromoBannerBackgroundProps {
-    color: ThemeSupporting<string>;
-    textColor?: ThemeSupporting<string>;
-}
+export type PromoBannerBackground = ThemeSupporting<PromoBannerBackgroundPreset | string>;
 
-interface PromoBannerBaseProps {
+interface PromoBannerCommonProps {
     title: string;
     description?: string;
     contentSize?: PromoBannerContentSize;
+    theme?: ContentTheme;
+    background?: PromoBannerBackground;
     buttons?: readonly [] | readonly [ButtonProps] | readonly [ButtonProps, ButtonProps];
     style?: React.CSSProperties;
     className?: string;
     qa?: string;
 }
 
-export type PromoBannerProps = PromoBannerBaseProps &
-    ({size?: PromoBannerSize; image: PromoBannerImageProps} | {size: 'm'; image: false}) &
-    (
-        | {variant?: Exclude<PromoBannerVariant, 'custom'>; background?: never}
-        | {variant: 'custom'; background: PromoBannerBackgroundProps}
-    );
+export type PromoBannerLProps = PromoBannerCommonProps & {
+    image: PromoBannerImageProps;
+    position?: 'default' | 'reverse';
+};
+
+export type PromoBannerMProps = PromoBannerCommonProps & {image: PromoBannerImageProps | false};

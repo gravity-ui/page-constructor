@@ -1,0 +1,155 @@
+@import '../../../styles/variables.scss';
+
+$block: '.#{$ns}promo-banner';
+
+#{$block}_size_l {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--pc-promo-banner-padding, #{$indentL});
+
+    #{$block}__card {
+        box-sizing: border-box;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 208px;
+        max-height: 472px;
+        overflow: hidden;
+        border-radius: var(--pc-border-radius);
+    }
+
+    &#{$block}_background_base #{$block}__card {
+        background-color: var(--pc-promo-banner-base-color, #e7ebf4);
+    }
+
+    &#{$block}_background_contrast #{$block}__card {
+        background-color: var(
+            --pc-promo-banner-contrast-color,
+            var(--g-color-private-black-1000-solid)
+        );
+    }
+
+    &#{$block}_background_brand #{$block}__card {
+        background-color: var(--g-color-base-brand);
+    }
+
+    &#{$block}_background_outline #{$block}__card {
+        box-shadow: inset 0 0 0 1px var(--g-color-line-generic);
+    }
+
+    #{$block}__content,
+    #{$block}__media {
+        box-sizing: border-box;
+        flex: 1 1 50%;
+        min-width: 0;
+    }
+
+    #{$block}__content {
+        display: flex;
+        flex-direction: column;
+        padding: $indentXL;
+        overflow-wrap: anywhere;
+
+        .pc-content__text .yfm {
+            display: block;
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        .pc-content__buttons {
+            align-items: center;
+            row-gap: $indentXXS;
+        }
+    }
+
+    #{$block}__media {
+        position: relative;
+        overflow: hidden;
+
+        &:not(:where(#{$block}__media_padding)) {
+            --pc-image-padding: 0px;
+        }
+    }
+
+    #{$block}__media picture {
+        position: absolute;
+        inset: var(--pc-image-padding);
+        display: block;
+        overflow: hidden;
+        border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+    }
+
+    #{$block}__image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &#{$block}_background_brand #{$block}__content .pc-content__text a {
+        color: inherit;
+        text-decoration: underline;
+    }
+
+    &#{$block}_image-position_default #{$block}__media_no-inner-radius picture {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    &#{$block}_image-position_reverse #{$block}__media {
+        order: -1;
+    }
+
+    &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
+        #{$block}__card {
+            flex-direction: column;
+            max-height: none;
+        }
+
+        #{$block}__content {
+            align-items: flex-start;
+            padding: $indentM;
+        }
+
+        &#{$block}_image-position_default #{$block}__media {
+            order: -1;
+        }
+
+        &#{$block}_image-position_reverse #{$block}__media {
+            order: 1;
+        }
+
+        #{$block}__media {
+            flex: none;
+            width: 100%;
+            height: 344px;
+        }
+
+        &#{$block}_image-position_default #{$block}__media_no-inner-radius picture {
+            border-top-left-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+            border-top-left-radius: 0;
+        }
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
+        padding: var(--pc-promo-banner-padding, #{$indentL} #{$indentSM});
+
+        #{$block}__media {
+            height: 184px;
+        }
+    }
+}
