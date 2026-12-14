@@ -53,7 +53,7 @@ $block: '.#{$ns}video-button';
     &_text {
         padding: $indentXS $indentM;
         font-weight: 400;
-        @include text-size(header-2);
+        @include text-header-2();
 
         width: auto;
         height: auto;
@@ -68,7 +68,7 @@ $block: '.#{$ns}video-button';
 
     @media only screen and (max-width: map-get($gridBreakpoints, 'sm')) {
         &_text {
-            @include text-size(header-1);
+            @include text-header-1();
         }
     }
 }
