@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {getTokenColor} from '../../../../playwright/core/getTokenColor';
 import {expect, test} from '../../../../playwright/core/index';
 import BasicCard from '../BasicCard';
 
@@ -156,9 +157,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
                 'background-color',
                 colorScheme === 'dark' ? 'rgb(38, 52, 73)' : 'rgb(234, 241, 255)',
             );
-            const inheritedHover = await local.evaluate((el) =>
-                getComputedStyle(el).getPropertyValue('--g-color-base-generic-hover').trim(),
-            );
+            const inheritedHover = await getTokenColor(local, '--g-color-base-generic-hover');
             await local.hover();
             await expect(local).toHaveCSS('background-color', inheritedHover);
             const ownHover = page
@@ -214,19 +213,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
                     </div>,
                 );
                 const card = page.locator('.pc-basic-card');
-                const tokens = await card.evaluate((el) => {
-                    const style = getComputedStyle(el);
-                    return {
-                        base: style.getPropertyValue('--g-color-base-float').trim(),
-                        hover: style.getPropertyValue('--pc-color-base-float-hover').trim(),
-                    };
-                });
-                await expect(card).toHaveCSS('background-color', tokens.base);
+                const base = await getTokenColor(card, '--g-color-base-float');
+                const hover =
+                    border === 'shadow'
+                        ? await getTokenColor(card, '--pc-color-base-float-hover')
+                        : base;
+                await expect(card).toHaveCSS('background-color', base);
                 await card.hover();
-                await expect(card).toHaveCSS(
-                    'background-color',
-                    border === 'shadow' ? tokens.hover : tokens.base,
-                );
+                await expect(card).toHaveCSS('background-color', hover);
                 await page.locator('[data-qa=scope]').evaluate((el) => {
                     el.style.setProperty('--pc-card-background-color', 'rgb(18, 52, 86)');
                     el.style.setProperty('--pc-card-border-color', 'rgb(69, 103, 137)');
@@ -286,14 +280,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
                 for (const [index, border] of ['shadow', 'line', 'none'].entries()) {
                     await page.mouse.move(0, 0);
                     const card = cards.nth(index);
-                    const defaults = await card.evaluate((el) => {
-                        const style = getComputedStyle(el);
-                        return {
-                            background: style.getPropertyValue('--g-color-base-float').trim(),
-                            hover: style.getPropertyValue('--pc-color-base-float-hover').trim(),
-                            border: style.getPropertyValue('--g-color-line-generic').trim(),
-                        };
-                    });
+                    const defaults = {
+                        background: await getTokenColor(card, '--g-color-base-float'),
+                        hover: await getTokenColor(card, '--pc-color-base-float-hover'),
+                        border: await getTokenColor(card, '--g-color-line-generic'),
+                    };
                     const background =
                         colorScheme === 'dark' ? 'rgb(48, 52, 59)' : 'rgb(239, 242, 248)';
                     const hover = colorScheme === 'dark' ? 'rgb(61, 67, 77)' : 'rgb(227, 232, 242)';

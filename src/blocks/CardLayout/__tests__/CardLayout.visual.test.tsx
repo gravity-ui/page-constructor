@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {getTokenColor} from '../../../../playwright/core/getTokenColor';
 import {expect, test} from '../../../../playwright/core/index';
 import CardLayout from '../CardLayout';
 
@@ -53,9 +54,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
             );
             const image = page.locator('.pc-card-layout-block__image');
             await expect(image).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-            const border = await image.evaluate((el) =>
-                getComputedStyle(el).getPropertyValue('--g-color-line-generic').trim(),
-            );
+            const border = await getTokenColor(image, '--g-color-line-generic');
             await expect(image).toHaveCSS('border-top-color', border);
         });
     });
