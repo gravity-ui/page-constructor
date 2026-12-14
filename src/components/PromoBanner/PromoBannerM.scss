@@ -51,14 +51,6 @@ $block: '.#{$ns}promo-banner';
         padding: $indentM;
         overflow-wrap: anywhere;
 
-        .pc-content__text .yfm {
-            display: block;
-
-            > :last-child {
-                margin-bottom: 0;
-            }
-        }
-
         .pc-content__buttons {
             align-items: center;
             row-gap: $indentXXS;
@@ -105,7 +97,6 @@ $block: '.#{$ns}promo-banner';
     #{$block}__media picture {
         position: absolute;
         inset: var(--pc-image-padding);
-        display: block;
         overflow: hidden;
         border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
     }
@@ -121,7 +112,7 @@ $block: '.#{$ns}promo-banner';
         color: var(--g-color-text-brand-contrast);
     }
 
-    &#{$block}_background_brand :is(.pc-content__title, .pc-content__text, .pc-content__links) {
+    &#{$block}_background_brand :is(.pc-content__title, .pc-content__text) {
         --g-color-text-primary: currentColor;
         --pc-text-header-color: currentColor;
     }
@@ -146,7 +137,6 @@ $block: '.#{$ns}promo-banner';
         }
 
         #{$block}__content {
-            align-items: flex-start;
             justify-content: flex-start;
             width: 100%;
 
@@ -169,7 +159,6 @@ $block: '.#{$ns}promo-banner';
 
             picture {
                 inset: 0;
-                border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
             }
         }
 

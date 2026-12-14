@@ -43,7 +43,6 @@ const contrastButtons: StoryButtons = [
     {...data.buttons[0], theme: 'normal-contrast'},
     {...data.buttons[1], theme: 'outlined-contrast'},
 ];
-const brandButtons: StoryButtons = [contrastButtons[0], defaultStoryButtons[1]];
 
 const buttonVariants: {label: string; buttons: StoryButtons}[] = [
     {label: 'Without buttons', buttons: []},
@@ -65,7 +64,7 @@ const backgrounds: {
 }[] = [
     {label: 'base', background: 'base'},
     {label: 'contrast', background: 'contrast', theme: 'dark', buttons: contrastButtons},
-    {label: 'brand', background: 'brand', buttons: brandButtons},
+    {label: 'brand', background: 'brand', theme: 'dark', buttons: contrastButtons},
     {label: 'outline', background: 'outline'},
     {label: 'Custom color', background: '#e9b8ff'},
 ];
@@ -163,6 +162,14 @@ export function createPromoBannerStories<Props extends PromoBannerMProps & React
                         {...args}
                         background={background}
                         theme={theme ?? args.theme}
+                        image={
+                            background === 'brand' && args.image
+                                ? {
+                                      ...args.image,
+                                      src: getThemedValue(args.image.src, PageTheme.Light),
+                                  }
+                                : args.image
+                        }
                         buttons={buttons ?? args.buttons}
                     />
                 </section>

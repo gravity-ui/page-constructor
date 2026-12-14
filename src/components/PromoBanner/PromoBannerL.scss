@@ -45,23 +45,8 @@ $block: '.#{$ns}promo-banner';
     }
 
     #{$block}__content {
-        display: flex;
-        flex-direction: column;
         padding: $indentXL;
         overflow-wrap: anywhere;
-
-        .pc-content__text .yfm {
-            display: block;
-
-            > :last-child {
-                margin-bottom: 0;
-            }
-        }
-
-        .pc-content__buttons {
-            align-items: center;
-            row-gap: $indentXXS;
-        }
     }
 
     #{$block}__media {
@@ -76,7 +61,6 @@ $block: '.#{$ns}promo-banner';
     #{$block}__media picture {
         position: absolute;
         inset: var(--pc-image-padding);
-        display: block;
         overflow: hidden;
         border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
     }
@@ -114,7 +98,6 @@ $block: '.#{$ns}promo-banner';
         }
 
         #{$block}__content {
-            align-items: flex-start;
             padding: $indentM;
         }
 

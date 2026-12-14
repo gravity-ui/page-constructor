@@ -26,6 +26,7 @@ Compact promotional banner with a square image, text, and side actions on deskto
 The image is always on the left on desktop and above content on narrower screens. `hasPadding` and `hasRadius` default to `true`; disabling radius also removes image padding. Below 1081 px, the image stays 104×104 px with a 32 px outer inset. Disabling padding does not change its radius there; `hasRadius={false}` makes it square.
 
 Each background preset uses its own CSS variable. As in Hero, `theme` controls the content palette and `buttons[].theme` controls each button. For a black `contrast` banner, set `theme="dark"` and choose contrast button themes explicitly.
+The `brand` example in the Background story uses `theme="dark"`, contrast buttons, and the light image from the design.
 
 ```tsx
 <PromoBannerM
