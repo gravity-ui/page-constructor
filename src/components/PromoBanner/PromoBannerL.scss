@@ -91,7 +91,7 @@ $block: '.#{$ns}promo-banner';
         border-bottom-right-radius: 0;
     }
 
-    @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
+    @media (max-width: 930px) {
         #{$block}__card {
             flex-direction: column;
             max-height: none;
