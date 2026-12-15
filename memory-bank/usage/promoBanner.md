@@ -4,6 +4,8 @@
 
 `PromoBannerL` and `PromoBannerM` are standalone promotional components grouped in `src/components/PromoBanner/`, with independent XL/L/M/S content sizes. Both are exported through `src/components/index.ts` and the package entry point. The existing `BannerBlock` and `BannerCard` keep their separate APIs.
 
+[PromoBannerS](promoBannerS.md) lives in the same folder and uses the Cloud Components `CardBanner` API with its own S/M/L card sizes.
+
 ## Usage Graph
 
 ```mermaid

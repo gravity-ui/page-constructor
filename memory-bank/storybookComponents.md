@@ -34,7 +34,7 @@ The following components in the src/components directory have Storybook stories:
 20. **Media**: Handles various media types. ✅ [Usage documented](usage/media.md)
 21. **MetaInfo**: Displays metadata information. ✅ [Usage documented](usage/metaInfo.md)
 22. **OverflowScroller**: Creates scrollable containers for overflowing content. ✅ [Usage documented](usage/overflowScroller.md)
-23. **PromoBannerL / PromoBannerM**: Separate promotional components under `Components/Banners/PromoBanner/PromoBannerL` and `Components/Banners/PromoBanner/PromoBannerM`, both with a `Buttons` story comparing action counts and themes. ✅ [L usage](usage/promoBannerL.md) · [M usage](usage/promoBannerM.md) · [Shared behavior](usage/promoBanner.md)
+23. **PromoBannerL / PromoBannerM / PromoBannerS**: Separate story groups under `Components/Banners/PromoBanner/`. L and M compare button counts and themes; S shows the card sizes and palettes from Cloud Components. ✅ [L usage](usage/promoBannerL.md) · [M usage](usage/promoBannerM.md) · [S usage](usage/promoBannerS.md)
 24. **ReactPlayer**: Wraps the react-player library for video playback. ✅ [Usage documented](usage/reactPlayer.md)
 25. **Table**: Renders table components. ✅ [Usage documented](usage/table.md)
 26. **Title**: Displays styled title elements. ✅ [Usage documented](usage/title.md)
