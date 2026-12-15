@@ -48,48 +48,15 @@ test.describe('InputBanner', () => {
         );
 
         await expect(
-            page.locator('.pc-input-banner_variant_contrast .pc-input-banner__card'),
+            page.locator('.pc-input-banner_background_contrast .pc-input-banner__card'),
         ).toHaveCSS('background-color', 'rgb(0, 0, 0)');
         await expect(
-            page.locator('.pc-input-banner_variant_brand .pc-input-banner__card'),
-        ).toHaveCSS('background-color', 'rgb(42, 159, 255)');
-        const brandButtonColor = await page
-            .locator('.pc-input-banner_variant_brand .pc-input-banner__button')
-            .first()
-            .evaluate((button) => getComputedStyle(button, '::before').backgroundColor);
-        expect(brandButtonColor).toBe('rgb(255, 255, 255)');
-        const brandButton = page
-            .locator('.pc-input-banner_variant_brand .pc-input-banner__button')
-            .first();
-        const brandButtonTextColor = await brandButton.evaluate(
-            (button) => getComputedStyle(button).color,
+            page.locator('.pc-input-banner_background_outline .pc-input-banner__card'),
+        ).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(page.locator('[data-qa="custom-card"]')).toHaveCSS(
+            'background-color',
+            'rgb(233, 184, 255)',
         );
-        await brandButton.hover();
-        await expect(brandButton).toHaveCSS('color', brandButtonTextColor);
-        await page.mouse.move(0, 0);
-        for (const variant of ['outline', 'custom']) {
-            const buttonColor = await page
-                .locator(`.pc-input-banner_variant_${variant} .pc-input-banner__button`)
-                .first()
-                .evaluate((button) => getComputedStyle(button, '::before').backgroundColor);
-            expect(buttonColor).toBe('rgb(42, 159, 255)');
-        }
-        await expect(
-            page.locator('.pc-input-banner_variant_outline .pc-input-banner__card'),
-        ).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-        await expect(
-            page.locator('.pc-input-banner_variant_custom .pc-input-banner__card'),
-        ).toHaveCSS('background-color', 'rgb(233, 184, 255)');
-        await expect(
-            page.locator(
-                '.pc-input-banner_variant_brand .pc-input-banner__panel_default .pc-title-item__text',
-            ),
-        ).toHaveCSS('color', 'rgb(255, 255, 255)');
-        await expect(
-            page.locator(
-                '.pc-input-banner_variant_custom .pc-input-banner__panel_default .pc-title-item',
-            ),
-        ).toHaveCSS('color', 'rgb(35, 5, 44)');
 
         await defaultDelay();
         await expectScreenshot({skipTheme: 'dark'});
@@ -156,7 +123,7 @@ test.describe('InputBanner', () => {
                 </div>,
             );
             await defaultDelay();
-            await expect(page.locator('.pc-input-banner')).toHaveCount(2);
+            await expect(page.locator('.pc-input-banner__theme.g-root_theme_dark')).toHaveCount(2);
             await expectScreenshot({skipTheme: 'dark'});
         });
     }

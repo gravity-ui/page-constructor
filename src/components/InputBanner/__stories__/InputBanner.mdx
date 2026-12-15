@@ -8,10 +8,11 @@ import * as InputBannerStories from './InputBanner.stories.tsx';
 
 ## Parameters
 
-- `title`, `description`, `contentSize` — text rendered by `Content` (`l` by default).
-- `input`, `button` — required form controls. `button` submits the form; `checkbox` is optional.
+- `title`, `description`, `contentSize` — text rendered by `Content` (`l` by default). Pass inline YFM output for the title and block YFM output for the description.
+- `input`, `button` — required form controls. `button` submits the form; `checkbox` is optional. Set `button.theme` to change the button appearance.
 - `onSubmit(value, checkboxChecked, event)` — reports form values. The parent controls `state` (`default` or `success`); `successContent` is required for the success state.
-- `variant` — `base` (default), `contrast`, `brand`, `outline`, or `custom`. `background` is required for `custom`.
+- `theme` — `default` follows the page theme. `light` and `dark` select the palette of the content and the form.
+- `background` — `base` (default), `contrast`, `brand`, `outline`, a CSS color, or `{light, dark}`. Presets use the same CSS tokens regardless of the banner theme. `outline` has a transparent fill.
 - `style`, `className`, `qa` — CSS overrides and test hooks.
 
 </StoryTemplate>

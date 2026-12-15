@@ -1,48 +1,55 @@
-import type * as React from 'react';
+import {
+    BannerExample,
+    contentSizes,
+    contrastButton,
+    darkBackgroundColor,
+    defaultProps,
+} from '../__stories__/examples';
 
-import {ThemeProvider} from '@gravity-ui/uikit';
-
-import {ThemeContext} from '../../../context/theme';
-import {Theme} from '../../../models/common';
-import InputBanner from '../InputBanner';
-import {brandStyle, customBackground, defaultProps} from '../__stories__/examples';
-
-export const Default = () => <InputBanner {...defaultProps} />;
+export const Default = () => <BannerExample {...defaultProps} />;
 export const LongButton = () => (
-    <InputBanner {...defaultProps} button={{text: 'Отправить повторно'}} />
+    <BannerExample {...defaultProps} button={{text: 'Отправить повторно'}} />
 );
-export const Success = () => <InputBanner {...defaultProps} state="success" />;
-
-const DarkWrapper = ({children}: {children: React.ReactNode}) => (
-    <ThemeProvider theme="dark" scoped>
-        <ThemeContext.Provider value={{theme: Theme.Dark}}>{children}</ThemeContext.Provider>
-    </ThemeProvider>
-);
+export const Success = () => <BannerExample {...defaultProps} state="success" />;
 
 export const DarkTheme = () => (
-    <DarkWrapper>
-        <InputBanner {...defaultProps} />
-    </DarkWrapper>
+    <BannerExample
+        {...defaultProps}
+        theme="dark"
+        background={darkBackgroundColor}
+        button={contrastButton}
+    />
 );
 export const DarkSuccess = () => (
-    <DarkWrapper>
-        <InputBanner {...defaultProps} state="success" />
-    </DarkWrapper>
+    <BannerExample
+        {...defaultProps}
+        state="success"
+        theme="dark"
+        background={darkBackgroundColor}
+        successContent={{
+            ...defaultProps.successContent,
+            button: {...defaultProps.successContent.button, theme: 'normal-contrast'},
+        }}
+    />
 );
 
-export const Contrast = () => <InputBanner {...defaultProps} variant="contrast" />;
-export const Brand = () => <InputBanner {...defaultProps} style={brandStyle} variant="brand" />;
-export const Outline = () => <InputBanner {...defaultProps} variant="outline" />;
+export const Contrast = () => (
+    <BannerExample {...defaultProps} background="contrast" theme="dark" button={contrastButton} />
+);
+export const Brand = () => (
+    <BannerExample {...defaultProps} background="brand" theme="dark" button={contrastButton} />
+);
+export const Outline = () => <BannerExample {...defaultProps} background="outline" />;
 export const Custom = () => (
-    <InputBanner {...defaultProps} variant="custom" background={customBackground} />
+    <BannerExample {...defaultProps} background="#e9b8ff" theme="light" qa="custom" />
 );
 
 export const ContentSizes = () => (
     <div>
-        {(['xl', 'l', 'm', 's'] as const).map((contentSize) => (
+        {contentSizes.map((contentSize) => (
             <section key={contentSize}>
                 <h3>{contentSize.toUpperCase()}</h3>
-                <InputBanner {...defaultProps} contentSize={contentSize} />
+                <BannerExample {...defaultProps} contentSize={contentSize} />
             </section>
         ))}
     </div>

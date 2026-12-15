@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import {Checkbox, TextInput} from '@gravity-ui/uikit';
+import {Checkbox, TextInput, ThemeProvider} from '@gravity-ui/uikit';
 
 import {useTheme} from '../../context/theme';
 import {Theme} from '../../models/common';
@@ -21,8 +21,8 @@ export const InputBanner = ({
     successContent,
     state = 'default',
     contentSize = 'l',
-    variant = 'base',
-    background,
+    theme = 'default',
+    background: themedBackground = 'base',
     input,
     button,
     checkbox,
@@ -35,34 +35,17 @@ export const InputBanner = ({
     const [checkboxChecked, setCheckboxChecked] = React.useState(
         checkbox?.checked ?? checkbox?.defaultChecked ?? false,
     );
-    const theme = useTheme();
-    let bannerTheme: Theme | undefined = theme;
-    if (variant === 'contrast') {
-        bannerTheme = theme === Theme.Dark ? Theme.Light : Theme.Dark;
-    } else if (variant === 'brand') {
-        bannerTheme = undefined;
-    }
+    const pageTheme = useTheme();
+    const resolvedTheme = theme === 'default' ? pageTheme : (theme as Theme);
+    const background = getThemedValue(themedBackground, resolvedTheme);
+    const isPreset =
+        background === 'base' ||
+        background === 'contrast' ||
+        background === 'brand' ||
+        background === 'outline';
     const isSuccess = state === 'success';
-    const contentTheme = variant === 'custom' ? undefined : bannerTheme;
     const inputName = input.name ?? 'input-banner-value';
     const checkboxName = checkbox?.name ?? 'input-banner-checkbox';
-    const cardStyle: React.CSSProperties =
-        variant === 'custom' && background
-            ? {
-                  backgroundColor: getThemedValue(background.color, theme),
-                  color: background.textColor && getThemedValue(background.textColor, theme),
-              }
-            : {};
-    const defaultButtonTheme =
-        bannerTheme === Theme.Dark || variant === 'brand' ? 'normal-contrast' : 'contrast';
-    const submitButtonClassName = b('button', {default: !button.theme}, button.className);
-    const successButtonClassName =
-        successContent?.button &&
-        b(
-            'button',
-            {success: true, default: !successContent.button.theme},
-            successContent.button.className,
-        );
 
     const handleInputUpdate = (nextValue: string) => {
         setInputValue(nextValue);
@@ -85,94 +68,95 @@ export const InputBanner = ({
 
     return (
         <div
-            className={b(
-                {
-                    state,
-                    variant,
-                    theme: bannerTheme,
-                },
-                className,
-            )}
+            className={b({state, background: isPreset ? background : undefined}, className)}
             style={style}
             data-qa={qa}
         >
-            <div className={b('card')} style={cardStyle} data-qa={qa && `${qa}-card`}>
-                <div className={b('panels')}>
-                    <div className={b('panel', {default: true})} aria-hidden={isSuccess}>
-                        <Content
-                            className={b('content')}
-                            title={title}
-                            text={description}
-                            size={contentSize}
-                            theme={contentTheme}
-                            colSizes={{all: 12}}
-                        />
-                        <form className={b('form')} onSubmit={handleSubmit}>
-                            <div className={b('controls')}>
-                                <TextInput
-                                    {...input}
-                                    className={b('input', input.className)}
-                                    size={input.size ?? 'xl'}
-                                    name={inputName}
-                                    onUpdate={handleInputUpdate}
-                                    disabled={isSuccess || input.disabled}
-                                />
-                                <Button
-                                    {...button}
-                                    className={submitButtonClassName}
-                                    size={button.size ?? 'xl'}
-                                    theme={button.theme ?? defaultButtonTheme}
-                                    extraProps={{
-                                        ...button.extraProps,
-                                        type: 'submit',
-                                        disabled: isSuccess || button.extraProps?.disabled,
-                                    }}
-                                />
-                            </div>
-                            {checkbox && (
-                                <Checkbox
-                                    {...checkbox}
-                                    className={b('checkbox', checkbox.className)}
-                                    size={checkbox.size ?? 'xl'}
-                                    name={checkboxName}
-                                    onUpdate={handleCheckboxUpdate}
-                                    disabled={isSuccess || checkbox.disabled}
-                                />
-                            )}
-                        </form>
-                    </div>
-                    {successContent && (
-                        <div
-                            className={b('panel', {success: true})}
-                            aria-hidden={!isSuccess}
-                            role="status"
-                        >
+            <div
+                className={b('card')}
+                style={isPreset ? undefined : {backgroundColor: background}}
+                data-qa={qa && `${qa}-card`}
+            >
+                <ThemeProvider theme={resolvedTheme} scoped rootClassName={b('theme')}>
+                    <div className={b('panels')}>
+                        <div className={b('panel', {default: true})} aria-hidden={isSuccess}>
                             <Content
                                 className={b('content')}
-                                title={successContent.title}
-                                text={successContent.description}
+                                title={title}
+                                text={description}
                                 size={contentSize}
-                                theme={contentTheme}
+                                theme={theme}
                                 colSizes={{all: 12}}
                             />
-                            {successContent.button && (
-                                <Button
-                                    {...successContent.button}
-                                    className={successButtonClassName}
-                                    size={successContent.button.size ?? 'xl'}
-                                    theme={successContent.button.theme ?? defaultButtonTheme}
-                                    extraProps={{
-                                        ...successContent.button.extraProps,
-                                        type: 'button',
-                                        disabled:
-                                            !isSuccess ||
-                                            successContent.button.extraProps?.disabled,
-                                    }}
-                                />
-                            )}
+                            <form className={b('form')} onSubmit={handleSubmit}>
+                                <div className={b('controls')}>
+                                    <TextInput
+                                        {...input}
+                                        className={b('input', input.className)}
+                                        size={input.size ?? 'xl'}
+                                        name={inputName}
+                                        onUpdate={handleInputUpdate}
+                                        disabled={isSuccess || input.disabled}
+                                    />
+                                    <Button
+                                        {...button}
+                                        className={b('button', button.className)}
+                                        size={button.size ?? 'xl'}
+                                        extraProps={{
+                                            ...button.extraProps,
+                                            type: 'submit',
+                                            disabled: isSuccess || button.extraProps?.disabled,
+                                        }}
+                                    />
+                                </div>
+                                {checkbox && (
+                                    <Checkbox
+                                        {...checkbox}
+                                        className={b('checkbox', checkbox.className)}
+                                        size={checkbox.size ?? 'xl'}
+                                        name={checkboxName}
+                                        onUpdate={handleCheckboxUpdate}
+                                        disabled={isSuccess || checkbox.disabled}
+                                    />
+                                )}
+                            </form>
                         </div>
-                    )}
-                </div>
+                        {successContent && (
+                            <div
+                                className={b('panel', {success: true})}
+                                aria-hidden={!isSuccess}
+                                role="status"
+                            >
+                                <Content
+                                    className={b('content')}
+                                    title={successContent.title}
+                                    text={successContent.description}
+                                    size={contentSize}
+                                    theme={theme}
+                                    colSizes={{all: 12}}
+                                />
+                                {successContent.button && (
+                                    <Button
+                                        {...successContent.button}
+                                        className={b(
+                                            'button',
+                                            {success: true},
+                                            successContent.button.className,
+                                        )}
+                                        size={successContent.button.size ?? 'xl'}
+                                        extraProps={{
+                                            ...successContent.button.extraProps,
+                                            type: 'button',
+                                            disabled:
+                                                !isSuccess ||
+                                                successContent.button.extraProps?.disabled,
+                                        }}
+                                    />
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </ThemeProvider>
             </div>
         </div>
     );

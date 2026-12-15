@@ -151,22 +151,19 @@ describe('InputBanner', () => {
     test('allows custom themed colors, compact content, and spacing overrides', () => {
         renderBanner({
             ...baseProps,
-            variant: 'custom',
-            background: {color: {light: '#eeeeee', dark: '#111111'}, textColor: 'white'},
+            background: {light: '#eeeeee', dark: '#111111'},
             contentSize: 'm',
             style: {'--pc-input-banner-padding': '0'} as React.CSSProperties,
             checkbox: undefined,
         });
         const banner = screen.getByTestId('input-banner');
 
-        expect(banner).toHaveClass('pc-input-banner_variant_custom');
         expect(screen.getByRole('heading', {name: 'Get the guide'})).toHaveClass(
             'pc-title-item_size_sm',
         );
         expect(banner).toHaveStyle({'--pc-input-banner-padding': '0'});
         expect(screen.getByTestId('input-banner-card')).toHaveStyle({
             backgroundColor: '#eeeeee',
-            color: 'white',
         });
         expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     });
@@ -174,8 +171,7 @@ describe('InputBanner', () => {
     test('resolves custom colors from the page theme', () => {
         const props = {
             ...baseProps,
-            variant: 'custom' as const,
-            background: {color: {light: '#eeeeee', dark: '#111111'}},
+            background: {light: '#eeeeee', dark: '#111111'},
         };
         const {rerender} = render(
             <ThemeContext.Provider value={{theme: Theme.Dark}}>
@@ -185,7 +181,6 @@ describe('InputBanner', () => {
             </ThemeContext.Provider>,
         );
 
-        expect(screen.getByTestId('input-banner')).toHaveClass('pc-input-banner_theme_dark');
         expect(screen.getByTestId('input-banner-card')).toHaveStyle({backgroundColor: '#111111'});
 
         rerender(
@@ -196,49 +191,45 @@ describe('InputBanner', () => {
             </ThemeContext.Provider>,
         );
 
-        expect(screen.getByTestId('input-banner')).toHaveClass('pc-input-banner_theme_light');
         expect(screen.getByTestId('input-banner-card')).toHaveStyle({backgroundColor: '#eeeeee'});
     });
 
-    test('uses a contrasting palette for the contrast variant', () => {
-        renderBanner({...baseProps, variant: 'contrast'});
-
-        const banner = screen.getByTestId('input-banner');
-        expect(banner).toHaveClass('pc-input-banner_variant_contrast');
-        expect(banner).toHaveClass('pc-input-banner_theme_dark');
-        expect(screen.getByRole('button', {name: 'Send'})).toHaveClass(
-            'pc-button-block_theme_normal-contrast',
-        );
-    });
-
-    test('preserves an explicit button theme on the brand variant', () => {
+    test('resolves the background using the explicit theme inside a light page', () => {
         renderBanner({
             ...baseProps,
-            variant: 'brand',
+            theme: 'dark',
+            background: {light: '#eeeeee', dark: '#111111'},
+        });
+
+        expect(screen.getByTestId('input-banner-card')).toHaveStyle({backgroundColor: '#111111'});
+    });
+
+    test('preserves an explicit button theme on the brand background', () => {
+        renderBanner({
+            ...baseProps,
+            theme: 'dark',
+            background: 'brand',
             button: {text: 'Send', theme: 'outlined'},
         });
 
         expect(screen.getByRole('button', {name: 'Send'})).toHaveClass(
             'pc-button-block_theme_outlined',
         );
-        expect(screen.getByRole('button', {name: 'Send'})).not.toHaveClass(
-            'pc-input-banner__button_brand-default',
-        );
     });
 
-    test('uses contrasting button themes for base and brand variants', () => {
+    test('uses the shared button theme when no button theme is passed', () => {
         const {rerender} = renderBanner(baseProps);
         expect(screen.getByRole('button', {name: 'Send'})).toHaveClass(
-            'pc-button-block_theme_contrast',
+            'pc-button-block_theme_normal',
         );
 
         rerender(
             <ThemeProvider theme="light">
-                <InputBanner {...baseProps} variant="brand" />
+                <InputBanner {...baseProps} background="contrast" />
             </ThemeProvider>,
         );
         expect(screen.getByRole('button', {name: 'Send'})).toHaveClass(
-            'pc-button-block_theme_normal-contrast',
+            'pc-button-block_theme_normal',
         );
     });
 });
