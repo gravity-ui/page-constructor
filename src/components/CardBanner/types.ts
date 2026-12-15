@@ -1,31 +1,26 @@
 import type * as React from 'react';
 
+import type {ContentSize, ContentTheme, ImageProps} from '../../models';
 import type {ThemeSupporting} from '../../utils/theme';
 import type {ButtonProps} from '../Button/Button';
-import type {ImageProps} from '../Image/Image';
 
-export type CardBannerSize = 'xl' | 'l' | 'm' | 's';
-export type CardBannerVariant = 'base' | 'contrast' | 'brand' | 'outline' | 'custom';
+export type CardBannerBackgroundPreset = 'base' | 'contrast' | 'brand' | 'outline';
+export type CardBannerBackground = ThemeSupporting<CardBannerBackgroundPreset | string>;
 
-export interface CardBannerBackgroundProps {
-    color: ThemeSupporting<string>;
-    textColor?: ThemeSupporting<string>;
+export interface CardBannerImageProps {
+    src: ThemeSupporting<ImageProps & {hide?: never}>;
+    hasPadding?: boolean;
 }
 
-interface CardBannerBaseProps {
+export interface CardBannerProps {
     title: string;
     description?: string;
-    size?: CardBannerSize;
-    image?: ThemeSupporting<ImageProps & {src: string}>;
-    imageBorder?: boolean;
+    contentSize?: ContentSize;
+    theme?: ContentTheme;
+    image?: CardBannerImageProps | false;
+    background?: CardBannerBackground;
     buttons?: readonly [] | readonly [ButtonProps] | readonly [ButtonProps, ButtonProps];
     className?: string;
     style?: React.CSSProperties;
     qa?: string;
 }
-
-export type CardBannerProps = CardBannerBaseProps &
-    (
-        | {variant?: Exclude<CardBannerVariant, 'custom'>; background?: never}
-        | {variant: 'custom'; background: CardBannerBackgroundProps}
-    );

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`CardBanner` is a vertical banner card with an optional image, YFM title and description, and up to two actions. It follows the width of its container. The card supports light and dark themes, four content sizes, five background variants, and a configurable image inset.
+`CardBanner` is a vertical banner card with an optional image, YFM title and description, and up to two actions. It follows the width of its container. The card supports an explicit content theme, four content sizes, preset and custom backgrounds, and optional padding around the image.
 
 The older `BannerCard` sub-block belongs to the `Banner` block and uses a horizontal layout. `CardBanner` is a separate component for the new banner system.
 
@@ -26,8 +26,9 @@ No production consumers yet; see `Components/Banners/CardBanner` in Storybook.
 
 - **File**: `src/components/CardBanner/CardBanner.tsx`
 - **Required prop**: `title`.
-- **Optional content**: `description`, `buttons` (zero to two), and `size` (`xl`, `l`, `m`, `s`; default `l`).
-- **Image**: `image` accepts light/dark themed `ImageProps` with a required `src`; `imageBorder` controls the 4px inset and defaults to `true`. Omit `image` for a text-only card.
-- **Background**: `variant` is `base`, `contrast`, `brand`, `outline`, or `custom`. The custom variant requires themed `background.color` and accepts `background.textColor`.
-- **Styling**: `--pc-border-radius`, `--pc-image-padding`, `--pc-color-base-neutral`, and `--pc-color-base-contrast` control the shared geometry and base palette.
-- **Actions**: The default story shows one button. A search placement can pass `buttons={[]}`. Button props retain the existing analytics and link behavior.
+- **Content**: `contentSize` (`xl`, `l`, `m`, `s`; default `l`) sets the typography and spacing in the shared `Content`. The title and description accept the standard YFM output.
+- **Image**: `image.src` accepts a URL, image props, responsive sources, or themed values. `image.hasPadding` defaults to `true`. The image stays rounded with or without padding. Omit `image` or pass `false` for a text-only card.
+- **Background and theme**: `background` accepts `base`, `contrast`, `brand`, `outline`, CSS colors, or themed strings. The presets keep the same CSS tokens in both themes. `theme` defaults to `default` (page theme); `light` and `dark` select the content palette and resolve themed image and background values independently from the page.
+- **Styling**: `--pc-border-radius`, `--pc-image-padding`, `--pc-color-base-neutral`, and `--pc-color-base-contrast` remain available for overrides.
+- **Actions**: Up to two actions; `buttons[].theme` controls each button. The shared Button defaults to `normal`. The main story shows one `action` button.
+- **Stories**: `Default`, `Background`, `Theme`, `ContentSize`, `Image`, and `Buttons`.
