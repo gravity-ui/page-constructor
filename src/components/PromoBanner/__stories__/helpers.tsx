@@ -30,7 +30,6 @@ const spacingVariants = [
 ];
 const imageVariants = [
     {label: 'With padding', hasPadding: true, hasRadius: true},
-    {label: 'Without padding', hasPadding: false, hasRadius: true},
     {label: 'Without radius', hasRadius: false},
 ];
 type StoryButtons = NonNullable<PromoBannerMProps['buttons']>;
@@ -46,13 +45,6 @@ const buttonVariants: {label: string; buttons: StoryButtons}[] = [
         buttons: [
             {...data.buttons[0], theme: 'action'},
             {...data.buttons[1], theme: 'outlined'},
-        ],
-    },
-    {
-        label: 'Custom button themes',
-        buttons: [
-            {...data.buttons[0], text: 'Raised button', theme: 'raised'},
-            {...data.buttons[1], text: 'Flat button', theme: 'flat'},
         ],
     },
 ];

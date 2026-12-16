@@ -1,3 +1,5 @@
+import * as React from 'react';
+
 import {useTheme} from '../../context/theme';
 import {Theme} from '../../models';
 import Content from '../../sub-blocks/Content/Content';
@@ -7,6 +9,7 @@ import Image from '../Image/Image';
 import {getMediaImage} from '../Media/Image/utils';
 
 import type {PromoBannerLProps} from './types';
+import {useDescriptionLimit} from './useDescriptionLimit';
 import {getBackgroundStyle, isBackgroundPreset} from './utils';
 
 import './PromoBannerL.scss';
@@ -31,6 +34,8 @@ export const PromoBannerL = ({
     const background = getThemedValue(themedBackground, theme);
     const imageProps = getMediaImage(getThemedValue(image.src, theme));
     const {hasPadding = true, hasRadius = true} = image;
+    const cardRef = React.useRef<HTMLDivElement>(null);
+    useDescriptionLimit(cardRef, {actionsBelow: true});
 
     const bannerButtons = buttons
         .slice(0, 2)
@@ -56,6 +61,7 @@ export const PromoBannerL = ({
             style={style}
         >
             <div
+                ref={cardRef}
                 className={b('card')}
                 style={getBackgroundStyle(background)}
                 data-qa={qa && `${qa}-card`}

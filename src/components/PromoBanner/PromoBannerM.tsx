@@ -10,6 +10,7 @@ import Image from '../Image/Image';
 import {getMediaImage} from '../Media/Image/utils';
 
 import type {PromoBannerMProps} from './types';
+import {useDescriptionLimit} from './useDescriptionLimit';
 import {getBackgroundStyle, isBackgroundPreset} from './utils';
 
 import './PromoBannerM.scss';
@@ -33,6 +34,7 @@ export const PromoBannerM = ({
     const background = getThemedValue(themedBackground, theme);
     const cardRef = React.useRef<HTMLDivElement>(null);
     const cardHeight = useHeightCalculator(cardRef);
+    useDescriptionLimit(cardRef);
     const imageProps = image ? getMediaImage(getThemedValue(image.src, theme)) : undefined;
     const {hasPadding = true, hasRadius = true} = image || {};
     const hasMedia = Boolean(imageProps);

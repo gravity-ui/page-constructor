@@ -1,4 +1,5 @@
 @import '../../../styles/variables.scss';
+@import './text-limits';
 
 $block: '.#{$ns}promo-banner';
 
@@ -88,6 +89,16 @@ $block: '.#{$ns}promo-banner';
     &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
+    }
+
+    @media (min-width: 880px) {
+        #{$block}__card {
+            max-height: 472px;
+        }
+
+        #{$block}__content {
+            @include promo-banner-text-limits(3);
+        }
     }
 
     @media (max-width: 879px) {

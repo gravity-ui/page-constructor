@@ -26,6 +26,8 @@ const waitForFonts = (page: Page) =>
     page.evaluate(async () => {
         await document.fonts.ready;
     });
+const isTextClipped = (text: Locator) =>
+    text.evaluate((element) => element.scrollHeight > element.clientHeight);
 const tokenColor = (scope: Locator, token: string) =>
     scope.evaluate((element, name) => {
         const probe = document.createElement('span');
@@ -108,13 +110,13 @@ test.describe('PromoBanner', () => {
         });
     }
 
-    test('medium title-only content is vertically centered with and without images', async ({
+    test('medium title-only content aligns with the actions at each breakpoint', async ({
         mount,
         page,
     }) => {
         await page.setViewportSize({width: 1440, height: 1000});
         const component = await mount(
-            <div style={{width: 1328}}>
+            <div style={{maxWidth: 1328}}>
                 {contentSizes.map((contentSize) => (
                     <div key={contentSize}>
                         <PromoBannerM
@@ -135,7 +137,8 @@ test.describe('PromoBanner', () => {
         );
 
         await waitForFonts(page);
-        for (const banner of await component.locator('.pc-promo-banner').all()) {
+        const banners = await component.locator('.pc-promo-banner').all();
+        for (const banner of banners) {
             const centers = await banner.evaluate((element) => {
                 const center = (selector: string) => {
                     const box = element.querySelector(selector)?.getBoundingClientRect();
@@ -152,15 +155,28 @@ test.describe('PromoBanner', () => {
             expect(centers.title).toBe(centers.card);
             expect(centers.buttons).toBe(centers.card);
         }
+
+        for (const width of [768, 375]) {
+            await page.setViewportSize({width, height: 1000});
+            for (const banner of banners) {
+                const card = await banner.locator('.pc-promo-banner__card').boundingBox();
+                const heading = await banner.locator('.pc-title-item').boundingBox();
+                const actions = await banner.locator('.pc-content__buttons').boundingBox();
+
+                if (!card || !heading || !actions) {
+                    throw new Error('Medium title-only banner was not rendered');
+                }
+
+                expect(heading.x - card.x).toBe(32);
+                expect(actions.x).toBe(heading.x);
+            }
+        }
     });
 
-    test('medium long content keeps the title visible at the height limit', async ({
-        mount,
-        page,
-    }) => {
+    test('medium long content is clipped to two title lines on desktop', async ({mount, page}) => {
         const component = await mount(
             <PromoBannerM
-                title={title}
+                title={`${title} `.repeat(8)}
                 description={`<p>${'A longer description for the banner. '.repeat(60)}</p>`}
                 image={{src: '/story-assets/img_8-12_light.png'}}
                 buttons={buttons}
@@ -170,19 +186,25 @@ test.describe('PromoBanner', () => {
         await waitForFonts(page);
         for (const width of [1440, 1081, 1080, 375]) {
             await page.setViewportSize({width, height: 1000});
+            const descriptionText = component.locator('.pc-content__text .yfm');
+            await expect.poll(() => isTextClipped(descriptionText)).toBe(width >= 1081);
             const card = await component.locator('.pc-promo-banner__card').boundingBox();
             const heading = await component.locator('.pc-title-item').boundingBox();
+            const actions = await component.locator('.pc-content__buttons').boundingBox();
 
-            if (!card || !heading) {
+            if (!card || !heading || !actions) {
                 throw new Error('Medium long content was not rendered');
             }
 
             if (width >= 1081) {
-                expect(card.height).toBe(332);
+                expect(card.height).toBeLessThanOrEqual(256);
                 expect(heading.y - card.y).toBe(32);
+                expect(heading.height).toBe(80);
+                expect(actions.y + actions.height).toBeLessThan(card.y + card.height);
             } else {
-                expect(card.height).toBeGreaterThan(332);
+                expect(card.height).toBeGreaterThan(256);
                 expect(heading.y - card.y).toBe(168);
+                expect(heading.height).toBeGreaterThan(80);
             }
         }
     });
@@ -294,6 +316,10 @@ test.describe('PromoBanner', () => {
             expect(Math.round(media.height)).toBe(Math.round(card.height));
             expect(content.x + content.width).toBe(media.x);
             await expect(component.locator('.pc-content__buttons .pc-button-block')).toHaveCount(2);
+            await expect(component.locator('.pc-content__text .yfm')).not.toHaveAttribute(
+                'data-promo-banner-clamped',
+                '',
+            );
             const titleText = component.locator('.pc-title-item .yfm');
             await expect(titleText).toHaveCSS('font-family', /^Inter,/);
             const titleWeight = await titleText.evaluate((element) =>
@@ -344,7 +370,7 @@ test.describe('PromoBanner', () => {
         }
     });
 
-    test('large banner keeps long content and actions visible in every content size', async ({
+    test('large banner truncates long text and keeps actions visible in every content size', async ({
         mount,
         page,
     }) => {
@@ -355,7 +381,7 @@ test.describe('PromoBanner', () => {
                     <PromoBannerL
                         key={contentSize}
                         contentSize={contentSize}
-                        title={title}
+                        title={`${title} `.repeat(8)}
                         description={`<p>${'A longer description for the banner. '.repeat(60)}</p>`}
                         image={{src: '/story-assets/img_8-12_light.png'}}
                         buttons={buttons}
@@ -368,15 +394,31 @@ test.describe('PromoBanner', () => {
         await waitForFonts(page);
         for (const width of [1440, 936, 880, 879, 375]) {
             await page.setViewportSize({width, height: 1000});
+            const isDesktop = await page.evaluate(
+                () => window.matchMedia('(min-width: 880px)').matches,
+            );
             for (const contentSize of contentSizes) {
                 const card = component.locator(`[data-qa="banner-${contentSize}-card"]`);
+                const descriptionText = card.locator('.pc-content__text .yfm');
+                await expect.poll(() => isTextClipped(descriptionText)).toBe(isDesktop);
                 const geometry = await card.evaluate((element) => ({
                     cardBottom: element.getBoundingClientRect().bottom,
+                    cardHeight: element.getBoundingClientRect().height,
                     actionsBottom: element
                         .querySelector('.pc-content__buttons')
                         ?.getBoundingClientRect().bottom,
                 }));
 
+                if (isDesktop) {
+                    expect(geometry.cardHeight).toBeLessThanOrEqual(472);
+                    const titleLines = await card.locator('.pc-title-item').evaluate((element) => {
+                        const lineHeight = parseFloat(getComputedStyle(element).lineHeight);
+                        return element.getBoundingClientRect().height / lineHeight;
+                    });
+                    expect(titleLines).toBe(3);
+                } else {
+                    expect(geometry.cardHeight).toBeGreaterThan(472);
+                }
                 expect(geometry.actionsBottom).toBeDefined();
                 expect(geometry.actionsBottom).toBeLessThan(geometry.cardBottom);
             }
