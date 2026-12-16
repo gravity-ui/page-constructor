@@ -31,8 +31,8 @@ NavigationWithInfoLineBanner.args = {
     navigation: {
         ...data.navigation,
         infoLineBanner: {
-            text: 'Открыта регистрация на конференцию Yandex AI Studio Series.',
-            mobileText: 'Открыта регистрация на конференцию Yandex AI Studio Series.',
+            text: 'Registration is open for the annual design conference.',
+            mobileText: 'Registration is open for the annual design conference.',
             url: 'https://example.com/conference',
         },
     } as NavigationData,

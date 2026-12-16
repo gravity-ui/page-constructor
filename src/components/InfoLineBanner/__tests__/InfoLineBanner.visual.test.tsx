@@ -3,7 +3,7 @@ import InfoLineBanner from '../InfoLineBanner';
 
 import {Default, WithLabel} from './helpers';
 
-const figmaText = 'Открыта регистрация на\u00a0конференцию Yandex AI\u00a0Studio Series.';
+const bannerText = 'Registration is open for the annual design conference.';
 
 test.describe('InfoLineBanner', () => {
     test('default desktop banner', async ({mount, page, expectScreenshot, defaultDelay}) => {
@@ -44,7 +44,7 @@ test.describe('InfoLineBanner', () => {
         await mount(
             <div style={{width: 768}}>
                 <InfoLineBanner
-                    text={figmaText}
+                    text={bannerText}
                     url="https://example.com/conference"
                     prefix={{type: 'icon'}}
                 />
@@ -63,7 +63,7 @@ test.describe('InfoLineBanner', () => {
 
     test('switches to mobile below 577px', async ({mount, page}) => {
         await page.setViewportSize({width: 577, height: 200});
-        await mount(<InfoLineBanner text={figmaText} url="https://example.com/conference" />);
+        await mount(<InfoLineBanner text={bannerText} url="https://example.com/conference" />);
 
         await expect(page.locator('.pc-info-line-banner__link')).toHaveCSS('white-space', 'nowrap');
 
@@ -81,8 +81,8 @@ test.describe('InfoLineBanner', () => {
         await mount(
             <div style={{width: 335}}>
                 <InfoLineBanner
-                    text={figmaText}
-                    mobileText="Регистрация открыта"
+                    text={bannerText}
+                    mobileText="Registration is open"
                     url="https://example.com/conference"
                     prefix={{type: 'square-label', text: 'NEW'}}
                 />
@@ -103,7 +103,7 @@ test.describe('InfoLineBanner', () => {
         await mount(
             <div style={{width: 375}}>
                 <InfoLineBanner
-                    text={figmaText}
+                    text={bannerText}
                     url="https://example.com/conference"
                     prefix={{type: 'icon'}}
                 />
@@ -123,13 +123,13 @@ test.describe('InfoLineBanner', () => {
         await mount(
             <div style={{width: 1160}}>
                 <InfoLineBanner
-                    text="Открыта регистрация на конференцию"
+                    text="Registration is open for the conference"
                     url="https://example.com/conference"
                     variant="custom"
                     backgroundColor="#a171f2"
                     textColor="#ffffff"
                     prefix={{type: 'rounded-label', text: 'New'}}
-                    suffix={{type: 'text', text: 'Подробнее'}}
+                    suffix={{type: 'text', text: 'Learn more'}}
                 />
             </div>,
         );

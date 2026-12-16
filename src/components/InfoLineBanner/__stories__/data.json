@@ -1,13 +1,13 @@
 {
   "default": {
-    "text": "Открыта регистрация на конференцию Yandex AI Studio Series.",
-    "mobileText": "Открыта регистрация на конференцию Yandex AI Studio Series.",
+    "text": "Registration is open for the annual design conference.",
+    "mobileText": "Registration is open for the annual design conference.",
     "url": "https://example.com/conference"
   },
   "withLabel": {
-    "text": "Открыта регистрация на конференцию Yandex AI Studio Series.",
+    "text": "Registration is open for the annual design conference.",
     "url": "https://example.com/conference",
     "prefix": {"type": "square-label", "text": "NEW"},
-    "suffix": {"type": "text", "text": "Подробнее"}
+    "suffix": {"type": "text", "text": "Learn more"}
   }
 }
