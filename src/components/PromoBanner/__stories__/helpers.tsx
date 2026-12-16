@@ -35,19 +35,19 @@ const imageVariants = [
 ];
 type StoryButtons = NonNullable<PromoBannerMProps['buttons']>;
 
-export const defaultStoryButtons: StoryButtons = [
-    {...data.buttons[0], theme: 'action'},
-    {...data.buttons[1], theme: 'outlined'},
-];
-const contrastButtons: StoryButtons = [
-    {...data.buttons[0], theme: 'normal-contrast'},
-    {...data.buttons[1], theme: 'outlined-contrast'},
-];
+export const defaultStoryButtons: StoryButtons = [{...data.buttons[0], theme: 'action'}];
+const contrastButtons: StoryButtons = [{...data.buttons[0], theme: 'normal-contrast'}];
 
 const buttonVariants: {label: string; buttons: StoryButtons}[] = [
     {label: 'Without buttons', buttons: []},
-    {label: 'One button', buttons: [data.buttons[0]]},
-    {label: 'Two buttons', buttons: [data.buttons[0], data.buttons[1]]},
+    {label: 'One button', buttons: defaultStoryButtons},
+    {
+        label: 'Two buttons',
+        buttons: [
+            {...data.buttons[0], theme: 'action'},
+            {...data.buttons[1], theme: 'outlined'},
+        ],
+    },
     {
         label: 'Custom button themes',
         buttons: [
@@ -66,7 +66,7 @@ const backgrounds: {
     {label: 'contrast', background: 'contrast', theme: 'dark', buttons: contrastButtons},
     {label: 'brand', background: 'brand', theme: 'dark', buttons: contrastButtons},
     {label: 'outline', background: 'outline'},
-    {label: 'Custom color', background: '#e9b8ff'},
+    {label: 'Custom color', background: '#e9b8ff', theme: 'light'},
 ];
 
 export function createPromoBannerStories<Props extends PromoBannerMProps & React.Attributes>(
@@ -75,10 +75,10 @@ export function createPromoBannerStories<Props extends PromoBannerMProps & React
 ) {
     const BannerExample = (args: Props) => {
         const pageTheme = useTheme();
-        const theme = !args.theme || args.theme === 'default' ? pageTheme : args.theme;
-        const hasDarkOutline =
-            theme === PageTheme.Dark &&
-            getThemedValue(args.background, PageTheme.Dark) === 'outline';
+        const {theme = 'default', background = 'base'} = args;
+        const isDark = (theme === 'default' ? pageTheme : theme) === PageTheme.Dark;
+        const darkBackground = isDark ? getThemedValue(background, PageTheme.Dark) : undefined;
+        const hasDarkOutline = darkBackground === 'outline';
 
         const example = (
             <div
@@ -89,6 +89,8 @@ export function createPromoBannerStories<Props extends PromoBannerMProps & React
                         backgroundColor: hasDarkOutline
                             ? 'var(--g-color-base-background)'
                             : undefined,
+                        '--pc-promo-banner-base-color':
+                            darkBackground === 'base' ? '#262626' : undefined,
                         '--g-color-line-generic':
                             pageTheme === PageTheme.Light && !hasDarkOutline
                                 ? '#12398d1a'
@@ -98,6 +100,7 @@ export function createPromoBannerStories<Props extends PromoBannerMProps & React
             >
                 <Component
                     {...args}
+                    theme={isDark ? 'dark' : args.theme}
                     title={yfmTransformInline(args.title)}
                     description={args.description ? yfmTransform(args.description) : undefined}
                 />
@@ -162,14 +165,6 @@ export function createPromoBannerStories<Props extends PromoBannerMProps & React
                         {...args}
                         background={background}
                         theme={theme ?? args.theme}
-                        image={
-                            background === 'brand' && args.image
-                                ? {
-                                      ...args.image,
-                                      src: getThemedValue(args.image.src, PageTheme.Light),
-                                  }
-                                : args.image
-                        }
                         buttons={buttons ?? args.buttons}
                     />
                 </section>

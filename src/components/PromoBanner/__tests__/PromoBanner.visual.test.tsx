@@ -344,7 +344,7 @@ test.describe('PromoBanner', () => {
         }
     });
 
-    test('long content is capped only at desktop widths in every content size', async ({
+    test('large banner keeps long content and actions visible in every content size', async ({
         mount,
         page,
     }) => {
@@ -366,25 +366,19 @@ test.describe('PromoBanner', () => {
         );
 
         await waitForFonts(page);
-        for (const width of [1440, 1100, 1081, 1080, 768, 375]) {
+        for (const width of [1440, 936, 880, 879, 375]) {
             await page.setViewportSize({width, height: 1000});
             for (const contentSize of contentSizes) {
                 const card = component.locator(`[data-qa="banner-${contentSize}-card"]`);
                 const geometry = await card.evaluate((element) => ({
-                    isDesktop: window.matchMedia('(min-width: 1081px)').matches,
-                    height: element.getBoundingClientRect().height,
-                    clientHeight: element.clientHeight,
-                    scrollHeight: element.scrollHeight,
+                    cardBottom: element.getBoundingClientRect().bottom,
+                    actionsBottom: element
+                        .querySelector('.pc-content__buttons')
+                        ?.getBoundingClientRect().bottom,
                 }));
 
-                await expect(card).toHaveCSS('overflow', 'hidden');
-                if (geometry.isDesktop) {
-                    expect(geometry.height).toBe(472);
-                    expect(geometry.scrollHeight).toBeGreaterThan(geometry.clientHeight);
-                } else {
-                    expect(geometry.height).toBeGreaterThan(472);
-                    expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight + 1);
-                }
+                expect(geometry.actionsBottom).toBeDefined();
+                expect(geometry.actionsBottom).toBeLessThan(geometry.cardBottom);
             }
         }
     });

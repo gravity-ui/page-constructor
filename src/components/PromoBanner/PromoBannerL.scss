@@ -13,7 +13,6 @@ $block: '.#{$ns}promo-banner';
         width: 100%;
         min-width: 0;
         min-height: 208px;
-        max-height: 472px;
         overflow: hidden;
         border-radius: var(--pc-border-radius);
     }
@@ -91,10 +90,9 @@ $block: '.#{$ns}promo-banner';
         border-bottom-right-radius: 0;
     }
 
-    @media (max-width: 930px) {
+    @media (max-width: 879px) {
         #{$block}__card {
             flex-direction: column;
-            max-height: none;
         }
 
         #{$block}__content {
