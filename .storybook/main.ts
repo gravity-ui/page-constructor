@@ -31,7 +31,17 @@ const config = {
     staticDirs: ['./public'],
 
     addons: [
-        '@storybook/preset-scss',
+        {
+            name: '@storybook/preset-scss',
+            options: {
+                sassLoaderOptions: {
+                    sassOptions: {
+                        // A BOM in compressed CSS breaks selectors after CSS imports are inlined.
+                        charset: false,
+                    },
+                },
+            },
+        },
         {
             name: '@storybook/addon-essentials',
             options: {
