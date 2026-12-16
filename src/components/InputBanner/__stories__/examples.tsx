@@ -1,6 +1,9 @@
 import * as React from 'react';
 
 import {yfmTransform, yfmTransformInline} from '../../../../.storybook/utils';
+import {useTheme} from '../../../context/theme';
+import {Theme as PageTheme} from '../../../models/common';
+import {getThemedValue} from '../../../utils';
 import InputBanner from '../InputBanner';
 import type {InputBannerBackground, InputBannerProps} from '../types';
 
@@ -48,7 +51,13 @@ const formatTitle = (title: InputBannerProps['title']) =>
         : {...title, text: yfmTransformInline(title.text)};
 
 export const BannerExample = (args: InputBannerProps) => {
-    const {title, description, successContent} = args;
+    const pageTheme = useTheme();
+    const {title, description, successContent, background = 'base', theme = 'default'} = args;
+    const isDark = (theme === 'default' ? pageTheme : theme) === PageTheme.Dark;
+    const hasDarkBase = isDark && getThemedValue(background, PageTheme.Dark) === 'base';
+    const style = hasDarkBase
+        ? {'--pc-color-base-neutral': darkBackgroundColor, ...args.style}
+        : args.style;
     const content = {
         title: formatTitle(title),
         description: description ? yfmTransform(description) : undefined,
@@ -59,6 +68,7 @@ export const BannerExample = (args: InputBannerProps) => {
             <InputBanner
                 {...args}
                 {...content}
+                style={style}
                 successContent={{
                     ...successContent,
                     title: formatTitle(successContent.title),
@@ -70,5 +80,5 @@ export const BannerExample = (args: InputBannerProps) => {
         );
     }
 
-    return <InputBanner {...args} {...content} />;
+    return <InputBanner {...args} {...content} style={style} />;
 };

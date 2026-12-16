@@ -9,7 +9,6 @@ import {
     BannerExample,
     contentSizes,
     contrastButton,
-    darkBackgroundColor,
     defaultProps,
     monochromeBackground,
 } from './examples';
@@ -34,23 +33,13 @@ const BannerExamples = ({examples}: {examples: {label: string; props: InputBanne
     </div>
 );
 
-export const Default: StoryFn<InputBannerProps> = (args) => {
-    const pageTheme = useTheme();
-    const {theme = 'default'} = args;
-    const resolvedTheme = theme === 'default' ? pageTheme : theme;
-    const style =
-        resolvedTheme === PageTheme.Dark
-            ? {...args.style, '--pc-color-base-neutral': darkBackgroundColor}
-            : args.style;
-
-    return <BannerExample {...args} style={style} />;
-};
+export const Default: StoryFn<InputBannerProps> = (args) => <BannerExample {...args} />;
 Default.args = defaultProps;
 
 export const Background: StoryFn<InputBannerProps> = (args) => (
     <BannerExamples
         examples={[
-            {label: 'Base', props: {...args, background: 'base', theme: 'light'}},
+            {label: 'Base', props: {...args, background: 'base'}},
             {
                 label: 'Contrast',
                 props: {...args, background: 'contrast', theme: 'dark', button: contrastButton},
