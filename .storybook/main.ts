@@ -35,7 +35,10 @@ const config = {
             name: '@storybook/preset-scss',
             options: {
                 sassLoaderOptions: {
-                    sassOptions: {charset: false},
+                    sassOptions: {
+                        // A BOM in compressed CSS breaks selectors after CSS imports are inlined.
+                        charset: false,
+                    },
                 },
             },
         },
