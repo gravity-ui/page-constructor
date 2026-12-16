@@ -3,6 +3,7 @@ import {Meta, StoryFn} from '@storybook/react';
 import {yfmTransform, yfmTransformInline} from '../../../../.storybook/utils';
 import {useTheme} from '../../../context/theme';
 import {Theme as PageTheme} from '../../../models/common';
+import {getThemedValue} from '../../../utils';
 import CardBanner from '../CardBanner';
 import type {CardBannerProps} from '../types';
 
@@ -24,15 +25,27 @@ export default {
     },
 } as Meta<CardBannerProps>;
 
-const BannerExample = (args: CardBannerProps) => (
-    <div style={{width: 400, maxWidth: '100%'}}>
-        <CardBanner
-            {...args}
-            title={yfmTransformInline(args.title)}
-            description={args.description ? yfmTransform(args.description) : undefined}
-        />
-    </div>
-);
+const BannerExample = (args: CardBannerProps) => {
+    const pageTheme = useTheme();
+    const {background = 'base', theme = 'default'} = args;
+    const isDark = (theme === 'default' ? pageTheme : theme) === PageTheme.Dark;
+    const hasDarkBase = isDark && getThemedValue(background, PageTheme.Dark) === 'base';
+    const exampleStyle = {
+        width: 400,
+        maxWidth: '100%',
+        '--pc-color-base-neutral': hasDarkBase ? darkBackgroundColor : undefined,
+    };
+
+    return (
+        <div style={exampleStyle}>
+            <CardBanner
+                {...args}
+                title={yfmTransformInline(args.title)}
+                description={args.description ? yfmTransform(args.description) : undefined}
+            />
+        </div>
+    );
+};
 
 type Example = {label: string; props: Partial<CardBannerProps>};
 
@@ -47,40 +60,32 @@ const BannerExamples = ({args, examples}: {args: CardBannerProps; examples: Exam
     </div>
 );
 
-export const Default: StoryFn<CardBannerProps> = (args) => {
-    const pageTheme = useTheme();
-    const {theme = 'default'} = args;
-    const resolvedTheme = theme === 'default' ? pageTheme : theme;
-    const style =
-        resolvedTheme === PageTheme.Dark
-            ? {
-                  ...args.style,
-                  '--pc-color-base-neutral': darkBackgroundColor,
-              }
-            : args.style;
-
-    return <BannerExample {...args} style={style} />;
-};
+export const Default: StoryFn<CardBannerProps> = (args) => <BannerExample {...args} />;
 Default.args = {...storyData, background: 'base'};
 
-export const Background: StoryFn<CardBannerProps> = (args) => (
-    <BannerExamples
-        args={args}
-        examples={[
-            {label: 'Base', props: {background: 'base', theme: 'light'}},
-            {
-                label: 'Contrast',
-                props: {background: 'contrast', theme: 'dark', buttons: [contrastAction]},
-            },
-            {
-                label: 'Brand',
-                props: {background: 'brand', theme: 'dark', buttons: [contrastAction]},
-            },
-            {label: 'Outline', props: {background: 'outline'}},
-            {label: 'Custom color', props: {background: '#e9b8ff', theme: 'light'}},
-        ]}
-    />
-);
+export const Background: StoryFn<CardBannerProps> = (args) => {
+    const pageTheme = useTheme();
+    const baseTheme = args.theme ?? (pageTheme === PageTheme.Dark ? 'default' : 'light');
+
+    return (
+        <BannerExamples
+            args={args}
+            examples={[
+                {label: 'Base', props: {background: 'base', theme: baseTheme}},
+                {
+                    label: 'Contrast',
+                    props: {background: 'contrast', theme: 'dark', buttons: [contrastAction]},
+                },
+                {
+                    label: 'Brand',
+                    props: {background: 'brand', theme: 'dark', buttons: [contrastAction]},
+                },
+                {label: 'Outline', props: {background: 'outline'}},
+                {label: 'Custom color', props: {background: '#e9b8ff', theme: 'light'}},
+            ]}
+        />
+    );
+};
 Background.args = storyData;
 
 export const Image: StoryFn<CardBannerProps> = (args) => {
