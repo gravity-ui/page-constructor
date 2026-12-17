@@ -13,7 +13,7 @@ $block: '.#{$ns}input-banner';
 
     &__card {
         overflow: hidden;
-        border-radius: var(--pc-border-radius);
+        border-radius: $borderRadius;
         padding: $indentM var(--g-spacing-10, 40px);
     }
 
@@ -109,13 +109,11 @@ $block: '.#{$ns}input-banner';
     }
 
     &__input {
+        --g-text-input-border-radius: var(--pc-input-banner-input-radius);
+
         flex: 1 1 280px;
         min-width: 0;
         max-width: 280px;
-
-        .g-text-input__content {
-            border-radius: var(--pc-input-banner-input-radius, 10px);
-        }
     }
 
     &__button {
