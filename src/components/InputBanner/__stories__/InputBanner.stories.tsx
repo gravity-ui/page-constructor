@@ -8,9 +8,9 @@ import type {InputBannerProps} from '../types';
 import {
     BannerExample,
     contentSizes,
-    contrastButton,
     defaultProps,
     monochromeBackground,
+    monochromeButton,
 } from './examples';
 
 export default {
@@ -42,11 +42,11 @@ export const Background: StoryFn<InputBannerProps> = (args) => (
             {label: 'Base', props: {...args, background: 'base'}},
             {
                 label: 'Contrast',
-                props: {...args, background: 'contrast', theme: 'dark', button: contrastButton},
+                props: {...args, background: 'contrast', theme: 'dark', button: monochromeButton},
             },
             {
                 label: 'Brand',
-                props: {...args, background: 'brand', theme: 'dark', button: contrastButton},
+                props: {...args, background: 'brand', theme: 'dark', button: monochromeButton},
             },
             {label: 'Outline', props: {...args, background: 'outline'}},
             {label: 'Custom color', props: {...args, background: '#e9b8ff', theme: 'light'}},
@@ -66,11 +66,14 @@ export const Theme: StoryFn<InputBannerProps> = (args) => {
                     props: {
                         ...args,
                         theme: 'default',
-                        button: pageTheme === PageTheme.Dark ? contrastButton : args.button,
+                        button: pageTheme === PageTheme.Dark ? monochromeButton : args.button,
                     },
                 },
                 {label: 'Light monochrome', props: {...args, theme: 'light'}},
-                {label: 'Dark monochrome', props: {...args, theme: 'dark', button: contrastButton}},
+                {
+                    label: 'Dark monochrome',
+                    props: {...args, theme: 'dark', background: 'base', button: monochromeButton},
+                },
             ]}
         />
     );
@@ -93,11 +96,12 @@ export const StateSuccess: StoryFn<InputBannerProps> = (args) => {
                         ...args,
                         state: 'success',
                         theme: 'dark',
+                        background: 'base',
                         successContent: {
                             ...successContent,
                             button: successContent.button && {
                                 ...successContent.button,
-                                theme: 'normal-contrast',
+                                theme: monochromeButton.theme,
                             },
                         },
                     },

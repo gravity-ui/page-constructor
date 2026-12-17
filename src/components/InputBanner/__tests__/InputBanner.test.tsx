@@ -194,20 +194,25 @@ describe('InputBanner', () => {
         expect(screen.getByTestId('input-banner-card')).toHaveStyle({backgroundColor: '#eeeeee'});
     });
 
-    test('resolves the background using the explicit theme inside a light page', () => {
-        renderBanner({
-            ...baseProps,
-            theme: 'dark',
-            background: {light: '#eeeeee', dark: '#111111'},
-        });
+    test('keeps a single custom background color when the banner theme changes', () => {
+        const props = {...baseProps, background: '#e9b8ff'};
+        const {rerender} = renderBanner({...props, theme: 'light'});
 
-        expect(screen.getByTestId('input-banner-card')).toHaveStyle({backgroundColor: '#111111'});
+        expect(screen.getByTestId('input-banner-card')).toHaveStyle({backgroundColor: '#e9b8ff'});
+
+        rerender(
+            <ThemeProvider theme="light">
+                <InputBanner {...props} theme="dark" />
+            </ThemeProvider>,
+        );
+
+        expect(screen.getByTestId('input-banner-card')).toHaveStyle({backgroundColor: '#e9b8ff'});
     });
 
     test('preserves an explicit button theme on the brand background', () => {
         renderBanner({
             ...baseProps,
-            theme: 'dark',
+            theme: 'light',
             background: 'brand',
             button: {text: 'Send', theme: 'outlined'},
         });

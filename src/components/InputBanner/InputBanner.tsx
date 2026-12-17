@@ -38,11 +38,13 @@ export const InputBanner = ({
     const pageTheme = useTheme();
     const resolvedTheme = theme === 'default' ? pageTheme : (theme as Theme);
     const background = getThemedValue(themedBackground, resolvedTheme);
+    const isDarkBase = theme === 'dark' && background === 'base';
     const isPreset =
         background === 'base' ||
         background === 'contrast' ||
         background === 'brand' ||
         background === 'outline';
+    const backgroundPreset = isPreset ? background : undefined;
     const isSuccess = state === 'success';
     const inputName = input.name ?? 'input-banner-value';
     const checkboxName = checkbox?.name ?? 'input-banner-checkbox';
@@ -68,7 +70,13 @@ export const InputBanner = ({
 
     return (
         <div
-            className={b({state, background: isPreset ? background : undefined}, className)}
+            className={b(
+                {
+                    state,
+                    background: isDarkBase ? 'dark' : backgroundPreset,
+                },
+                className,
+            )}
             style={style}
             data-qa={qa}
         >

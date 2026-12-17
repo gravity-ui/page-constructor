@@ -1,5 +1,7 @@
 import * as React from 'react';
 
+import {ThemeProvider} from '@gravity-ui/uikit';
+
 import {yfmTransform, yfmTransformInline} from '../../../../.storybook/utils';
 import {useTheme} from '../../../context/theme';
 import {Theme as PageTheme} from '../../../models/common';
@@ -15,7 +17,7 @@ export const monochromeBackground: InputBannerBackground = {
     light: '#eff2f8',
     dark: darkBackgroundColor,
 };
-export const contrastButton = {text: data.default.submitText, theme: 'normal-contrast'} as const;
+export const monochromeButton = {text: data.default.submitText, theme: 'monochrome'} as const;
 
 export const defaultProps = {
     title: data.default.title,
@@ -53,8 +55,13 @@ const formatTitle = (title: InputBannerProps['title']) =>
 export const BannerExample = (args: InputBannerProps) => {
     const pageTheme = useTheme();
     const {title, description, successContent, background = 'base', theme = 'default'} = args;
-    const isDark = (theme === 'default' ? pageTheme : theme) === PageTheme.Dark;
-    const hasDarkBase = isDark && getThemedValue(background, PageTheme.Dark) === 'base';
+    const hasDarkOutline =
+        (theme === 'default' ? pageTheme : theme) === PageTheme.Dark &&
+        getThemedValue(background, PageTheme.Dark) === 'outline';
+    const hasDarkBase =
+        theme === 'default' &&
+        pageTheme === PageTheme.Dark &&
+        getThemedValue(background, pageTheme) === 'base';
     const style = hasDarkBase
         ? {'--pc-color-base-neutral': darkBackgroundColor, ...args.style}
         : args.style;
@@ -63,22 +70,28 @@ export const BannerExample = (args: InputBannerProps) => {
         description: description ? yfmTransform(description) : undefined,
     };
 
-    if (successContent) {
-        return (
-            <InputBanner
-                {...args}
-                {...content}
-                style={style}
-                successContent={{
-                    ...successContent,
-                    title: formatTitle(successContent.title),
-                    description: successContent.description
-                        ? yfmTransform(successContent.description)
-                        : undefined,
-                }}
-            />
-        );
-    }
+    const example = successContent ? (
+        <InputBanner
+            {...args}
+            {...content}
+            style={style}
+            successContent={{
+                ...successContent,
+                title: formatTitle(successContent.title),
+                description: successContent.description
+                    ? yfmTransform(successContent.description)
+                    : undefined,
+            }}
+        />
+    ) : (
+        <InputBanner {...args} {...content} style={style} />
+    );
 
-    return <InputBanner {...args} {...content} style={style} />;
+    return hasDarkOutline ? (
+        <ThemeProvider theme={PageTheme.Dark} scoped>
+            <div style={{backgroundColor: 'var(--g-color-base-background)'}}>{example}</div>
+        </ThemeProvider>
+    ) : (
+        example
+    );
 };

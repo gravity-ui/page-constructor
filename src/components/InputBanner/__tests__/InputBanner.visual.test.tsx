@@ -37,7 +37,7 @@ test.describe('InputBanner', () => {
         defaultDelay,
     }) => {
         await page.setViewportSize({width: 1368, height: 1200});
-        await mount(
+        const examples = await mount(
             <div>
                 <Default />
                 <Contrast />
@@ -47,12 +47,22 @@ test.describe('InputBanner', () => {
             </div>,
         );
 
-        await expect(
-            page.locator('.pc-input-banner_background_contrast .pc-input-banner__card'),
-        ).toHaveCSS('background-color', 'rgb(0, 0, 0)');
-        await expect(
-            page.locator('.pc-input-banner_background_outline .pc-input-banner__card'),
-        ).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        const contrastCard = page.locator('[data-qa="contrast-card"]');
+        await expect(contrastCard).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+        const brandCard = page.locator('.pc-input-banner_background_brand .pc-input-banner__card');
+        const brandTitle = brandCard.locator('.pc-input-banner__panel_default .pc-title-item .yfm');
+        const brandBackground = await brandCard.evaluate(
+            (card) => getComputedStyle(card).backgroundColor,
+        );
+        await expect(brandTitle).toHaveCSS('color', 'rgba(255, 255, 255, 0.85)');
+        const outlineCard = page.locator(
+            '.pc-input-banner_background_outline .pc-input-banner__card',
+        );
+        await expect(outlineCard).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        const outlineShadow = await outlineCard.evaluate(
+            (card) => getComputedStyle(card).boxShadow,
+        );
+        expect(outlineShadow).toContain('inset');
         await expect(page.locator('[data-qa="custom-card"]')).toHaveCSS(
             'background-color',
             'rgb(233, 184, 255)',
@@ -60,6 +70,27 @@ test.describe('InputBanner', () => {
 
         await defaultDelay();
         await expectScreenshot({skipTheme: 'dark'});
+
+        await contrastCard.evaluate((card: HTMLElement) =>
+            card.style.setProperty('--pc-color-base-contrast', '#123456'),
+        );
+        await expect(contrastCard).toHaveCSS('background-color', 'rgb(18, 52, 86)');
+
+        await examples.update(
+            <div>
+                <Brand theme="light" />
+                <Outline theme="dark" />
+            </div>,
+        );
+
+        await expect(brandCard).toHaveCSS('background-color', brandBackground);
+        await expect(brandTitle).toHaveCSS('color', 'rgba(0, 0, 0, 0.85)');
+        await expect(outlineCard).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(outlineCard.locator('../..')).toHaveCSS('background-color', 'rgb(34, 29, 34)');
+        await expect(outlineCard).toHaveCSS('box-shadow', /rgba\(255, 255, 255, 0\.15\).*inset/);
+        await expect(outlineCard.locator('.pc-input-banner__theme')).toHaveClass(
+            /g-root_theme_dark/,
+        );
     });
 
     for (const [label, width] of [
@@ -124,6 +155,20 @@ test.describe('InputBanner', () => {
             );
             await defaultDelay();
             await expect(page.locator('.pc-input-banner__theme.g-root_theme_dark')).toHaveCount(2);
+            const cards = page.locator('.pc-input-banner__card');
+            for (const [index, panel] of ['default', 'success'].entries()) {
+                const card = cards.nth(index);
+                const content = card.locator(`.pc-input-banner__panel_${panel}`);
+                await expect(card).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+                await expect(content.locator('.pc-title-item .yfm')).toHaveCSS(
+                    'color',
+                    'rgb(255, 255, 255)',
+                );
+                const buttonBackground = await content
+                    .locator('button')
+                    .evaluate((button) => getComputedStyle(button, '::before').backgroundColor);
+                expect(buttonBackground).toBe('rgb(255, 255, 255)');
+            }
             await expectScreenshot({skipTheme: 'dark'});
         });
     }
