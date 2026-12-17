@@ -1,11 +1,10 @@
-import {Meta, StoryFn} from '@storybook/react';
+import {Meta} from '@storybook/react';
 
 import PromoBannerL from '../PromoBannerL';
-import type {PromoBannerLProps} from '../types';
 
-import {createPromoBannerStories, defaultStoryButtons} from './helpers';
-
-import data from './data.json';
+import {largeDefaultArgs, largeStoryData} from './exampleData';
+import {LargeComparison, LargeExample} from './examples';
+import {createPromoBannerStories} from './helpers';
 
 export default {
     title: 'Components/Banners/PromoBanner/PromoBannerL',
@@ -17,50 +16,21 @@ export default {
     },
 } as Meta;
 
-const stories = createPromoBannerStories(PromoBannerL);
-const BannerExample = stories.BannerExample;
+const stories = createPromoBannerStories(LargeExample, LargeComparison, largeStoryData);
 const positions = ['default', 'reverse'] as const;
-const storyData: PromoBannerLProps = {
-    ...data.large,
-    buttons: defaultStoryButtons,
-};
 
 export const Default = stories.Default;
-Default.args = {
-    ...storyData,
-    background: 'base',
-    theme: 'default',
-    contentSize: 'l',
-    position: 'default',
-    image: {...storyData.image, hasPadding: true, hasRadius: true},
-};
+Default.args = largeDefaultArgs;
 
 export const ContentSize = stories.ContentSize;
-ContentSize.args = storyData;
-
 export const Image = stories.Image;
-Image.args = storyData;
-
 export const Buttons = stories.Buttons;
-Buttons.args = storyData;
-
-export const Position: StoryFn<PromoBannerLProps> = (args) => (
-    <div style={{maxWidth: 1328, margin: '0 auto'}}>
-        {positions.map((position) => (
-            <section key={position}>
-                <h3 style={{margin: '0 48px'}}>{position}</h3>
-                <BannerExample {...args} position={position} />
-            </section>
-        ))}
-    </div>
+export const Position = stories.createComparisonStory(
+    positions.map((position) => ({
+        label: position,
+        props: {...largeStoryData, position},
+    })),
 );
-Position.args = storyData;
-
 export const Background = stories.Background;
-Background.args = storyData;
-
 export const Theme = stories.Theme;
-Theme.args = {...storyData, background: {light: '#eff2f8', dark: '#262626'}};
-
 export const Spacing = stories.Spacing;
-Spacing.args = storyData;

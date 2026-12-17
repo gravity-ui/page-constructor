@@ -23,6 +23,10 @@ $block: '.#{$ns}promo-banner';
         background-color: var(--pc-promo-banner-base-color, #e7ebf4);
     }
 
+    &#{$block}_background_dark #{$block}__card {
+        background-color: var(--g-color-private-black-1000-solid);
+    }
+
     &#{$block}_background_contrast #{$block}__card {
         background-color: var(
             --pc-promo-banner-contrast-color,
@@ -36,6 +40,11 @@ $block: '.#{$ns}promo-banner';
 
     &#{$block}_background_outline #{$block}__card {
         box-shadow: inset 0 0 0 1px var(--g-color-line-generic);
+    }
+
+    &#{$block}_background_contrast #{$block}__content > .pc-content_theme_dark,
+    &#{$block}_background_dark #{$block}__content {
+        --g-color-text-light-primary: var(--g-color-private-white-1000-solid);
     }
 
     #{$block}__content,
@@ -111,20 +120,6 @@ $block: '.#{$ns}promo-banner';
         width: 100%;
         height: 100%;
         object-fit: cover;
-    }
-
-    &#{$block}_background_brand #{$block}__card {
-        color: var(--g-color-text-brand-contrast);
-    }
-
-    &#{$block}_background_brand :is(.pc-content__title, .pc-content__text) {
-        --g-color-text-primary: currentColor;
-        --pc-text-header-color: currentColor;
-    }
-
-    &#{$block}_background_brand #{$block}__content .pc-content__text a {
-        color: inherit;
-        text-decoration: underline;
     }
 
     &:not(#{$block}_has-media) #{$block}__content > .pc-content {

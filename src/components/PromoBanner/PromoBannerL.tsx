@@ -32,6 +32,8 @@ export const PromoBannerL = ({
     const contextTheme = useTheme();
     const theme = contentTheme === 'default' ? contextTheme : (contentTheme as Theme);
     const background = getThemedValue(themedBackground, theme);
+    const isDarkBase = contentTheme === 'dark' && background === 'base';
+    const backgroundPreset = isBackgroundPreset(background) ? background : undefined;
     const imageProps = getMediaImage(getThemedValue(image.src, theme));
     const {hasPadding = true, hasRadius = true} = image;
     const cardRef = React.useRef<HTMLDivElement>(null);
@@ -52,7 +54,7 @@ export const PromoBannerL = ({
             className={b(
                 {
                     size: 'l',
-                    background: isBackgroundPreset(background) ? background : undefined,
+                    background: isDarkBase ? 'dark' : backgroundPreset,
                     'image-position': position,
                 },
                 className,

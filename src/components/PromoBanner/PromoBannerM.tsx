@@ -32,6 +32,8 @@ export const PromoBannerM = ({
     const contextTheme = useTheme();
     const theme = contentTheme === 'default' ? contextTheme : (contentTheme as Theme);
     const background = getThemedValue(themedBackground, theme);
+    const isDarkBase = contentTheme === 'dark' && background === 'base';
+    const backgroundPreset = isBackgroundPreset(background) ? background : undefined;
     const cardRef = React.useRef<HTMLDivElement>(null);
     const cardHeight = useHeightCalculator(cardRef);
     useDescriptionLimit(cardRef);
@@ -50,7 +52,7 @@ export const PromoBannerM = ({
             className={b(
                 {
                     size: 'm',
-                    background: isBackgroundPreset(background) ? background : undefined,
+                    background: isDarkBase ? 'dark' : backgroundPreset,
                     'has-media': hasMedia,
                 },
                 className,

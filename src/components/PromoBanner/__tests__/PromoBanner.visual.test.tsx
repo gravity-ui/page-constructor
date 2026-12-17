@@ -6,6 +6,21 @@ import {expect, test} from '../../../../playwright/core';
 import {Theme} from '../../../models';
 import PromoBannerL from '../PromoBannerL';
 import PromoBannerM from '../PromoBannerM';
+import {
+    getBackgroundVariants,
+    largeDefaultArgs,
+    largeStoryData,
+    mediumDefaultArgs,
+    mediumStoryData,
+    prepareExample,
+    prepareVariants,
+} from '../__stories__/exampleData';
+import {
+    LargeComparison,
+    LargeExample,
+    MediumComparison,
+    MediumExample,
+} from '../__stories__/examples';
 import type {PromoBannerContentSize, PromoBannerLProps} from '../types';
 
 const title = 'Tell a story and build a narrative';
@@ -67,16 +82,7 @@ test.describe('PromoBanner', () => {
 
         test(`medium layout at ${width}px`, async ({mount, expectScreenshot, page}) => {
             await page.setViewportSize({width, height: 1000});
-            const component = await mount(
-                <div style={{maxWidth: 1328}}>
-                    <PromoBannerM
-                        title={title}
-                        description={description}
-                        image={{src: '/story-assets/img_8-12_light.png'}}
-                        buttons={buttons}
-                    />
-                </div>,
-            );
+            const component = await mount(<MediumExample {...prepareExample(mediumDefaultArgs)} />);
 
             await waitForFonts(page);
             const card = await component.locator('.pc-promo-banner__card').boundingBox();
@@ -293,13 +299,17 @@ test.describe('PromoBanner', () => {
             await page.setViewportSize({width: 1440, height: 900});
             const component = await mount(
                 <div style={{width: 1328}}>
-                    <PromoBannerL
-                        contentSize={contentSize}
-                        title={title}
-                        description={description}
-                        image={{src: '/story-assets/img_8-12_light.png'}}
-                        buttons={buttons}
-                    />
+                    {contentSize === 'l' ? (
+                        <LargeExample {...prepareExample(largeDefaultArgs)} />
+                    ) : (
+                        <PromoBannerL
+                            contentSize={contentSize}
+                            title={title}
+                            description={description}
+                            image={{src: '/story-assets/img_8-12_light.png'}}
+                            buttons={buttons}
+                        />
+                    )}
                 </div>,
             );
 
@@ -315,7 +325,9 @@ test.describe('PromoBanner', () => {
             expect(Math.round(content.width)).toBe(Math.round(media.width));
             expect(Math.round(media.height)).toBe(Math.round(card.height));
             expect(content.x + content.width).toBe(media.x);
-            await expect(component.locator('.pc-content__buttons .pc-button-block')).toHaveCount(2);
+            await expect(component.locator('.pc-content__buttons .pc-button-block')).toHaveCount(
+                contentSize === 'l' ? 1 : 2,
+            );
             await expect(component.locator('.pc-content__text .yfm')).not.toHaveAttribute(
                 'data-promo-banner-clamped',
                 '',
@@ -480,10 +492,9 @@ test.describe('PromoBanner', () => {
             </div>,
         );
 
-        await expect(component.locator('[data-qa="brand-banner-card"]')).toHaveCSS(
-            'color',
-            await tokenColor(component, '--g-color-text-brand-contrast'),
-        );
+        await expect(
+            component.locator('[data-qa="brand-banner"] .pc-content__title .yfm'),
+        ).toHaveCSS('color', await tokenColor(component, '--g-color-text-primary'));
         await expect(component.locator('[data-qa="custom-banner-card"]')).toHaveCSS(
             'color',
             await component.evaluate((element) => getComputedStyle(element).color),
@@ -506,84 +517,127 @@ test.describe('PromoBanner', () => {
             'rgb(170, 187, 204) 0px 0px 0px 1px inset',
         );
 
-        for (const theme of ['light', 'dark'] as const) {
+        const themeCases = [
+            ['light', Theme.Dark],
+            ['dark', Theme.Light],
+            ['default', Theme.Light],
+            ['default', Theme.Dark],
+        ] as const;
+        const textTokens = {
+            default: '--g-color-text-primary',
+            light: '--g-color-text-dark-primary',
+            dark: '--g-color-text-light-primary',
+        };
+        for (const [theme, pageTheme] of themeCases) {
+            await page.emulateMedia({colorScheme: pageTheme});
+            await expect(page.locator('body')).toHaveClass(
+                new RegExp(`\\bg-root_theme_${pageTheme}\\b`),
+            );
+            const backgrounds = {
+                base: undefined,
+                contrast: 'contrast',
+                brand: 'brand',
+                custom: '#e9b8ff',
+            } as const;
+            const paletteButtons = [contrastButtons[0]] as const;
             await component.update(
                 <div style={{width: 1328}}>
-                    <PromoBannerM
-                        image={false}
-                        title="Brand"
-                        description={paletteDescription}
-                        background="brand"
-                        theme={theme}
-                        buttons={buttons}
-                    />
-                    <PromoBannerL
-                        image={{src: '/story-assets/img_8-12_light.png'}}
-                        title="Brand"
-                        description={paletteDescription}
-                        background="brand"
-                        theme={theme}
-                        buttons={buttons}
-                    />
+                    {Object.entries(backgrounds).map(([name, background]) => (
+                        <div key={name}>
+                            <PromoBannerM
+                                image={false}
+                                title={name}
+                                description={paletteDescription}
+                                background={background}
+                                theme={theme}
+                                buttons={paletteButtons}
+                                qa={`${name}-m`}
+                            />
+                            <PromoBannerL
+                                image={{src: '/story-assets/img_8-12_light.png'}}
+                                title={name}
+                                description={paletteDescription}
+                                background={background}
+                                theme={theme}
+                                buttons={paletteButtons}
+                                qa={`${name}-l`}
+                            />
+                        </div>
+                    ))}
                 </div>,
             );
 
-            const brandTextColor = await tokenColor(
-                component,
-                theme === 'light' ? '--g-color-text-dark-primary' : '--g-color-text-light-primary',
-            );
-            for (const banner of await component.locator('.pc-promo-banner').all()) {
-                await expect(banner.locator('.pc-content__title .yfm')).toHaveCSS(
-                    'color',
-                    brandTextColor,
-                );
-                await expect(banner.locator('.pc-content__text strong')).toHaveCSS(
-                    'color',
-                    brandTextColor,
-                );
+            const textColor = await tokenColor(component, textTokens[theme]);
+            const darkPrimary = await tokenColor(component, '--g-color-text-dark-primary');
+            const buttonBackground = await tokenColor(component, '--g-color-base-contrast-light');
+            const backgroundColors = {
+                base: theme === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(231, 235, 244)',
+                contrast: 'rgb(0, 0, 0)',
+                brand: await tokenColor(component, '--g-color-base-brand'),
+                custom: 'rgb(233, 184, 255)',
+            };
+            for (const [name, backgroundColor] of Object.entries(backgroundColors)) {
+                const expectedTextColor =
+                    theme === 'dark' && (name === 'base' || name === 'contrast')
+                        ? 'rgb(255, 255, 255)'
+                        : textColor;
+                for (const size of ['m', 'l']) {
+                    const banner = component.locator(`[data-qa="${name}-${size}"]`);
+                    await expect(banner.locator('.pc-promo-banner__card')).toHaveCSS(
+                        'background-color',
+                        backgroundColor,
+                    );
+                    await expect(banner.locator('.pc-content__title .yfm')).toHaveCSS(
+                        'color',
+                        expectedTextColor,
+                    );
+                    await expect(banner.locator('.pc-content__text strong')).toHaveCSS(
+                        'color',
+                        expectedTextColor,
+                    );
+                    const button = banner.locator('.pc-button-block');
+                    await expect(button).toHaveCSS('color', darkPrimary);
+                    await expect
+                        .poll(() =>
+                            button.evaluate(
+                                (element) => getComputedStyle(element, '::before').backgroundColor,
+                            ),
+                        )
+                        .toBe(buttonBackground);
+                }
             }
         }
     });
 
-    test('brand primary button has dark text on a light background', async ({
+    test('large background examples render a legible brand variant', async ({
         mount,
         expectScreenshot,
         page,
     }) => {
-        await page.setViewportSize({width: 1440, height: 900});
+        await page.setViewportSize({width: 1440, height: 3200});
         const component = await mount(
             <div style={{width: 1328}}>
-                <PromoBannerL
-                    title={title}
-                    description={description}
-                    image={{src: '/story-assets/img_8-12_light.png'}}
-                    background="brand"
-                    theme="dark"
-                    buttons={contrastButtons}
+                <LargeComparison
+                    variants={prepareVariants(getBackgroundVariants(largeStoryData))}
                 />
             </div>,
         );
-        await expect(component.locator('.pc-button-block').first()).toHaveClass(
-            /pc-button-block_theme_normal-contrast/,
-        );
-        await expect(component.locator('.pc-button-block').last()).toHaveClass(
-            /pc-button-block_theme_outlined-contrast\b/,
+        const brand = component.locator('.pc-promo-banner_background_brand');
+        const button = brand.locator('.pc-button-block');
+        await expect(button).toHaveClass(/pc-button-block_theme_normal-contrast/);
+        await expect(button).toHaveCSS(
+            'color',
+            await tokenColor(component, '--g-color-text-dark-primary'),
         );
         const lightTextColor = await tokenColor(component, '--g-color-text-light-primary');
-        await expect(component.locator('.pc-content__title .yfm')).toHaveCSS(
-            'color',
-            lightTextColor,
-        );
-        await expect(component.locator('.pc-content__text .yfm')).toHaveCSS(
-            'color',
-            lightTextColor,
-        );
+        await expect(brand.locator('.pc-content__title .yfm')).toHaveCSS('color', lightTextColor);
+        await expect(brand.locator('.pc-content__text .yfm')).toHaveCSS('color', lightTextColor);
 
         await waitForFonts(page);
-        await expectScreenshot();
+        await expectScreenshot({screenshotName: 'PromoBanner L Background'});
     });
 
-    test('palettes follow page theme changes without changing layout', async ({
+    test('medium background examples and palette changes', async ({
         mount,
         expectScreenshot,
         page,
@@ -684,28 +738,28 @@ test.describe('PromoBanner', () => {
             );
             await expect(
                 component.locator('[data-qa="contrast"] .pc-content__title .yfm'),
-            ).toHaveCSS('color', await tokenColor(component, '--g-color-text-light-primary'));
+            ).toHaveCSS('color', 'rgb(255, 255, 255)');
             await expect(
                 component.locator('[data-qa="contrast"] .pc-content__text strong'),
-            ).toHaveCSS('color', await tokenColor(component, '--g-color-text-light-primary'));
+            ).toHaveCSS('color', 'rgb(255, 255, 255)');
             await expect(component.locator('[data-qa="base"] .pc-button-block').nth(1)).toHaveCSS(
                 'color',
                 baseTextColor,
             );
             await expect(
                 component.locator('[data-qa="contrast"] .pc-button-block').nth(1),
-            ).toHaveCSS('color', await tokenColor(component, '--g-color-text-light-primary'));
+            ).toHaveCSS('color', 'rgb(255, 255, 255)');
             await expect(component.locator('[data-qa="brand-card"]')).toHaveCSS(
-                'color',
-                'rgb(27, 20, 0)',
+                'background-color',
+                'rgb(255, 219, 77)',
             );
             await expect(component.locator('[data-qa="brand"] .pc-content__title .yfm')).toHaveCSS(
                 'color',
-                'rgb(27, 20, 0)',
+                baseTextColor,
             );
             await expect(component.locator('[data-qa="brand"] .pc-content__text strong')).toHaveCSS(
                 'color',
-                'rgb(27, 20, 0)',
+                baseTextColor,
             );
             await expect(component.locator('[data-qa="custom-card"]')).toHaveCSS(
                 'background-color',
@@ -727,7 +781,17 @@ test.describe('PromoBanner', () => {
             expect(await cardGeometry()).toEqual(initialGeometry);
         }
 
-        await expectScreenshot();
+        await component.unmount();
+        await page.setViewportSize({width: 1440, height: 1800});
+        await mount(
+            <div style={{width: 1328}}>
+                <MediumComparison
+                    variants={prepareVariants(getBackgroundVariants(mediumStoryData))}
+                />
+            </div>,
+        );
+        await waitForFonts(page);
+        await expectScreenshot({screenshotName: 'PromoBanner M Background'});
     });
 
     test('background variants preserve card geometry', async ({mount, page}) => {
@@ -781,25 +845,17 @@ test.describe('PromoBanner', () => {
             expect(item).toEqual(geometry[0]);
         }
 
-        const fixedPresetCards = component.locator(
-            '.pc-promo-banner_background_base .pc-promo-banner__card, .pc-promo-banner_background_contrast .pc-promo-banner__card',
-        );
-        const presetColors = await fixedPresetCards.evaluateAll((cards) =>
-            cards.map((card) => getComputedStyle(card).backgroundColor),
-        );
-
         for (const theme of [Theme.Dark, Theme.Light]) {
             await page.emulateMedia({colorScheme: theme});
+            await expect(page.locator('body')).toHaveClass(
+                new RegExp(`\\bg-root_theme_${theme}\\b`),
+            );
             await expect(
-                component.locator('[data-qa="themed-background-content-container"]'),
-            ).toHaveClass(/pc-content_theme_default/);
-            await expect
-                .poll(() =>
-                    fixedPresetCards.evaluateAll((cards) =>
-                        cards.map((card) => getComputedStyle(card).backgroundColor),
-                    ),
-                )
-                .toEqual(presetColors);
+                component.locator('.pc-promo-banner_background_base .pc-promo-banner__card'),
+            ).toHaveCSS('background-color', 'rgb(231, 235, 244)');
+            await expect(
+                component.locator('.pc-promo-banner_background_contrast .pc-promo-banner__card'),
+            ).toHaveCSS('background-color', 'rgb(0, 0, 0)');
         }
 
         const overrides = [
