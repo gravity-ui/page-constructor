@@ -15,7 +15,7 @@ $block: '.#{$ns}promo-banner';
         min-width: 0;
         min-height: 208px;
         overflow: hidden;
-        border-radius: var(--pc-border-radius);
+        border-radius: $borderRadius;
     }
 
     &#{$block}_background_base #{$block}__card {
@@ -69,9 +69,9 @@ $block: '.#{$ns}promo-banner';
 
     #{$block}__media picture {
         position: absolute;
-        inset: var(--pc-image-padding);
+        inset: $imagePadding;
         overflow: hidden;
-        border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+        border-radius: calc(#{$borderRadius} - #{$imagePadding});
     }
 
     #{$block}__image {
@@ -129,14 +129,14 @@ $block: '.#{$ns}promo-banner';
         }
 
         &#{$block}_image-position_default #{$block}__media_no-inner-radius picture {
-            border-top-left-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+            border-top-left-radius: calc(#{$borderRadius} - #{$imagePadding});
             border-bottom-right-radius: 0;
             border-bottom-left-radius: 0;
         }
 
         &#{$block}_image-position_reverse #{$block}__media_no-inner-radius picture {
             border-top-right-radius: 0;
-            border-bottom-right-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+            border-bottom-right-radius: calc(#{$borderRadius} - #{$imagePadding});
             border-top-left-radius: 0;
         }
     }

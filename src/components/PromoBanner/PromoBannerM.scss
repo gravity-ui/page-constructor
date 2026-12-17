@@ -16,7 +16,7 @@ $block: '.#{$ns}promo-banner';
         min-height: 108px;
         max-height: 256px;
         overflow: hidden;
-        border-radius: var(--pc-border-radius);
+        border-radius: $borderRadius;
     }
 
     &#{$block}_background_base #{$block}__card {
@@ -110,9 +110,9 @@ $block: '.#{$ns}promo-banner';
 
     #{$block}__media picture {
         position: absolute;
-        inset: var(--pc-image-padding);
+        inset: $imagePadding;
         overflow: hidden;
-        border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
+        border-radius: calc(#{$borderRadius} - #{$imagePadding});
     }
 
     #{$block}__image {
@@ -127,7 +127,7 @@ $block: '.#{$ns}promo-banner';
     }
 
     #{$block}__media_no-inner-radius picture {
-        border-radius: var(--pc-border-radius) 0 0 var(--pc-border-radius);
+        border-radius: $borderRadius 0 0 $borderRadius;
     }
 
     @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
