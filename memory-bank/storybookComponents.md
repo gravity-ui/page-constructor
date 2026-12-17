@@ -42,6 +42,7 @@ The following components in the src/components directory have Storybook stories:
 28. **VideoBlock**: Handles video content display. ✅ [Usage documented](usage/videoBlock.md)
 29. **YandexForm**: Integrates with Yandex Forms. ✅ [Usage documented](usage/yandexForm.md)
 30. **YFMWrapper**: Renders Yandex Flavored Markdown content. ✅ [Usage documented](usage/yfmWrapper.md)
+31. **InputBanner**: Responsive form banner with a success state. `Components/Banners/InputBanner`. ✅ [Usage documented](usage/inputBanner.md)
 
 ### Blocks
 
