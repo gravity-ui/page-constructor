@@ -8,8 +8,10 @@ export const LongButton = () => (
 export const LongContent = () => (
     <BannerExample
         {...defaultProps}
-        title={`${defaultProps.title} `.repeat(8)}
-        description={`${defaultProps.description} `.repeat(8)}
+        content={{
+            title: `${defaultProps.content.title} `.repeat(8),
+            description: `${defaultProps.content.description} `.repeat(8),
+        }}
     />
 );
 export const Success = () => <BannerExample {...defaultProps} state="success" />;

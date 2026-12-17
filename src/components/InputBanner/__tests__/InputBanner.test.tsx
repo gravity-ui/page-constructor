@@ -10,8 +10,10 @@ import InputBanner from '../InputBanner';
 import type {InputBannerProps} from '../types';
 
 const baseProps: InputBannerProps = {
-    title: 'Get the guide',
-    description: 'We will send it to your email.',
+    content: {
+        title: 'Get the guide',
+        description: 'We will send it to your email.',
+    },
     input: {
         type: 'email',
         placeholder: 'name@example.com',
@@ -38,6 +40,8 @@ describe('InputBanner', () => {
     test('renders the form without success content', () => {
         renderBanner({...baseProps, state: 'default', successContent: undefined});
 
+        expect(screen.getByRole('heading', {name: 'Get the guide'})).toBeInTheDocument();
+        expect(screen.getByText('We will send it to your email.')).toBeInTheDocument();
         expect(screen.getByRole('textbox', {name: 'Email'})).toBeInTheDocument();
         expect(screen.queryByRole('status')).not.toBeInTheDocument();
     });

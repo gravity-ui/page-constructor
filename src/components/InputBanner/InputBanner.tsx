@@ -7,6 +7,7 @@ import {useDescriptionLimit} from '../../hooks/useDescriptionLimit';
 import {Theme} from '../../models/common';
 import Content from '../../sub-blocks/Content/Content';
 import {block, getThemedValue} from '../../utils';
+import {isBannerBackgroundPreset} from '../../utils/bannerBackground';
 import Button from '../Button/Button';
 
 import type {InputBannerProps} from './types';
@@ -17,8 +18,7 @@ const b = block('input-banner');
 
 // eslint-disable-next-line complexity
 export const InputBanner = ({
-    title,
-    description,
+    content,
     successContent,
     state = 'default',
     contentSize = 'l',
@@ -40,11 +40,7 @@ export const InputBanner = ({
     const resolvedTheme = theme === 'default' ? pageTheme : (theme as Theme);
     const background = getThemedValue(themedBackground, resolvedTheme);
     const isDarkBase = theme === 'dark' && background === 'base';
-    const isPreset =
-        background === 'base' ||
-        background === 'contrast' ||
-        background === 'brand' ||
-        background === 'outline';
+    const isPreset = isBannerBackgroundPreset(background);
     const backgroundPreset = isPreset ? background : undefined;
     const isSuccess = state === 'success';
     const inputName = input.name ?? 'input-banner-value';
@@ -94,8 +90,8 @@ export const InputBanner = ({
                         <div className={b('panel', {default: true})} aria-hidden={isSuccess}>
                             <Content
                                 className={b('content')}
-                                title={title}
-                                text={description}
+                                title={content.title}
+                                text={content.description}
                                 size={contentSize}
                                 theme={theme}
                                 colSizes={{all: 12}}

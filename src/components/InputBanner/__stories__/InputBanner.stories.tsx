@@ -5,13 +5,7 @@ import {Theme as PageTheme} from '../../../models/common';
 import InputBanner from '../InputBanner';
 import type {InputBannerProps} from '../types';
 
-import {
-    BannerExample,
-    contentSizes,
-    defaultProps,
-    monochromeBackground,
-    monochromeButton,
-} from './examples';
+import {BannerExample, contentSizes, defaultProps, monochromeButton} from './examples';
 
 export default {
     title: 'Components/Banners/InputBanner',
@@ -78,7 +72,7 @@ export const Theme: StoryFn<InputBannerProps> = (args) => {
         />
     );
 };
-Theme.args = {...defaultProps, background: monochromeBackground};
+Theme.args = defaultProps;
 
 export const StateSuccess: StoryFn<InputBannerProps> = (args) => {
     const successContent = args.successContent ?? defaultProps.successContent;
@@ -110,7 +104,7 @@ export const StateSuccess: StoryFn<InputBannerProps> = (args) => {
         />
     );
 };
-StateSuccess.args = {...defaultProps, state: 'success', background: monochromeBackground};
+StateSuccess.args = {...defaultProps, state: 'success'};
 
 export const ContentSize: StoryFn<InputBannerProps> = (args) => (
     <BannerExamples

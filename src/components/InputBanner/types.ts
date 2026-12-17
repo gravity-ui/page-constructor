@@ -3,26 +3,29 @@ import type * as React from 'react';
 import type {CheckboxProps, TextInputProps} from '@gravity-ui/uikit';
 
 import type {ContentBlockProps, ContentTheme} from '../../models';
+import type {BannerBackgroundPreset} from '../../utils/bannerBackground';
 import type {ThemeSupporting} from '../../utils/theme';
 import type {ButtonProps} from '../Button/Button';
 
 export type InputBannerState = 'default' | 'success';
-export type InputBannerBackgroundPreset = 'base' | 'contrast' | 'brand' | 'outline';
+export type InputBannerBackgroundPreset = BannerBackgroundPreset;
 export type InputBannerBackground = ThemeSupporting<InputBannerBackgroundPreset | string>;
 
 type InputBannerButtonProps = Omit<ButtonProps, 'url' | 'urlTitle' | 'target' | 'extraProps'> & {
     extraProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
 };
 
-export interface InputBannerSuccessContentProps {
+interface InputBannerContentProps {
     title: NonNullable<ContentBlockProps['title']>;
     description?: ContentBlockProps['text'];
+}
+
+export interface InputBannerSuccessContentProps extends InputBannerContentProps {
     button?: InputBannerButtonProps;
 }
 
 interface InputBannerBaseProps {
-    title: NonNullable<ContentBlockProps['title']>;
-    description?: ContentBlockProps['text'];
+    content: InputBannerContentProps;
     contentSize?: ContentBlockProps['size'];
     theme?: ContentTheme;
     background?: InputBannerBackground;
