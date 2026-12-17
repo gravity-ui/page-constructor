@@ -5,11 +5,11 @@
     "descriptionLink": "understanding",
     "descriptionEnd": " of a situation, make us laugh, or even inspire us to do something in the future.",
     "placeholder": "Text",
-    "submitText": "Отправить",
-    "consentStart": "Я соглашаюсь на обработку персональных данных и принимаю ",
-    "consentLink": "Политику конфиденциальности",
-    "successTitle": "Готово!",
-    "successDescription": "Данные успешно отправлены на почту.",
-    "successButtonText": "Отправить повторно"
+    "submitText": "Submit",
+    "consentStart": "I consent to the processing of my personal data and accept the ",
+    "consentLink": "Privacy Policy",
+    "successTitle": "Done!",
+    "successDescription": "Your information was sent by email.",
+    "successButtonText": "Submit again"
   }
 }

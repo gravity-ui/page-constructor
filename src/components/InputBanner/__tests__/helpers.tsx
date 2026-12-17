@@ -3,7 +3,7 @@ import type {InputBannerProps} from '../types';
 
 export const Default = () => <BannerExample {...defaultProps} />;
 export const LongButton = () => (
-    <BannerExample {...defaultProps} button={{text: 'Отправить повторно'}} />
+    <BannerExample {...defaultProps} button={{text: 'Submit the form again'}} />
 );
 export const Success = () => <BannerExample {...defaultProps} state="success" />;
 
