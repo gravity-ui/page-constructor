@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 import {Meta, StoryFn} from '@storybook/react';
 
 import {InfoLineBannerProps} from '../../../models';
@@ -12,23 +10,15 @@ export default {
     component: InfoLineBanner,
 } as Meta;
 
-const BackgroundsTemplate: StoryFn<InfoLineBannerProps> = (args) => (
+interface BackgroundsArgs {
+    banners: InfoLineBannerProps[];
+}
+
+const BackgroundsTemplate: StoryFn<BackgroundsArgs> = ({banners}) => (
     <div style={{display: 'grid', gap: 16}}>
-        <InfoLineBanner
-            {...args}
-            variant="contrast"
-            backgroundColor={undefined}
-            textColor={undefined}
-        />
-        <div style={{'--g-color-base-brand': '#2a9fff'} as React.CSSProperties}>
-            <InfoLineBanner
-                {...args}
-                variant="brand"
-                backgroundColor={undefined}
-                textColor={undefined}
-            />
-        </div>
-        <InfoLineBanner {...args} variant="custom" backgroundColor="#a171f2" />
+        {banners.map((banner, index) => (
+            <InfoLineBanner key={index} {...banner} />
+        ))}
     </div>
 );
 const Template: StoryFn<InfoLineBannerProps> = (args) => <InfoLineBanner {...args} />;
@@ -39,6 +29,14 @@ export const WithIcon = Template.bind({});
 export const WithLabel = Template.bind({});
 
 Default.args = data.default as InfoLineBannerProps;
-Backgrounds.args = data.default as InfoLineBannerProps;
+Backgrounds.args = {
+    banners: [
+        {...data.default, variant: 'contrast'},
+        {...data.default, variant: 'brand'},
+        {...data.default, variant: 'custom', backgroundColor: '#a171f2'},
+    ],
+};
+Backgrounds.argTypes = {banners: {control: 'object'}};
+Backgrounds.parameters = {controls: {include: ['banners']}};
 WithIcon.args = {...data.default, prefix: {type: 'icon'}} as InfoLineBannerProps;
 WithLabel.args = data.withLabel as InfoLineBannerProps;
