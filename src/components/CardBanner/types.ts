@@ -10,6 +10,7 @@ export type CardBannerBackground = ThemeSupporting<CardBannerBackgroundPreset | 
 export interface CardBannerImageProps {
     src: ThemeSupporting<ImageProps & {hide?: never}>;
     hasPadding?: boolean;
+    hasRadius?: boolean;
 }
 
 export interface CardBannerProps {

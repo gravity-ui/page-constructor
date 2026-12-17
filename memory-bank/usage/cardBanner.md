@@ -26,9 +26,9 @@ No production consumers yet; see `Components/Banners/CardBanner` in Storybook.
 
 - **File**: `src/components/CardBanner/CardBanner.tsx`
 - **Required prop**: `title`.
-- **Content**: `contentSize` (`xl`, `l`, `m`, `s`; default `l`) sets the typography and spacing in the shared `Content`. The title and description accept the standard YFM output.
-- **Image**: `image.src` accepts a URL, image props, responsive sources, or themed values. `image.hasPadding` defaults to `true`. The image stays rounded with or without padding. Omit `image` or pass `false` for a text-only card.
-- **Background and theme**: `background` accepts `base`, `contrast`, `brand`, `outline`, CSS colors, or themed strings. The presets keep the same CSS tokens in both themes. `theme` defaults to `default` (page theme); `light` and `dark` select the content palette and resolve themed image and background values independently from the page.
+- **Content**: `contentSize` (`xl`, `l`, `m`, `s`; default `l`) sets the typography and spacing in the shared `Content`. The title and description accept the standard YFM output. On desktop, titles longer than three lines are shortened with an ellipsis.
+- **Image**: `image.src` accepts a URL, image props, responsive sources, or themed values. `image.hasPadding` and `image.hasRadius` default to `true`. Set `image.hasRadius` to `false` to remove the image inset and bottom corner rounding. The top corners stay rounded. Omit `image` or pass `false` for a text-only card.
+- **Background and theme**: `background` accepts `base`, `contrast`, `brand`, `outline`, CSS colors, or themed strings. `theme` defaults to `default` (page theme); `light` and `dark` select the content palette and resolve themed image and background values independently from the page. Explicit `theme="dark"` gives `base` a black background and white text, while `contrast` retains its background token and uses white text when the card theme is dark. `brand` keeps its own background token, and `outline` stays transparent. The stories give dark `outline` a themed surface behind the card.
 - **Styling**: `--pc-border-radius`, `--pc-image-padding`, `--pc-color-base-neutral`, and `--pc-color-base-contrast` remain available for overrides.
 - **Actions**: Up to two actions; `buttons[].theme` controls each button. The shared Button defaults to `normal`. The main story shows one `action` button.
 - **Stories**: `Default`, `Background`, `Theme`, `ContentSize`, `Image`, and `Buttons`.

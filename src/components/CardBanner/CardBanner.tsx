@@ -27,13 +27,15 @@ export const CardBanner = ({
     const pageTheme = useTheme();
     const resolvedTheme = theme === 'default' ? pageTheme : (theme as Theme);
     const background = getThemedValue(themedBackground, resolvedTheme);
+    const isDarkBase = theme === 'dark' && background === 'base';
     const isPreset =
         background === 'base' ||
         background === 'contrast' ||
         background === 'brand' ||
         background === 'outline';
+    const backgroundPreset = isPreset ? background : undefined;
     const imageProps = image ? getMediaImage(getThemedValue(image.src, resolvedTheme)) : undefined;
-    const {hasPadding = true} = image || {};
+    const {hasPadding = true, hasRadius = true} = image || {};
     const bannerButtons = buttons
         .slice(0, 2)
         .map((button, index) => (
@@ -46,7 +48,7 @@ export const CardBanner = ({
 
     return (
         <div
-            className={b({background: isPreset ? background : undefined}, className)}
+            className={b({background: isDarkBase ? 'dark' : backgroundPreset}, className)}
             style={style}
             data-qa={qa}
         >
@@ -57,7 +59,10 @@ export const CardBanner = ({
             >
                 {imageProps && (
                     <div
-                        className={b('media', {padding: hasPadding})}
+                        className={b('media', {
+                            padding: hasPadding && hasRadius,
+                            'no-inner-radius': !hasRadius,
+                        })}
                         data-qa={qa && `${qa}-media`}
                     >
                         <Image

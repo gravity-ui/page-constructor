@@ -1,3 +1,4 @@
+import {ThemeProvider} from '@gravity-ui/uikit';
 import {Meta, StoryFn} from '@storybook/react';
 
 import {yfmTransform, yfmTransformInline} from '../../../../.storybook/utils';
@@ -14,7 +15,13 @@ const darkBackgroundColor = '#262626';
 const primaryAction = {...data.primaryAction, theme: 'action'} as const;
 const secondaryAction = {...data.secondaryAction, theme: 'outlined'} as const;
 const contrastAction = {...data.primaryAction, theme: 'normal-contrast'} as const;
-const storyData: CardBannerProps = {...data.default, buttons: [primaryAction]};
+const storyData: CardBannerProps = {
+    ...data.default,
+    background: 'base',
+    contentSize: 'l',
+    theme: 'default',
+    buttons: [primaryAction],
+};
 
 export default {
     title: 'Components/Banners/CardBanner',
@@ -28,15 +35,21 @@ export default {
 const BannerExample = (args: CardBannerProps) => {
     const pageTheme = useTheme();
     const {background = 'base', theme = 'default'} = args;
-    const isDark = (theme === 'default' ? pageTheme : theme) === PageTheme.Dark;
-    const hasDarkBase = isDark && getThemedValue(background, PageTheme.Dark) === 'base';
+    const resolvedTheme = theme === 'default' ? pageTheme : (theme as PageTheme);
+    const resolvedBackground = getThemedValue(background, resolvedTheme);
+    const hasDarkBase =
+        theme === 'default' && resolvedTheme === PageTheme.Dark && resolvedBackground === 'base';
+    const hasDarkOutline = resolvedTheme === PageTheme.Dark && resolvedBackground === 'outline';
     const exampleStyle = {
         width: 400,
         maxWidth: '100%',
+        backgroundColor: hasDarkOutline ? 'var(--g-color-base-background)' : undefined,
         '--pc-color-base-neutral': hasDarkBase ? darkBackgroundColor : undefined,
+        '--g-color-line-generic':
+            resolvedBackground === 'outline' && !hasDarkOutline ? '#12398d1a' : undefined,
     };
 
-    return (
+    const example = (
         <div style={exampleStyle}>
             <CardBanner
                 {...args}
@@ -45,121 +58,108 @@ const BannerExample = (args: CardBannerProps) => {
             />
         </div>
     );
+
+    return hasDarkOutline ? (
+        <ThemeProvider theme={PageTheme.Dark} scoped>
+            {example}
+        </ThemeProvider>
+    ) : (
+        example
+    );
 };
 
-type Example = {label: string; props: Partial<CardBannerProps>};
+type BannerVariant<Props> = {
+    label: string;
+    props: Props;
+    buttonsOnDarkPage?: CardBannerProps['buttons'];
+};
+type ComparisonArgs = {variants: BannerVariant<CardBannerProps>[]};
 
-const BannerExamples = ({args, examples}: {args: CardBannerProps; examples: Example[]}) => (
-    <div style={{display: 'flex', flexWrap: 'wrap', gap: 24}}>
-        {examples.map(({label, props}) => (
-            <section key={label} style={{width: 400, maxWidth: '100%'}}>
-                <h3>{label}</h3>
-                <BannerExample {...args} {...props} />
-            </section>
-        ))}
-    </div>
-);
+const BannerExamples = ({variants}: ComparisonArgs) => {
+    const pageTheme = useTheme();
+
+    return (
+        <div style={{display: 'flex', flexWrap: 'wrap', gap: 24}}>
+            {variants.map(({label, props, buttonsOnDarkPage}) => (
+                <section key={label} style={{width: 400, maxWidth: '100%'}}>
+                    <h3>{label}</h3>
+                    <BannerExample
+                        {...props}
+                        buttons={
+                            pageTheme === PageTheme.Dark
+                                ? (buttonsOnDarkPage ?? props.buttons)
+                                : props.buttons
+                        }
+                    />
+                </section>
+            ))}
+        </div>
+    );
+};
+
+const createComparisonStory = (
+    variants: BannerVariant<Partial<CardBannerProps>>[],
+): StoryFn<ComparisonArgs> => {
+    const Story: StoryFn<ComparisonArgs> = (args) => <BannerExamples {...args} />;
+    Story.args = {
+        variants: variants.map(({props, ...variant}) => ({
+            ...variant,
+            props: {...storyData, ...props},
+        })),
+    };
+    Story.argTypes = {variants: {control: 'object'}};
+    Story.parameters = {controls: {include: ['variants']}};
+
+    return Story;
+};
 
 export const Default: StoryFn<CardBannerProps> = (args) => <BannerExample {...args} />;
-Default.args = {...storyData, background: 'base'};
+Default.args = storyData;
 
-export const Background: StoryFn<CardBannerProps> = (args) => {
-    const pageTheme = useTheme();
-    const baseTheme = args.theme ?? (pageTheme === PageTheme.Dark ? 'default' : 'light');
+export const Background = createComparisonStory([
+    {label: 'Base', props: {background: 'base'}},
+    {
+        label: 'Contrast',
+        props: {background: 'contrast', theme: 'dark', buttons: [contrastAction]},
+    },
+    {
+        label: 'Brand',
+        props: {background: 'brand', theme: 'dark', buttons: [contrastAction]},
+    },
+    {label: 'Outline', props: {background: 'outline'}},
+    {label: 'Custom color', props: {background: '#e9b8ff', theme: 'light'}},
+]);
 
-    return (
-        <BannerExamples
-            args={args}
-            examples={[
-                {label: 'Base', props: {background: 'base', theme: baseTheme}},
-                {
-                    label: 'Contrast',
-                    props: {background: 'contrast', theme: 'dark', buttons: [contrastAction]},
-                },
-                {
-                    label: 'Brand',
-                    props: {background: 'brand', theme: 'dark', buttons: [contrastAction]},
-                },
-                {label: 'Outline', props: {background: 'outline'}},
-                {label: 'Custom color', props: {background: '#e9b8ff', theme: 'light'}},
-            ]}
-        />
-    );
-};
-Background.args = storyData;
+const image = data.default.image;
 
-export const Image: StoryFn<CardBannerProps> = (args) => {
-    const image = args.image || data.default.image;
+export const Image = createComparisonStory([
+    {label: 'With padding', props: {image: {...image, hasPadding: true, hasRadius: true}}},
+    {label: 'Without padding', props: {image: {...image, hasPadding: false, hasRadius: true}}},
+    {label: 'Without inner radius', props: {image: {...image, hasRadius: false}}},
+    {label: 'Without image', props: {image: false}},
+]);
 
-    return (
-        <BannerExamples
-            args={args}
-            examples={[
-                {
-                    label: 'With padding',
-                    props: {image: {...image, hasPadding: true}},
-                },
-                {
-                    label: 'Without padding',
-                    props: {image: {...image, hasPadding: false}},
-                },
-                {label: 'Without image', props: {image: false}},
-            ]}
-        />
-    );
-};
-Image.args = storyData;
-
-export const ContentSize: StoryFn<CardBannerProps> = (args) => (
-    <BannerExamples
-        args={args}
-        examples={contentSizes.map((contentSize) => ({
-            label: contentSize.toUpperCase(),
-            props: {contentSize},
-        }))}
-    />
+export const ContentSize = createComparisonStory(
+    contentSizes.map((contentSize) => ({label: contentSize.toUpperCase(), props: {contentSize}})),
 );
-ContentSize.args = storyData;
 
-export const Buttons: StoryFn<CardBannerProps> = (args) => (
-    <BannerExamples
-        args={args}
-        examples={[
-            {label: 'Without buttons', props: {buttons: []}},
-            {label: 'One button', props: {buttons: [primaryAction]}},
-            {label: 'Two buttons', props: {buttons: [primaryAction, secondaryAction]}},
-            {
-                label: 'Custom button themes',
-                props: {
-                    buttons: [
-                        {...data.primaryAction, theme: 'raised'},
-                        {...data.secondaryAction, theme: 'flat'},
-                    ],
-                },
-            },
-        ]}
-    />
-);
-Buttons.args = storyData;
+export const Buttons = createComparisonStory([
+    {label: 'Without buttons', props: {buttons: []}},
+    {label: 'One button', props: {buttons: [primaryAction]}},
+    {label: 'Two buttons', props: {buttons: [primaryAction, secondaryAction]}},
+]);
 
-export const Theme: StoryFn<CardBannerProps> = (args) => {
-    const pageTheme = useTheme();
+const themedBackground = {light: '#eff2f8', dark: darkBackgroundColor};
 
-    return (
-        <BannerExamples
-            args={args}
-            examples={[
-                {
-                    label: 'Default',
-                    props: {
-                        theme: 'default',
-                        buttons: pageTheme === PageTheme.Dark ? [contrastAction] : args.buttons,
-                    },
-                },
-                {label: 'Light monochrome', props: {theme: 'light'}},
-                {label: 'Dark monochrome', props: {theme: 'dark', buttons: [contrastAction]}},
-            ]}
-        />
-    );
-};
-Theme.args = {...storyData, background: {light: '#eff2f8', dark: darkBackgroundColor}};
+export const Theme = createComparisonStory([
+    {
+        label: 'Default',
+        props: {theme: 'default', background: themedBackground},
+        buttonsOnDarkPage: [contrastAction],
+    },
+    {label: 'Light monochrome', props: {theme: 'light', background: themedBackground}},
+    {
+        label: 'Dark monochrome',
+        props: {theme: 'dark', background: 'base', buttons: [contrastAction]},
+    },
+]);
