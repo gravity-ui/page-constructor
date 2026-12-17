@@ -179,7 +179,10 @@ test.describe('PromoBanner', () => {
         }
     });
 
-    test('medium long content is clipped to two title lines on desktop', async ({mount, page}) => {
+    test('medium long content is clipped to three title lines on desktop', async ({
+        mount,
+        page,
+    }) => {
         const component = await mount(
             <PromoBannerM
                 title={`${title} `.repeat(8)}
@@ -192,25 +195,38 @@ test.describe('PromoBanner', () => {
         await waitForFonts(page);
         for (const width of [1440, 1081, 1080, 375]) {
             await page.setViewportSize({width, height: 1000});
+            const isDesktop = width >= 1081;
+            const cardElement = component.locator('.pc-promo-banner__card');
+            const headingElement = component.locator('.pc-title-item');
             const descriptionText = component.locator('.pc-content__text .yfm');
-            await expect.poll(() => isTextClipped(descriptionText)).toBe(width >= 1081);
-            const card = await component.locator('.pc-promo-banner__card').boundingBox();
-            const heading = await component.locator('.pc-title-item').boundingBox();
+            await expect(cardElement).toHaveCSS('max-height', isDesktop ? '308px' : 'none');
+            await expect.poll(() => isTextClipped(descriptionText)).toBe(isDesktop);
+            expect(await isTextClipped(headingElement)).toBe(isDesktop);
+            const card = await cardElement.boundingBox();
+            const heading = await headingElement.boundingBox();
             const actions = await component.locator('.pc-content__buttons').boundingBox();
 
             if (!card || !heading || !actions) {
                 throw new Error('Medium long content was not rendered');
             }
 
-            if (width >= 1081) {
-                expect(card.height).toBeLessThanOrEqual(256);
+            if (isDesktop) {
+                expect(card.height).toBeLessThanOrEqual(308);
                 expect(heading.y - card.y).toBe(32);
-                expect(heading.height).toBe(80);
+                expect(heading.height).toBe(120);
                 expect(actions.y + actions.height).toBeLessThan(card.y + card.height);
+                await expect
+                    .poll(async () => {
+                        const picture = await component
+                            .locator('.pc-promo-banner__media picture')
+                            .boundingBox();
+                        return picture && [picture.width, picture.height];
+                    })
+                    .toEqual([card.height - 8, card.height - 8]);
             } else {
-                expect(card.height).toBeGreaterThan(256);
+                expect(card.height).toBeGreaterThan(308);
                 expect(heading.y - card.y).toBe(168);
-                expect(heading.height).toBeGreaterThan(80);
+                expect(heading.height).toBeGreaterThan(120);
             }
         }
     });

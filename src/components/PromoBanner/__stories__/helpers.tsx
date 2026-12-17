@@ -17,7 +17,6 @@ import type {ComparisonProps} from './examples';
 import data from './data.json';
 
 const contentSizes: PromoBannerContentSize[] = ['xl', 'l', 'm', 's'];
-const themedBackground = {light: '#eff2f8', dark: '#262626'};
 const spacingVariants = [
     {label: 'Default', style: {}},
     {
@@ -104,12 +103,12 @@ export function createPromoBannerStories<Props extends PromoBannerMProps & React
         Theme: createComparisonStory([
             {
                 label: 'default',
-                props: {...storyData, theme: 'default', background: themedBackground},
+                props: {...storyData, theme: 'default', background: 'base'},
                 buttonsOnDarkPage: contrastButtons,
             },
             {
                 label: 'light',
-                props: {...storyData, theme: 'light', background: themedBackground},
+                props: {...storyData, theme: 'light', background: 'base'},
             },
             {
                 label: 'dark',
