@@ -149,15 +149,13 @@ export const Buttons = createComparisonStory([
     {label: 'Two buttons', props: {buttons: [primaryAction, secondaryAction]}},
 ]);
 
-const themedBackground = {light: '#eff2f8', dark: darkBackgroundColor};
-
 export const Theme = createComparisonStory([
     {
         label: 'Default',
-        props: {theme: 'default', background: themedBackground},
+        props: {theme: 'default'},
         buttonsOnDarkPage: [contrastAction],
     },
-    {label: 'Light monochrome', props: {theme: 'light', background: themedBackground}},
+    {label: 'Light monochrome', props: {theme: 'light'}},
     {
         label: 'Dark monochrome',
         props: {theme: 'dark', background: 'base', buttons: [contrastAction]},
