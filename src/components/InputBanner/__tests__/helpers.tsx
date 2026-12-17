@@ -5,6 +5,13 @@ export const Default = () => <BannerExample {...defaultProps} />;
 export const LongButton = () => (
     <BannerExample {...defaultProps} button={{text: 'Submit the form again'}} />
 );
+export const LongContent = () => (
+    <BannerExample
+        {...defaultProps}
+        title={`${defaultProps.title} `.repeat(8)}
+        description={`${defaultProps.description} `.repeat(8)}
+    />
+);
 export const Success = () => <BannerExample {...defaultProps} state="success" />;
 
 export const DarkTheme = () => (

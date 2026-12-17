@@ -157,6 +157,32 @@ $block: '.#{$ns}input-banner';
         justify-self: end;
     }
 
+    @media (min-width: map-get($gridBreakpoints, 'lg')) {
+        &__card {
+            box-sizing: border-box;
+            max-height: 292px;
+        }
+
+        &__content {
+            .pc-title-item,
+            .pc-content__text > .yfm[data-pc-description-clamped] {
+                /* stylelint-disable-next-line value-no-vendor-prefix -- Required for multiline ellipsis. */
+                display: -webkit-box;
+                overflow: hidden;
+                -webkit-box-orient: vertical;
+            }
+
+            .pc-title-item {
+                -webkit-line-clamp: 3;
+            }
+
+            .pc-content__text > .yfm[data-pc-description-clamped] {
+                max-height: var(--pc-description-max-height);
+                -webkit-line-clamp: var(--pc-description-max-lines);
+            }
+        }
+    }
+
     @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
         &__panel {
             grid-template-columns: minmax(0, 1fr);

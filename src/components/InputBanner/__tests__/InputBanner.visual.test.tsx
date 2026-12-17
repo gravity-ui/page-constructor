@@ -9,6 +9,7 @@ import {
     DarkTheme,
     Default,
     LongButton,
+    LongContent,
     Outline,
     Success,
 } from './helpers';
@@ -28,6 +29,41 @@ test.describe('InputBanner', () => {
                 );
             });
         expect(buttonFits).toBe(true);
+    });
+
+    test('limits long content on desktop and restores it below the desktop breakpoint', async ({
+        mount,
+        page,
+    }) => {
+        await page.setViewportSize({width: 1368, height: 900});
+        const banner = await mount(<LongContent />);
+        const card = banner.locator('.pc-input-banner__card');
+        const panel = card.locator('.pc-input-banner__panel_default');
+        const title = panel.locator('.pc-title-item');
+        const description = panel.locator('.pc-content__text > .yfm');
+        const form = panel.locator('form');
+
+        await expect(description).toHaveAttribute('data-pc-description-clamped', '');
+        const [desktopCard, desktopDescription, desktopForm] = await Promise.all([
+            card.boundingBox(),
+            description.boundingBox(),
+            form.boundingBox(),
+        ]);
+        if (!desktopCard || !desktopDescription || !desktopForm) {
+            throw new Error('Desktop InputBanner content was not rendered');
+        }
+        expect(desktopCard.height).toBeLessThanOrEqual(292);
+        expect(desktopForm.y).toBeGreaterThanOrEqual(desktopCard.y);
+        expect(desktopForm.y + desktopForm.height).toBeLessThanOrEqual(
+            desktopCard.y + desktopCard.height,
+        );
+        await expect(title).toHaveCSS('-webkit-line-clamp', '3');
+
+        await page.setViewportSize({width: 768, height: 900});
+        await expect(description).not.toHaveAttribute('data-pc-description-clamped', '');
+        await expect(title).toHaveCSS('-webkit-line-clamp', 'none');
+        const tabletDescription = await description.boundingBox();
+        expect(tabletDescription?.height).toBeGreaterThan(desktopDescription.height);
     });
 
     test('background variants use their palettes', async ({

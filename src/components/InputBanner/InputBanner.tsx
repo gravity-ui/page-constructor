@@ -3,6 +3,7 @@ import * as React from 'react';
 import {Checkbox, TextInput, ThemeProvider} from '@gravity-ui/uikit';
 
 import {useTheme} from '../../context/theme';
+import {useDescriptionLimit} from '../../hooks/useDescriptionLimit';
 import {Theme} from '../../models/common';
 import Content from '../../sub-blocks/Content/Content';
 import {block, getThemedValue} from '../../utils';
@@ -48,6 +49,8 @@ export const InputBanner = ({
     const isSuccess = state === 'success';
     const inputName = input.name ?? 'input-banner-value';
     const checkboxName = checkbox?.name ?? 'input-banner-checkbox';
+    const cardRef = React.useRef<HTMLDivElement>(null);
+    useDescriptionLimit(cardRef);
 
     const handleInputUpdate = (nextValue: string) => {
         setInputValue(nextValue);
@@ -81,6 +84,7 @@ export const InputBanner = ({
             data-qa={qa}
         >
             <div
+                ref={cardRef}
                 className={b('card')}
                 style={isPreset ? undefined : {backgroundColor: background}}
                 data-qa={qa && `${qa}-card`}
