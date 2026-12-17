@@ -1,10 +1,4 @@
 {
-  "small": {
-    "title": "Build your next project",
-    "description": "Explore the tools and get started",
-    "image": {"src": "/story-assets/img_8-12_light.png"},
-    "href": "#details"
-  },
   "buttons": [
     {
       "text": "Learn more",
