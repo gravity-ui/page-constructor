@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.2.1](https://github.com/gravity-ui/page-constructor/compare/v9.2.0...v9.2.1) (2026-12-18)
+
+
+### Features
+
+* CardBanner ([#1580](https://github.com/gravity-ui/page-constructor/issues/1580)) ([b03e607](https://github.com/gravity-ui/page-constructor/commit/b03e6077016b37027f35cf8c57c0572c51f29b74))
+
 ## [9.2.0](https://github.com/gravity-ui/page-constructor/compare/v9.1.0...v9.2.0) (2026-12-18)
 
 
