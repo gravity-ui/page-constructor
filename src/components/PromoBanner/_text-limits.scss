@@ -1,0 +1,18 @@
+@mixin promo-banner-text-limits($title-lines) {
+    .pc-title-item,
+    .pc-content__text > .yfm[data-pc-description-clamped] {
+        /* stylelint-disable-next-line value-no-vendor-prefix -- Required for multiline ellipsis. */
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+    }
+
+    .pc-title-item {
+        -webkit-line-clamp: $title-lines;
+    }
+
+    .pc-content__text > .yfm[data-pc-description-clamped] {
+        max-height: var(--pc-description-max-height);
+        -webkit-line-clamp: var(--pc-description-max-lines);
+    }
+}
