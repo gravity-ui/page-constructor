@@ -2,6 +2,8 @@
 
 The `title` field in `default export = { title: '...' } as Meta` controls where the story appears in Storybook's left sidebar. The routing is **not** a direct mirror of the filesystem — it uses semantic categories and doesn't always match the directory name.
 
+New groups under `Components/` must also be added to `storySort.order` in `.storybook/preview.ts`; otherwise Storybook places them among individual components.
+
 Get this right before writing the story file. Wrong routing means the user can't find the new entity in the sidebar.
 
 ## Rules per kind
@@ -56,18 +58,20 @@ When unsure, ask — getting this wrong creates a sidebar entry the team has to 
 
 ### Components (`src/components/<Name>/`)
 
-Components are split across **three sub-categories** in the sidebar based on theme:
+Components are grouped in the sidebar by purpose:
 
 | Category        | Title prefix                              | Members                                                                                                                                                                                                                                  |
 | --------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Default         | `Components/<Name>`                       | `AnimateBlock`, `Author`, `BalancedMasonry`, `BrandFooter`, `ContentList`, `ErrorWrapper`, `FullWidthBackground`, `Map`, `MetaInfo`, `OverflowScroller`, `Table`, `Title`, `ToggleArrow`, `UnpublishedLabel`, `YandexForm`, `YFMWrapper` |
 | Links & buttons | `Components/Links and buttons/<Name>`     | `BackLink`, `Button`, `Control`, `FileLink`, `HeaderBreadcrumbs`, `Link`                                                                                                                                                                 |
 | Media           | `Components/Pics, video, DataLens/<Name>` | `BackgroundImage`, `BackgroundMedia`, `FullscreenImage`, `FullscreenMedia`, `Image`, `Media`, `ReactPlayer`, `VideoBlock`                                                                                                                |
+| Banners         | `Components/Banners/<Name>`               | `InfoLineBanner`                                                                                                                                                                                                                         |
 
 **Heuristic:**
 
 - Anything that's a clickable navigation primitive → `Components/Links and buttons/`
 - Anything that displays media (images, video, embeds, fullscreen viewers) → `Components/Pics, video, DataLens/`
+- Announcement banners → `Components/Banners/`
 - Everything else → `Components/<Name>`
 
 If your new component clearly fits one of the existing buckets, use it. If it's a new kind, default to `Components/<Name>` and ask the user whether it should sit in a new sub-category.
@@ -83,6 +87,7 @@ When you know the directory, look up the title:
 | `src/sub-blocks/<X>/` (non-card)      | `Components/<X>`                       |
 | `src/components/<X>/` (links/buttons) | `Components/Links and buttons/<X>`     |
 | `src/components/<X>/` (media)         | `Components/Pics, video, DataLens/<X>` |
+| `src/components/<X>/` (banner)        | `Components/Banners/<X>`               |
 | `src/components/<X>/` (other)         | `Components/<X>`                       |
 
 ## Verifying after creation

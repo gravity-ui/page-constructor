@@ -21,9 +21,21 @@ export const DefaultNavigation = DefaultTemplate.bind({});
 export const NavigationWithBorder = DefaultTemplate.bind({});
 export const NavigationWithCustomItems = DefaultTemplate.bind({});
 export const NavigationWithCustomMobileHeaderItems = DefaultTemplate.bind({});
+export const NavigationWithInfoLineBanner = DefaultTemplate.bind({});
 
 DefaultNavigation.args = {
     navigation: data.navigation as NavigationData,
+};
+
+NavigationWithInfoLineBanner.args = {
+    navigation: {
+        ...data.navigation,
+        infoLineBanner: {
+            text: 'Registration is open for the annual design conference.',
+            mobileText: 'Registration is open for the annual design conference.',
+            url: 'https://example.com/conference',
+        },
+    } as NavigationData,
 };
 
 NavigationWithBorder.args = {

@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import InfoLineBanner from '../../../components/InfoLineBanner/InfoLineBanner';
 import {NavigationData} from '../../../models';
 import {block} from '../../../utils';
 import Navigation from '../../components/Navigation/Navigation';
@@ -15,6 +16,7 @@ export interface LayoutProps {
 
 const Layout = ({children, navigation}: React.PropsWithChildren<LayoutProps>) => (
     <div className={b()}>
+        {navigation?.infoLineBanner && <InfoLineBanner {...navigation.infoLineBanner} />}
         {navigation &&
             (navigation.renderNavigation ? (
                 navigation.renderNavigation()

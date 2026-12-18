@@ -47,7 +47,7 @@ const preview: Preview = {
                     'Block Indents',
                     'Blocks',
                     'Components',
-                    ['Cards', 'Links and buttons', 'Pics, video, DataLens'],
+                    ['Banners', 'Cards', 'Links and buttons', 'Pics, video, DataLens'],
                     'Lab',
                 ],
                 method: 'alphabetical',
