@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import {useTheme} from '../../context/theme';
 import {useHeightCalculator} from '../../hooks';
+import {useDescriptionLimit} from '../../hooks/useDescriptionLimit';
 import {Theme} from '../../models';
 import Content from '../../sub-blocks/Content/Content';
 import {block, getThemedValue} from '../../utils';
@@ -10,7 +11,6 @@ import Image from '../Image/Image';
 import {getMediaImage} from '../Media/Image/utils';
 
 import type {PromoBannerMProps} from './types';
-import {useDescriptionLimit} from './useDescriptionLimit';
 import {getBackgroundStyle, isBackgroundPreset} from './utils';
 
 import './PromoBannerM.scss';
@@ -36,7 +36,7 @@ export const PromoBannerM = ({
     const backgroundPreset = isBackgroundPreset(background) ? background : undefined;
     const cardRef = React.useRef<HTMLDivElement>(null);
     const cardHeight = useHeightCalculator(cardRef);
-    useDescriptionLimit(cardRef);
+    useDescriptionLimit(cardRef, {paddingContainerSelector: `.${b('content')}`});
     const imageProps = image ? getMediaImage(getThemedValue(image.src, theme)) : undefined;
     const {hasPadding = true, hasRadius = true} = image || {};
     const hasMedia = Boolean(imageProps);

@@ -1,6 +1,6 @@
 @mixin promo-banner-text-limits($title-lines) {
     .pc-title-item,
-    .pc-content__text > .yfm[data-promo-banner-clamped] {
+    .pc-content__text > .yfm[data-pc-description-clamped] {
         /* stylelint-disable-next-line value-no-vendor-prefix -- Required for multiline ellipsis. */
         display: -webkit-box;
         overflow: hidden;
@@ -11,8 +11,8 @@
         -webkit-line-clamp: $title-lines;
     }
 
-    .pc-content__text > .yfm[data-promo-banner-clamped] {
-        max-height: var(--pc-promo-banner-description-height);
-        -webkit-line-clamp: var(--pc-promo-banner-description-lines);
+    .pc-content__text > .yfm[data-pc-description-clamped] {
+        max-height: var(--pc-description-max-height);
+        -webkit-line-clamp: var(--pc-description-max-lines);
     }
 }

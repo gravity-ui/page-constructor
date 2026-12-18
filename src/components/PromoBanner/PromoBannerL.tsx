@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import {useTheme} from '../../context/theme';
+import {useDescriptionLimit} from '../../hooks/useDescriptionLimit';
 import {Theme} from '../../models';
 import Content from '../../sub-blocks/Content/Content';
 import {block, getThemedValue} from '../../utils';
@@ -9,7 +10,6 @@ import Image from '../Image/Image';
 import {getMediaImage} from '../Media/Image/utils';
 
 import type {PromoBannerLProps} from './types';
-import {useDescriptionLimit} from './useDescriptionLimit';
 import {getBackgroundStyle, isBackgroundPreset} from './utils';
 
 import './PromoBannerL.scss';
@@ -37,7 +37,10 @@ export const PromoBannerL = ({
     const imageProps = getMediaImage(getThemedValue(image.src, theme));
     const {hasPadding = true, hasRadius = true} = image;
     const cardRef = React.useRef<HTMLDivElement>(null);
-    useDescriptionLimit(cardRef, {actionsBelow: true});
+    useDescriptionLimit(cardRef, {
+        paddingContainerSelector: `.${b('content')}`,
+        actionsBelow: true,
+    });
 
     const bannerButtons = buttons
         .slice(0, 2)

@@ -345,7 +345,7 @@ test.describe('PromoBanner', () => {
                 contentSize === 'l' ? 1 : 2,
             );
             await expect(component.locator('.pc-content__text .yfm')).not.toHaveAttribute(
-                'data-promo-banner-clamped',
+                'data-pc-description-clamped',
                 '',
             );
             const titleText = component.locator('.pc-title-item .yfm');
