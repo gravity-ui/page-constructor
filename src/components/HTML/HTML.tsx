@@ -32,16 +32,18 @@ const HTML = ({
     onlyContent = false,
     ...rest
 }: HTMLProps) => {
+    const innerHTML = React.useMemo(() => ({__html: content || ''}), [content]);
+
     const renderedContent = React.useMemo(() => {
         return content
             ? React.createElement(selectTagName({content, block, tagName, children}), {
-                  dangerouslySetInnerHTML: {__html: content},
+                  dangerouslySetInnerHTML: innerHTML,
                   className: contentClassName,
                   'data-qa': qa,
                   ...rest,
               })
             : null;
-    }, [block, children, content, contentClassName, qa, rest, tagName]);
+    }, [block, children, content, contentClassName, innerHTML, qa, rest, tagName]);
 
     if (onlyContent) {
         return renderedContent;

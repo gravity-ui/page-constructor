@@ -24,8 +24,10 @@ export const Default = DefaultTemplate.bind({});
 export const TextWithListDash = DefaultTemplate.bind({});
 export const TextWithListBullet = DefaultTemplate.bind({});
 export const WithContentList = DefaultTemplate.bind({});
+export const WithHeadings = DefaultTemplate.bind({});
 
 Default.args = data.default as FoldableListBlockModel;
+WithHeadings.args = data.withHeadings as FoldableListBlockModel;
 WithContentList.args = {...data.default, list: data.common.list} as FoldableListBlockModel;
 TextWithListDash.args = data.textWithListDash as FoldableListBlockModel;
 TextWithListBullet.args = data.textWithListBullet as FoldableListBlockModel;

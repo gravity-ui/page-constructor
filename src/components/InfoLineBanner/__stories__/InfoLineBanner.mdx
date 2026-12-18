@@ -1,0 +1,29 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as InfoLineBannerStories from './InfoLineBanner.stories.tsx';
+
+<Meta of={InfoLineBannerStories} />
+
+<StoryTemplate>
+
+## InfoLineBanner
+
+The `Backgrounds` story shows the contrast, brand and custom backgrounds together.
+Edit their configurations in the `banners` array in Controls or copy the array from YAML.
+The `background` prop accepts `contrast` (default), `brand`, a CSS color, or `{light, dark}` for theme-specific values.
+The brand background uses the host theme's `--g-color-base-brand`.
+For a custom background, define `--pc-info-line-banner-text-color` in a CSS class passed via `className` to override the default `--g-color-text-light-primary`.
+The `WithIcon` story shows the default icon before the text.
+
+The entire strip is a link. The close button hides the current banner instance. Pass
+`showCloseButton={false}` to hide the close button and keep the strip visible.
+`mobileText` can shorten the message on narrow screens. Prefix marker and suffix are configurable through props. Use
+`prefix={{type: 'icon', icon: customIcon}}`
+or `suffix={{type: 'icon', icon: customIcon}}` to replace the default icons. Use
+`suffix={{type: 'text', text: 'Details'}}` to display custom link text instead.
+Square and rounded prefix labels are hidden on mobile; an icon prefix stays visible.
+`analyticsEvents` tracks the link click, while `closeAnalyticsEvents` tracks the close button.
+With automatic analytics enabled, closing also sends the default `info-line-banner-close-click` event.
+
+</StoryTemplate>
