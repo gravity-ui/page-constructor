@@ -1,0 +1,13 @@
+{
+  "default": {
+    "text": "Registration is open for the annual design conference.",
+    "mobileText": "Registration is open for the annual design conference.",
+    "url": "https://example.com/conference"
+  },
+  "withLabel": {
+    "text": "Registration is open for the annual design conference.",
+    "url": "https://example.com/conference",
+    "prefix": {"type": "square-label", "text": "NEW"},
+    "suffix": {"type": "text", "text": "Learn more"}
+  }
+}

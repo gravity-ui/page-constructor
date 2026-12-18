@@ -27,12 +27,13 @@ Current coverage: `banner.md`, `hero.md`
 
 Per-component usage documents: full usage graph across the codebase, application context, and common patterns.
 
-Covered: `animateBlock`, `author`, `backgroundCard`, `backgroundImage`, `backgroundMedia`, `backLink`, `balancedMasonry`, `basicCard`, `brandFooter`, `button`, `content`, `contentList`, `control`, `divider`, `errorWrapper`, `fileLink`, `filterBlock`, `fullscreenImage`, `fullscreenMedia`, `fullWidthBackground`, `headerBlock`, `headerBreadcrumbs`, `heroBlock`, `hubspotForm`, `icon`, `image`, `imageCard`, `layoutItem`, `link`, `map`, `media`, `mediaCard`, `metaInfo`, `overflowScroller`, `priceCard`, `quote`, `reactPlayer`, `table`, `title`, `toggleArrow`, `unpublishedLabel`, `videoBlock`, `videoButton`, `yandexForm`, `yfmWrapper`
+Covered: `animateBlock`, `author`, `backgroundCard`, `backgroundImage`, `backgroundMedia`, `backLink`, `balancedMasonry`, `basicCard`, `brandFooter`, `button`, `content`, `contentList`, `control`, `divider`, `errorWrapper`, `fileLink`, `filterBlock`, `fullscreenImage`, `fullscreenMedia`, `fullWidthBackground`, `headerBlock`, `headerBreadcrumbs`, `heroBlock`, `hubspotForm`, `icon`, `image`, `imageCard`, `infoLineBanner`, `layoutItem`, `link`, `map`, `media`, `mediaCard`, `metaInfo`, `overflowScroller`, `priceCard`, `quote`, `reactPlayer`, `table`, `title`, `toggleArrow`, `unpublishedLabel`, `videoBlock`, `videoButton`, `yandexForm`, `yfmWrapper`
 
 ## When to consult
 
 - **Before adding** a block/component — check `usage/` for an existing similar component to reuse instead of duplicating.
 - **Before modifying** an existing component — read its `usage/<component>.md` to understand all consumers and avoid breaking dependent blocks.
 - **Working on `Banner` or `Hero`** — read the corresponding file in `blockDeps/`.
+- **Working on `InfoLineBanner`** — read `usage/infoLineBanner.md`.
 - **Architecture questions** — `systemPatterns.md`.
 - **Current dev state** — `activeContext.md`.
