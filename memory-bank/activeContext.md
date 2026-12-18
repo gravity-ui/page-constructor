@@ -15,6 +15,8 @@ Recent development has focused on:
 
 - **CardBanner component**: Added a vertical banner card with themed imagery, four content sizes, optional actions, and five background palettes.
 
+- **PromoBanner**: Split the L/M layouts into independent `PromoBannerL` and `PromoBannerM` implementations in one folder, with shared types/utilities/styles, separate Storybook groups, and independent XL/L/M/S content sizes. No base renderer or `layout` prop. Replaced `variant` with `background`, accepting four CSS presets, CSS color strings, and `{light, dark}` string values; custom text follows the page theme with no `textColor` override. The palette comparison story is now `Background`.
+
 - **InfoLineBanner**: Added a configurable announcement component with navigation placement, responsive copy, themed colours, label/icon variants, and dismissal for the current component instance.
 
 - **Strip Block**: Added a collection with alternative Slider-style `children` and Companies-style themed responsive `images` contracts, adaptive wrap and accessible marquee layouts, responsive 12-column card sizing, shared item height, configurable spacing, and Storybook coverage.

@@ -36,14 +36,15 @@ The following components in the src/components directory have Storybook stories:
 22. **Media**: Handles various media types. ✅ [Usage documented](usage/media.md)
 23. **MetaInfo**: Displays metadata information. ✅ [Usage documented](usage/metaInfo.md)
 24. **OverflowScroller**: Creates scrollable containers for overflowing content. ✅ [Usage documented](usage/overflowScroller.md)
-25. **ReactPlayer**: Wraps the react-player library for video playback. ✅ [Usage documented](usage/reactPlayer.md)
-26. **Table**: Renders table components. ✅ [Usage documented](usage/table.md)
-27. **Title**: Displays styled title elements. ✅ [Usage documented](usage/title.md)
-28. **ToggleArrow**: Provides toggle functionality with arrow indicators. ✅ [Usage documented](usage/toggleArrow.md)
-29. **UnpublishedLabel**: Displays a label for unpublished content. ✅ [Usage documented](usage/unpublishedLabel.md)
-30. **VideoBlock**: Handles video content display. ✅ [Usage documented](usage/videoBlock.md)
-31. **YandexForm**: Integrates with Yandex Forms. ✅ [Usage documented](usage/yandexForm.md)
-32. **YFMWrapper**: Renders Yandex Flavored Markdown content. ✅ [Usage documented](usage/yfmWrapper.md)
+25. **PromoBannerL / PromoBannerM**: Separate promotional components under `Components/Banners/PromoBanner/PromoBannerL` and `Components/Banners/PromoBanner/PromoBannerM`, both with a `Buttons` story comparing action counts and themes. ✅ [L usage](usage/promoBannerL.md) · [M usage](usage/promoBannerM.md) · [Shared behavior](usage/promoBanner.md)
+26. **ReactPlayer**: Wraps the react-player library for video playback. ✅ [Usage documented](usage/reactPlayer.md)
+27. **Table**: Renders table components. ✅ [Usage documented](usage/table.md)
+28. **Title**: Displays styled title elements. ✅ [Usage documented](usage/title.md)
+29. **ToggleArrow**: Provides toggle functionality with arrow indicators. ✅ [Usage documented](usage/toggleArrow.md)
+30. **UnpublishedLabel**: Displays a label for unpublished content. ✅ [Usage documented](usage/unpublishedLabel.md)
+31. **VideoBlock**: Handles video content display. ✅ [Usage documented](usage/videoBlock.md)
+32. **YandexForm**: Integrates with Yandex Forms. ✅ [Usage documented](usage/yandexForm.md)
+33. **YFMWrapper**: Renders Yandex Flavored Markdown content. ✅ [Usage documented](usage/yfmWrapper.md)
 
 ### Blocks
 
