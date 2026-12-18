@@ -10,7 +10,7 @@ $block: '.#{$ns}navigation-popup';
     margin-top: $offset;
 
     @include navigation-popup();
-    @include text-size(body-2);
+    @include text-body-2();
 
     &__list {
         @include reset-list-style();
@@ -20,7 +20,7 @@ $block: '.#{$ns}navigation-popup';
         height: 36px;
         line-height: 20px;
 
-        border-radius: 8px;
+        border-radius: var(--g-border-radius-l);
 
         &:hover {
             color: var(--g-color-text-primary);

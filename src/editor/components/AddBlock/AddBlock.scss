@@ -24,7 +24,7 @@ $block: '.#{$ns}add-block';
 
         color: var(--pc-editor-control-icon-color);
         background-color: var(--pc-editor-base-color);
-        border-radius: $editorControlBorderRadius;
+        border-radius: var(--g-border-radius-l);
     }
 
     &__icon {
@@ -41,7 +41,7 @@ $block: '.#{$ns}add-block';
 
     min-width: $controlWidth;
     border-radius: $borderRadius;
-    box-shadow: $editorShadow;
+    box-shadow: var(--pc-shadow-base);
 
     #{$block}__search {
         padding: $indentS $indentS 0;
@@ -79,7 +79,7 @@ $block: '.#{$ns}add-block';
     }
 
     #{$block}__title {
-        @include text-size(body-2);
+        @include text-body-2();
     }
 
     #{$block}__title,
