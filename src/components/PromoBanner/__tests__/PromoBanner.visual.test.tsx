@@ -585,7 +585,7 @@ test.describe('PromoBanner', () => {
 
             const textColor = await tokenColor(component, textTokens[theme]);
             const darkPrimary = await tokenColor(component, '--g-color-text-dark-primary');
-            const buttonBackground = await tokenColor(component, '--g-color-base-contrast-light');
+            const buttonBackground = await tokenColor(component, '--g-color-base-light');
             const backgroundColors = {
                 base: baseColor,
                 contrast: await tokenColor(component, '--pc-color-base-contrast'),
