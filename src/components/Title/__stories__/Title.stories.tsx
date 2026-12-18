@@ -94,3 +94,21 @@ TitleWithoutDescription.parameters = {
         include: Object.keys(data.sizes),
     },
 };
+
+export const LongTitles = SizesTemplate.bind({});
+LongTitles.args = Object.fromEntries(
+    Object.entries(sizesWithLinks).map(([size, props]) => [
+        size,
+        {
+            ...props,
+            text: 'Длинный заголовок со стрелкой после последнего слова, который переносится на несколько строк',
+        },
+    ]),
+) as Record<string, TitleItemProps>;
+LongTitles.decorators = [
+    (Story) => (
+        <div style={{maxWidth: '480px'}}>
+            <Story />
+        </div>
+    ),
+];

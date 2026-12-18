@@ -19,6 +19,7 @@ $block: '.#{$ns}content-layout-block';
             @include text-body-2();
         }
 
+        &_size_m,
         &_size_l,
         &_size_xl {
             @include text-body-3();
