@@ -31,7 +31,14 @@ const config = {
     staticDirs: ['./public'],
 
     addons: [
-        '@storybook/preset-scss',
+        {
+            name: '@storybook/preset-scss',
+            options: {
+                sassLoaderOptions: {
+                    sassOptions: {charset: false},
+                },
+            },
+        },
         {
             name: '@storybook/addon-essentials',
             options: {
