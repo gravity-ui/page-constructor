@@ -50,15 +50,9 @@ $block: '.#{$ns}title-item';
         position: relative;
         left: 0;
         transition: left 0.3s $ease-out-cubic;
-        margin-top: 9px;
-
-        &_size_xs {
-            margin-top: 6px;
-        }
-
-        &_size_s {
-            margin-top: $indent4XS;
-        }
+        display: inline-block;
+        margin-top: 0;
+        vertical-align: middle;
     }
 
     &__link {
@@ -102,8 +96,13 @@ $block: '.#{$ns}title-item';
     }
 
     &__wrapper {
-        display: inline-flex;
+        display: inline;
         white-space: nowrap;
+
+        #{$root}__text {
+            display: inline;
+            white-space: normal;
+        }
     }
 
     &_reset-margin {
@@ -113,13 +112,6 @@ $block: '.#{$ns}title-item';
     @media (max-width: map-get($gridBreakpoints, 'sm')) {
         &_size_l:not(#{$root}_reset-margin) {
             margin-top: $indentL;
-        }
-
-        &__arrow {
-            &_size_m,
-            &_size_l {
-                margin-top: 9px;
-            }
         }
     }
 }
