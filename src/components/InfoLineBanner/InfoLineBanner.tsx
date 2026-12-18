@@ -20,9 +20,7 @@ export const InfoLineBanner = ({
     mobileText,
     url,
     target,
-    variant = 'contrast',
-    backgroundColor,
-    textColor,
+    background: themedBackground = 'contrast',
     prefix,
     suffix = {type: 'icon'},
     showCloseButton = true,
@@ -60,13 +58,17 @@ export const InfoLineBanner = ({
         onClose?.();
     };
 
-    const style: React.CSSProperties = {
-        backgroundColor: variant === 'custom' ? getThemedValue(backgroundColor, theme) : undefined,
-        color: variant === 'custom' ? getThemedValue(textColor, theme) : undefined,
-    };
+    const background = getThemedValue(themedBackground, theme);
+    const backgroundPreset =
+        background === 'contrast' || background === 'brand' ? background : undefined;
+    const style = backgroundPreset ? undefined : {backgroundColor: background};
 
     return (
-        <div className={b({variant}, className)} style={style} data-qa={qa}>
+        <div
+            className={b({background: backgroundPreset ?? 'custom'}, className)}
+            style={style}
+            data-qa={qa}
+        >
             <a
                 className={b('link')}
                 href={url}
