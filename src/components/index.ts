@@ -9,6 +9,7 @@ export {default as BlockBase} from './BlockBase/BlockBase';
 export {default as Button} from './Button/Button';
 export {default as Buttons} from './Buttons/Buttons';
 export {default as BrandFooter} from './BrandFooter/BrandFooter';
+export {default as CardBanner} from './CardBanner/CardBanner';
 export {default as CardBase} from './CardBase/CardBase';
 export {default as ContentList} from './ContentList/ContentList';
 export {default as Control} from './Control/Control';
