@@ -1,5 +1,15 @@
 # Changelog
 
+## [9.2.0](https://github.com/gravity-ui/page-constructor/compare/v9.1.0...v9.2.0) (2026-12-18)
+
+
+### Features
+
+* add CardBanner component ([#1576](https://github.com/gravity-ui/page-constructor/issues/1576)) ([a1cd0df](https://github.com/gravity-ui/page-constructor/commit/a1cd0dfe58a713e9f91b6b722de50129555c8bf6))
+* add InfoLineBanner component ([#1565](https://github.com/gravity-ui/page-constructor/issues/1565)) ([ed483ba](https://github.com/gravity-ui/page-constructor/commit/ed483baa0deb04d3f79878d8954680a786d4eb26))
+* add PromoBanner component ([#1570](https://github.com/gravity-ui/page-constructor/issues/1570)) ([a45bce3](https://github.com/gravity-ui/page-constructor/commit/a45bce3bcbbe3bb3cc862ce060ae0d931e093709))
+* InfoLineBanner tokenization ([#1579](https://github.com/gravity-ui/page-constructor/issues/1579)) ([de36bc1](https://github.com/gravity-ui/page-constructor/commit/de36bc15c643f26e445d965083e4b027e05c0ddd))
+
 ## [9.1.0](https://github.com/gravity-ui/page-constructor/compare/v9.0.0...v9.1.0) (2026-12-04)
 
 
