@@ -11,6 +11,7 @@ import type {CardBannerProps} from '../types';
 import data from './data.json';
 
 const contentSizes = ['xl', 'l', 'm', 's'] as const;
+const lightBackgroundColor = '#e7ebf4';
 const darkBackgroundColor = '#262626';
 const primaryAction = {...data.primaryAction, theme: 'action'} as const;
 const secondaryAction = {...data.secondaryAction, theme: 'outlined'} as const;
@@ -44,7 +45,7 @@ const BannerExample = (args: CardBannerProps) => {
         width: 400,
         maxWidth: '100%',
         backgroundColor: hasDarkOutline ? 'var(--g-color-base-background)' : undefined,
-        '--pc-color-base-neutral': hasDarkBase ? darkBackgroundColor : undefined,
+        '--pc-color-base-neutral': hasDarkBase ? darkBackgroundColor : lightBackgroundColor,
         '--g-color-line-generic':
             resolvedBackground === 'outline' && !hasDarkOutline ? '#12398d1a' : undefined,
     };
