@@ -243,6 +243,43 @@ export interface ButtonImageProps {
     className?: string;
 }
 
+// banners
+export type InfoLineBannerPrefix =
+    | {type: 'icon'; icon?: React.ReactNode}
+    | {type: 'square-label' | 'rounded-label'; text: string};
+
+export type InfoLineBannerSuffix =
+    | {type: 'icon'; icon?: React.ReactNode}
+    | {type: 'text'; text: string};
+
+interface InfoLineBannerBaseData extends AnalyticsEventsBase {
+    text: string;
+    mobileText?: string;
+    url: string;
+    target?: React.HTMLAttributeAnchorTarget;
+    prefix?: InfoLineBannerPrefix;
+    suffix?: InfoLineBannerSuffix;
+    showCloseButton?: boolean;
+    closeAnalyticsEvents?: AnalyticsEventsProp;
+    className?: string;
+}
+
+export type InfoLineBannerData = InfoLineBannerBaseData &
+    (
+        | {variant?: 'contrast' | 'brand'; backgroundColor?: never; textColor?: never}
+        | {
+              variant: 'custom';
+              backgroundColor?: ThemeSupporting<string>;
+              textColor?: ThemeSupporting<string>;
+          }
+    );
+
+export type InfoLineBannerProps = InfoLineBannerData & {
+    qa?: string;
+    onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+    onClose?: () => void;
+};
+
 export interface CustomControlsOptions {
     type?: CustomControlsType;
     muteButtonShown?: boolean;

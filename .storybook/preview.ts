@@ -1,6 +1,7 @@
 import '../styles/storybook/index.scss';
 import '@gravity-ui/uikit/styles/styles.scss';
 import '@gravity-ui/uikit/styles/fonts.css';
+import '@diplodoc/transform/dist/js/yfm';
 
 import * as React from 'react';
 import {MINIMAL_VIEWPORTS} from '@storybook/addon-viewport';
