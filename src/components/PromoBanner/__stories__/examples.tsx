@@ -35,10 +35,10 @@ function createPromoBannerExamples<Props extends PromoBannerMProps & React.Attri
                         backgroundColor: hasDarkOutline
                             ? 'var(--g-color-base-background)'
                             : undefined,
-                        '--pc-promo-banner-base-color':
+                        '--pc-color-base-neutral':
                             theme === 'default' && isDark && resolvedBackground === 'base'
                                 ? '#262626'
-                                : undefined,
+                                : '#e7ebf4',
                         '--g-color-line-generic':
                             pageTheme === PageTheme.Light && !hasDarkOutline
                                 ? '#12398d1a'

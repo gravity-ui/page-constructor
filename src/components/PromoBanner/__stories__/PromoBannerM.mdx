@@ -45,11 +45,13 @@ The Background story shows `brand` in `theme="dark"` and a custom color in `them
 
 Set these on the banner or an ancestor.
 
+The stories override `--pc-color-base-neutral` with `#e7ebf4`. For `base` with `theme="default"` on a dark page, they use `#262626`.
+
 | Variable                                              | Purpose                                                                                                             |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `--pc-promo-banner-padding`                           | Outer spacing; accepts CSS padding shorthand. Default: `48px`, or `48px 24px` below 577 px. Use `0px` to remove it. |
-| `--pc-promo-banner-base-color`                        | Base background override. Default: `#e7ebf4`. Explicit `theme="dark"` uses solid black.                                                        |
-| `--pc-promo-banner-contrast-color`                    | Contrast background override. Fallback: solid black.                                                  |
+| `--pc-color-base-neutral`                             | Base background (default `#f5f5f5` in both page themes). Explicit `theme="dark"` uses solid black.                  |
+| `--pc-color-base-contrast`                            | Contrast background (default `#000000` in both page themes).                                                        |
 | `--g-color-base-brand`                                | Brand background.                                                                                                   |
 | `--g-color-line-generic`                              | Outline stroke; the background is transparent.                                                                      |
 | `--pc-border-radius`                                  | Banner radius (default `24px`). Image radius is `calc(var(--pc-border-radius) - var(--pc-image-padding))`.          |

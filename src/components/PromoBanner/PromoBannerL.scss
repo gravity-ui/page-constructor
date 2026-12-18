@@ -19,7 +19,7 @@ $block: '.#{$ns}promo-banner';
     }
 
     &#{$block}_background_base #{$block}__card {
-        background-color: var(--pc-promo-banner-base-color, #e7ebf4);
+        background-color: var(--pc-color-base-neutral, #e7ebf4);
     }
 
     &#{$block}_background_dark #{$block}__card {
@@ -27,10 +27,7 @@ $block: '.#{$ns}promo-banner';
     }
 
     &#{$block}_background_contrast #{$block}__card {
-        background-color: var(
-            --pc-promo-banner-contrast-color,
-            var(--g-color-private-black-1000-solid)
-        );
+        background-color: var(--pc-color-base-contrast, var(--g-color-private-black-1000-solid));
     }
 
     &#{$block}_background_brand #{$block}__card {
