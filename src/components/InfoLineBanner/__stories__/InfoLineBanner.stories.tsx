@@ -31,9 +31,9 @@ export const WithLabel = Template.bind({});
 Default.args = data.default as InfoLineBannerProps;
 Backgrounds.args = {
     banners: [
-        {...data.default, variant: 'contrast'},
-        {...data.default, variant: 'brand'},
-        {...data.default, variant: 'custom', backgroundColor: '#a171f2'},
+        {...data.default, background: 'contrast'},
+        {...data.default, background: 'brand'},
+        {...data.default, background: '#a171f2'},
     ],
 };
 Backgrounds.argTypes = {banners: {control: 'object'}};
