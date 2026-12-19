@@ -1,0 +1,28 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as CardBannerStories from './CardBanner.stories.tsx';
+
+<Meta of={CardBannerStories} />
+
+<StoryTemplate>
+
+## CardBanner
+
+Vertical card banner from the banner design system. Its width follows its container. The card can show an image, a title, an optional description, and up to two buttons.
+
+| Prop                       | Description                                                                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`, `description`     | Required title as inline YFM output and optional description as block YFM output.                                                              |
+| `contentSize`              | `xl`, `l` (default), `m`, or `s`. Uses the shared Content typography and spacing.                                                              |
+| `image`                    | `{src, hasPadding?, hasRadius?}`. `src` supports responsive and themed values. Omit `image` or pass `false` for a text-only card.              |
+| `theme`                    | `default` follows the page theme. `light` and `dark` select the content palette and resolve themed image and background values for the card.   |
+| `background`               | `base` (default), `contrast`, `brand`, `outline`, a CSS color, or `{light, dark}` with string values.                                          |
+| `buttons`                  | Up to two actions, each with its own `theme` and `size`. The default theme is `normal`; size defaults to `l` for content S and `xl` otherwise. |
+| `className`, `style`, `qa` | Class, styles, and QA marker on the wrapper.                                                                                                   |
+
+With `theme="dark"`, `base` has a black background and white text. `contrast` uses `--pc-color-base-contrast`; pair it with `theme="dark"` for white text. `brand` keeps its brand background while the theme controls the text color. `outline` has a transparent fill. Choose contrast button themes explicitly on dark backgrounds.
+
+The image is 200 px tall. `hasPadding` and `hasRadius` default to `true`. Set `hasRadius: false` to remove both the inset and the bottom corner rounding. The top corners keep their radius of `calc(var(--pc-border-radius) - var(--pc-image-padding))`.
+
+</StoryTemplate>

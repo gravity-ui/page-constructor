@@ -1,7 +1,7 @@
 import {ThemeSupporting} from '../utils';
 
 import {AnalyticsEventsBase} from './common';
-import {ButtonProps, ImageProps} from './constructor-items';
+import {ButtonProps, ImageProps, InfoLineBannerProps} from './constructor-items';
 
 export enum NavigationItemType {
     Link = 'link',
@@ -124,6 +124,7 @@ export interface FooterData {
 export interface NavigationData {
     logo: ThemedNavigationLogoData;
     header: HeaderData;
+    infoLineBanner?: InfoLineBannerProps;
     footer?: FooterData;
     renderNavigation?: () => React.ReactNode;
 }
