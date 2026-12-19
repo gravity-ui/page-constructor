@@ -132,7 +132,6 @@
     "react-slick": "^0.31.0",
     "react-transition-group": "^4.4.2",
     "react-virtualized-auto-sizer": "^1.0.26",
-    "react-waypoint": "^10.1.0",
     "react-window": "^1.8.11",
     "sanitize-html": "2.12.1",
     "snakecase-keys": "^5.1.0",
