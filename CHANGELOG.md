@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.27.0](https://github.com/gravity-ui/page-constructor/compare/v8.26.0...v8.27.0) (2026-12-19)
+
+
+### Features
+
+* backport banner components to v8 ([#1584](https://github.com/gravity-ui/page-constructor/issues/1584)) ([13d23fb](https://github.com/gravity-ui/page-constructor/commit/13d23fb678cf09b363fde0509b4396b1d8392ba9))
+
 ## [8.26.0](https://github.com/gravity-ui/page-constructor/compare/v8.25.1...v8.26.0) (2026-12-04)
 
 
