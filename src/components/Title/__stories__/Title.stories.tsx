@@ -101,7 +101,7 @@ LongTitles.args = Object.fromEntries(
         size,
         {
             ...props,
-            text: 'Длинный заголовок со стрелкой после последнего слова, который переносится на несколько строк',
+            text: 'A long heading that wraps onto multiple lines with an arrow after the last word',
         },
     ]),
 ) as Record<string, TitleItemProps>;
