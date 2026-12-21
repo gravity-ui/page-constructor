@@ -136,7 +136,7 @@ const image = data.default.image;
 export const Image = createComparisonStory([
     {label: 'With padding', props: {image: {...image, hasPadding: true, hasRadius: true}}},
     {label: 'Without padding', props: {image: {...image, hasPadding: false, hasRadius: true}}},
-    {label: 'Without inner radius', props: {image: {...image, hasRadius: false}}},
+    {label: 'Without radius', props: {image: {...image, hasRadius: false}}},
     {label: 'Without image', props: {image: false}},
 ]);
 
