@@ -13,6 +13,16 @@ import data from './data.json';
 export default {
     title: 'Blocks/Form',
     component: FormBlock,
+    argTypes: {
+        border: {
+            control: {type: 'select'},
+            options: ['shadow', 'line', 'none'],
+            description: 'Applies only when the block has no background; defaults to shadow.',
+            table: {
+                defaultValue: {summary: 'shadow'},
+            },
+        },
+    },
 } as Meta;
 
 const DIRECTIONS_VARIANTS = [
@@ -40,6 +50,7 @@ const VariantsTemplate: StoryFn<Record<number, FormBlockModel>> = (args) => (
 );
 
 export const Default = DefaultTemplate.bind({});
+export const Border = VariantsTemplate.bind([]);
 export const ContentDirection = VariantsTemplate.bind([]);
 export const WithBackgroundColor = VariantsTemplate.bind([]);
 export const WithBackgroundImage = VariantsTemplate.bind([]);
@@ -49,6 +60,18 @@ export const WithCustomFormNode = DefaultTemplate.bind([]);
 export const WithAdditionalContentNode = VariantsTemplate.bind([]);
 
 Default.args = data.default as FormBlockModel;
+
+Border.args = data.border.map((variant) => ({
+    ...data.default,
+    ...variant,
+    title: `Form with ${variant.border} border`,
+    formData: {hubspot: {...data.default.formData.hubspot, formInstanceId: uuidv4()}},
+})) as FormBlockModel[];
+Border.parameters = {
+    controls: {
+        include: Object.keys(Border.args),
+    },
+};
 
 ContentDirection.args = DIRECTIONS_VARIANTS as FormBlockModel[];
 ContentDirection.parameters = {

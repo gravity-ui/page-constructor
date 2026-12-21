@@ -558,6 +558,7 @@ export interface FormBlockBackgroundProps extends Omit<BackgroundImageProps, 'st
 
 export interface FormBlockProps {
     formData: FormBlockData;
+    border?: CardBorder;
     title?: string;
     textContent?: Omit<ContentBlockProps, 'centered' | 'colSizes' | 'size'>;
     direction?: FormBlockDirection;
