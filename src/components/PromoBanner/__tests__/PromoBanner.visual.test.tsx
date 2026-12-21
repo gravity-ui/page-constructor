@@ -350,18 +350,23 @@ test.describe('PromoBanner', () => {
             );
             const titleText = component.locator('.pc-title-item .yfm');
             await expect(titleText).toHaveCSS('font-family', /^Inter,/);
-            const titleWeight = await titleText.evaluate((element) =>
-                getComputedStyle(element).getPropertyValue('--g-text-accent-font-weight').trim(),
+            const weightToken =
+                contentSize === 's'
+                    ? '--g-text-header-font-weight'
+                    : '--g-text-display-font-weight';
+            const titleWeight = await titleText.evaluate(
+                (element, token) => getComputedStyle(element).getPropertyValue(token).trim(),
+                weightToken,
             );
             await expect(titleText).toHaveCSS('font-weight', titleWeight);
             await expectScreenshot({
                 skipTheme: contentSize === 'l' ? undefined : 'dark',
             });
 
-            await component.evaluate((element) => {
+            await component.evaluate((element, token) => {
                 element.style.setProperty('--g-font-family-sans', 'Georgia, serif');
-                element.style.setProperty('--g-text-accent-font-weight', '700');
-            });
+                element.style.setProperty(token, '700');
+            }, weightToken);
             await expect(titleText).toHaveCSS('font-family', 'Georgia, serif');
             await expect(titleText).toHaveCSS('font-weight', '700');
         });
