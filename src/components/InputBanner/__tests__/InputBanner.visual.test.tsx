@@ -86,11 +86,19 @@ test.describe('InputBanner', () => {
         const contrastCard = page.locator('[data-qa="contrast-card"]');
         await expect(contrastCard).toHaveCSS('background-color', 'rgb(0, 0, 0)');
         const brandCard = page.locator('.pc-input-banner_background_brand .pc-input-banner__card');
-        const brandTitle = brandCard.locator('.pc-input-banner__panel_default .pc-title-item .yfm');
+        const brandPanel = brandCard.locator('.pc-input-banner__panel_default');
+        const brandTitle = brandPanel.locator('.pc-title-item .yfm');
         const brandBackground = await brandCard.evaluate(
             (card) => getComputedStyle(card).backgroundColor,
         );
-        await expect(brandTitle).toHaveCSS('color', 'rgba(255, 255, 255, 0.85)');
+        const white = 'rgb(255, 255, 255)';
+        await expect(brandTitle).toHaveCSS('color', white);
+        await expect(brandPanel.locator('.pc-content__text .yfm p')).toHaveCSS('color', white);
+        await expect(brandPanel.locator('.g-text-input__content')).toHaveCSS('border-color', white);
+        const checkboxBorder = await brandPanel
+            .locator('.g-checkbox__indicator')
+            .evaluate((indicator) => getComputedStyle(indicator, '::before').borderColor);
+        expect(checkboxBorder).toBe(white);
         const outlineCard = page.locator(
             '.pc-input-banner_background_outline .pc-input-banner__card',
         );
