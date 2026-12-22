@@ -99,6 +99,7 @@
     "prepublishOnly": "npm run lint && npm run build",
     "prepare": "husky install",
     "test": "jest",
+    "test:widget": "npm run build:widget && node --test test-utils/widget.test.cjs",
     "test:transform": "npm run build:server && node --test test-utils/transform.test.cjs",
     "test:coverage": "jest --coverage",
     "test:watch": "jest --watchAll",
