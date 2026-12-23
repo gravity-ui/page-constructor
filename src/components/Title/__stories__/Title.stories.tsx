@@ -105,6 +105,11 @@ LongTitles.args = Object.fromEntries(
         },
     ]),
 ) as Record<string, TitleItemProps>;
+LongTitles.parameters = {
+    controls: {
+        include: Object.keys(sizesWithLinks),
+    },
+};
 LongTitles.decorators = [
     (Story) => (
         <div style={{maxWidth: '480px'}}>
