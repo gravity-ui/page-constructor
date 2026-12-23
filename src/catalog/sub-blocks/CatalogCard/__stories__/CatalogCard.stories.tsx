@@ -10,6 +10,7 @@ import {CatalogCard} from '../CatalogCard';
 import {LogoPreviewCard} from './components/LogoPreviewCard';
 
 import data from './data.json';
+import logos from './logos-data.json';
 
 import '../../../__stories__/preview.scss';
 
@@ -87,30 +88,17 @@ LongContent.args = {
     metadata: ['October 12, 2026', 'Updated yesterday', '7 min read'],
 };
 
-const logos = [
-    {name: 'Square', asset: 'icon_1'},
-    {name: 'Landscape', asset: 'strip_parallelogram'},
-    {name: 'Wide', asset: 'icon_1-with-text'},
-];
-
 export const LogoSizes: StoryFn<CardArgs> = (args) => {
     const props = getCardProps(args);
 
     return (
         <div className="pc-catalog-preview">
             <CatalogGrid>
-                {logos.map(({asset, name}) => (
+                {logos.map((logo) => (
                     <LogoPreviewCard
-                        key={asset}
+                        key={logo.light.src}
                         {...props}
-                        logo={
-                            args.showLogo
-                                ? {
-                                      light: {src: `/story-assets/${asset}_light.svg`, alt: name},
-                                      dark: {src: `/story-assets/${asset}_dark.svg`, alt: name},
-                                  }
-                                : undefined
-                        }
+                        logo={args.showLogo ? logo : undefined}
                     />
                 ))}
             </CatalogGrid>

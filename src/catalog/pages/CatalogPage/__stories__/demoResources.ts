@@ -4,7 +4,7 @@ import type {
     CatalogPageItem,
 } from '../../../models/catalog';
 
-import cards from './cards.json';
+import cards from './data.json';
 import filterData from '../../../components/CatalogFilters/__stories__/data.json';
 
 export const {search, saved, sortOptions, tabs: defaultTabs} = filterData.default;
