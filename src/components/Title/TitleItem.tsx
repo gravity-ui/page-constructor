@@ -2,31 +2,14 @@ import * as React from 'react';
 
 import {ToggleArrow, YFMWrapper} from '../';
 import {LocationContext} from '../../context/locationContext';
-import {MobileContext} from '../../context/mobileContext';
 import {useAnalytics} from '../../hooks';
-import {AnalyticsEventsBase, QAProps, TextSize, TitleItemProps} from '../../models';
+import {AnalyticsEventsBase, QAProps, TitleItemProps} from '../../models';
 import {block, getHeaderTag, getLinkProps} from '../../utils';
 import Anchor from '../Anchor/Anchor';
 
 import './TitleItem.scss';
 
 const b = block('title-item');
-
-export function getArrowSize(size: TextSize, isMobile: boolean) {
-    switch (size) {
-        case 'xs':
-            return 13;
-        case 's':
-            return 16;
-        case 'sm':
-        case 'm':
-            return isMobile ? 22 : 24;
-        case 'l':
-            return isMobile ? 26 : 38;
-        default:
-            return 20;
-    }
-}
 
 export interface TitleItemFullProps extends TitleItemProps, QAProps, AnalyticsEventsBase {
     className?: string;
@@ -35,8 +18,6 @@ export interface TitleItemFullProps extends TitleItemProps, QAProps, AnalyticsEv
 }
 
 const TitleItem = (props: TitleItemFullProps) => {
-    const isMobile = React.useContext(MobileContext);
-
     const {
         textSize = 'm',
         text,
@@ -81,7 +62,6 @@ const TitleItem = (props: TitleItemFullProps) => {
             &nbsp;
             <ToggleArrow
                 className={b('arrow', {size: textSize})}
-                size={getArrowSize(textSize, isMobile)}
                 type={'horizontal'}
                 iconType="navigation"
                 open={false}
