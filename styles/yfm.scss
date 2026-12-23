@@ -4,7 +4,7 @@
 
 .yfm_constructor {
     $block: &;
-    font-family: var(--g-font-family-sans);
+    font-family: var(--g-text-body-font-family);
     color: var(--g-color-text-primary);
 
     @include add-specificity(&) {
@@ -39,7 +39,6 @@
         &_meta_info {
             p {
                 color: var(--pc-media-card-meta-info-color);
-                font-weight: var(--g-text-accent-font-weight);
             }
         }
 
@@ -89,13 +88,15 @@
         li:before {
             content: '\2014';
             position: absolute;
-            margin-left: -$indentS;
+            margin-left: calc(-1 * #{$indentS});
         }
     }
 
     a {
         @include link();
         @include focusable(0, 'box-shadow');
+
+        // The focus token is used because this radius shapes the focus ring.
         border-radius: var(--g-focus-border-radius);
     }
 

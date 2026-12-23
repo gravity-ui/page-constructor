@@ -7,40 +7,77 @@ $block: '.#{$ns}title-item';
     @include justify();
     $root: &;
 
+    color: var(--pc-text-header-color);
+    margin: 0;
+
     &_size_xs {
-        @include heading5();
+        --pc-title-arrow-size: 13px;
+
+        @include text-subheader-3();
     }
 
     &_size_s {
-        @include heading4();
+        --pc-title-arrow-size: 16px;
+
+        @include text-header-1();
         margin-top: $indentM;
     }
 
     &_size_sm {
-        @include heading(display-1);
+        --pc-title-arrow-size: 24px;
+
+        @include text-display-1();
         margin-top: $indentL;
+
+        @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
+            --pc-title-arrow-size: 22px;
+        }
     }
 
     &_size_m {
-        @include heading2();
+        --pc-title-arrow-size: 24px;
+
+        @include text-display-2();
         margin-top: $indentL;
+
+        @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
+            --pc-title-arrow-size: 22px;
+
+            @include text-display-1();
+        }
     }
 
     &_size_l {
-        @include heading1();
+        --pc-title-arrow-size: 38px;
+
+        @include text-display-4();
         margin-top: $indentXXL;
+
+        @media (max-width: map-get($gridBreakpoints, 'md')) {
+            --pc-title-arrow-size: 32px;
+
+            @include text-display-3();
+        }
+
+        @media (max-width: map-get($gridBreakpoints, 'sm')) {
+            --pc-title-arrow-size: 26px;
+
+            @include text-display-2();
+        }
     }
 
     &__arrow {
-        margin-top: 9px;
-
-        &_size_xs {
-            margin-top: 6px;
-        }
-
-        &_size_s {
-            margin-top: $indent4XS;
-        }
+        position: relative;
+        left: 0;
+        transition: left 0.3s $ease-out-cubic;
+        display: inline-block;
+        font: inherit;
+        font-family: var(--g-text-body-font-family);
+        width: var(--pc-title-arrow-size);
+        height: var(--pc-title-arrow-size);
+        margin-top: 0;
+        margin-bottom: 0;
+        vertical-align: calc((1cap - var(--pc-title-arrow-size)) / 2);
     }
 
     &__link {
@@ -50,20 +87,22 @@ $block: '.#{$ns}title-item';
         @include focusable();
 
         padding-right: 8px;
+
+        // The focus token is used because this radius shapes the focus ring.
         border-radius: var(--g-focus-border-radius);
 
         &:hover {
             cursor: pointer;
 
             #{$root}__arrow {
-                margin-left: 10px;
+                left: 10px;
 
                 &_size_xs {
-                    margin-left: 6px;
+                    left: 6px;
                 }
 
                 &_size_s {
-                    margin-left: 8px;
+                    left: 8px;
                 }
             }
         }
@@ -82,8 +121,13 @@ $block: '.#{$ns}title-item';
     }
 
     &__wrapper {
-        display: inline-flex;
+        display: inline;
         white-space: nowrap;
+
+        #{$root}__text {
+            display: inline;
+            white-space: normal;
+        }
     }
 
     &_reset-margin {
@@ -93,13 +137,6 @@ $block: '.#{$ns}title-item';
     @media (max-width: map-get($gridBreakpoints, 'sm')) {
         &_size_l:not(#{$root}_reset-margin) {
             margin-top: $indentL;
-        }
-
-        &__arrow {
-            &_size_m,
-            &_size_l {
-                margin-top: 9px;
-            }
         }
     }
 }

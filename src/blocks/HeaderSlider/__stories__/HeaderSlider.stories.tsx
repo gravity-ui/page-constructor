@@ -18,11 +18,20 @@ const DefaultTemplate: StoryFn<HeaderSliderBlockProps> = (args) => {
 };
 
 export const Default = DefaultTemplate.bind({});
+export const WithOvertitle = DefaultTemplate.bind({});
 export const AutoPlay = DefaultTemplate.bind({});
 export const WithDifferentSlidesThemes = DefaultTemplate.bind({});
 export const WithDifferentSlidesThemesAutoPlay = DefaultTemplate.bind({});
 
 Default.args = data.default as HeaderSliderBlockProps;
+
+WithOvertitle.args = {
+    ...data.default,
+    items: data.default.items.map((item, index) => ({
+        ...item,
+        overtitle: `Slide ${index + 1} overtitle`,
+    })),
+} as HeaderSliderBlockProps;
 
 WithDifferentSlidesThemes.args = data.withDifferentSlidesTheme as HeaderSliderBlockProps;
 WithDifferentSlidesThemes.parameters = {
