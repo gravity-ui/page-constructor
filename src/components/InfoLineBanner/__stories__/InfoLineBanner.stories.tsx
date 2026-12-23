@@ -6,7 +6,8 @@ import InfoLineBanner from '../InfoLineBanner';
 import data from './data.json';
 
 export default {
-    title: 'Components/Banners/InfoLineBanner',
+    id: 'components-banners-infolinebanner',
+    title: 'Main Components/Banners/InfoLineBanner',
     component: InfoLineBanner,
 } as Meta;
 

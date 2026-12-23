@@ -10,7 +10,8 @@ const BACKGROUND_COLOR = '#313538';
 
 export default {
     component: ContentList,
-    title: 'Components/ContentList',
+    id: 'components-contentlist',
+    title: 'Main Components/ContentList',
 } as Meta;
 
 const DefaultTemplate: StoryFn<ContentListProps> = (args) => (

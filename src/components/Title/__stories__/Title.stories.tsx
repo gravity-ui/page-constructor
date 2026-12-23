@@ -10,7 +10,8 @@ type SizeWithSubtitleProps = TitleItemProps & {subtitle: string};
 
 export default {
     component: Title,
-    title: 'Components/Title',
+    id: 'components-title',
+    title: 'Main Components/Title',
 } as Meta;
 
 const DefaultTemplate: StoryFn<TitleProps & ClassNameProps> = (args) => {

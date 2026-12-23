@@ -25,7 +25,8 @@ import logoPlacementData from './data/logo-placement.json';
 import showcaseData from './data/showcase.json';
 
 export default {
-    title: 'Blocks/Footer',
+    id: 'blocks-footer',
+    title: 'Main Blocks/Footer',
     component: Footer,
 } as Meta;
 

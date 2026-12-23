@@ -7,7 +7,8 @@ import FoldableListBlock from '../FoldableList';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/FoldableList',
+    id: 'blocks-foldablelist',
+    title: 'Main Blocks/FoldableList',
     component: FoldableListBlock,
 } as Meta;
 

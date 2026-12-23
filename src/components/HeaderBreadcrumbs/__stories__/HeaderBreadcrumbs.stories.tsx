@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: HeaderBreadcrumbs,
-    title: 'Components/Links and buttons/HeaderBreadcrumbs',
+    id: 'components-links-and-buttons-headerbreadcrumbs',
+    title: 'Main Components/Links and buttons/HeaderBreadcrumbs',
 } as Meta;
 
 const DefaultTemplate: StoryFn<HeaderBreadCrumbsProps> = (args) => <HeaderBreadcrumbs {...args} />;

@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: YandexForm,
-    title: 'Components/YandexForm',
+    id: 'components-yandexform',
+    title: 'Main Components/YandexForm',
     argTypes: {
         id: {
             control: {type: 'text'},

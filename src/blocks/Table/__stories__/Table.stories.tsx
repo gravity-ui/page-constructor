@@ -8,7 +8,8 @@ import data from './data.json';
 
 export default {
     component: Table,
-    title: 'Blocks/Table',
+    id: 'blocks-table',
+    title: 'Main Blocks/Table',
 } as Meta;
 
 const DefaultTemplate: StoryFn<TableBlockModel> = (args) => (

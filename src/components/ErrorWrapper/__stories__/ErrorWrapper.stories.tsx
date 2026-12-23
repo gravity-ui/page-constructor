@@ -5,7 +5,8 @@ import ErrorWrapper, {ErrorWrapperProps} from '../ErrorWrapper';
 import data from './data.json';
 
 export default {
-    title: 'Components/ErrorWrapper',
+    id: 'components-errorwrapper',
+    title: 'Main Components/ErrorWrapper',
     component: ErrorWrapper,
     parameters: {
         layout: 'centered',

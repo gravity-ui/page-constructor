@@ -7,7 +7,8 @@ import Tabs, {TabsBlock} from '../Tabs';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Tabs',
+    id: 'blocks-tabs',
+    title: 'Main Blocks/Tabs',
     component: Tabs,
 } as Meta;
 

@@ -10,7 +10,8 @@ import data from './data.json';
 
 export default {
     component: FileLink,
-    title: 'Components/Links and buttons/FileLink',
+    id: 'components-links-and-buttons-filelink',
+    title: 'Main Components/Links and buttons/FileLink',
 } as Meta;
 
 const DefaultTemplate: StoryFn<FileLinkProps> = (args) => <FileLink {...args} />;

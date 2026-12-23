@@ -1,0 +1,12 @@
+@import '../../../../styles/variables';
+
+.#{$ns}catalog-grid {
+    row-gap: var(--pc-indent-sm, var(--pc-indent-private-sm, 24px));
+
+    &__item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        box-sizing: border-box;
+        min-width: 0;
+    }
+}

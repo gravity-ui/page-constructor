@@ -1,0 +1,187 @@
+{
+  "default": {
+    "search": {"placeholder": "Search resources"},
+    "saved": {"label": "Saved"},
+    "filters": [
+      {
+        "type": "select",
+        "queryParamName": "topic",
+        "label": "Lorem ipsum dolor",
+        "options": [
+          {
+            "value": "lorem-ipsum",
+            "content": "Lorem ipsum"
+          },
+          {
+            "value": "dolor-sit-amet",
+            "content": "Dolor sit amet"
+          },
+          {
+            "value": "consectetur-adipiscing-elit",
+            "content": "Consectetur adipiscing elit"
+          },
+          {
+            "value": "ullamco-laboris",
+            "content": "Ullamco laboris"
+          },
+          {
+            "value": "nisi-ut-aliquip",
+            "content": "Nisi ut aliquip"
+          },
+          {
+            "value": "ex-ea-commodo-consequat",
+            "content": "Ex ea commodo consequat"
+          },
+          {
+            "value": "duis-aute-irure",
+            "content": "Duis aute irure"
+          },
+          {
+            "value": "dolor-in-reprehenderit",
+            "content": "Dolor in reprehenderit"
+          },
+          {
+            "value": "in-voluptate-velit",
+            "content": "In voluptate velit"
+          },
+          {
+            "value": "esse-cillum-dolore",
+            "content": "Esse cillum dolore"
+          },
+          {
+            "value": "eu-fugiat-nulla-pariatur",
+            "content": "Eu fugiat nulla pariatur"
+          },
+          {
+            "value": "excepteur-sint-occaecat",
+            "content": "Excepteur sint occaecat"
+          },
+          {
+            "value": "cupidatat-non-proident",
+            "content": "Cupidatat non proident"
+          },
+          {
+            "value": "sunt-in-culpa",
+            "content": "Sunt in culpa"
+          },
+          {
+            "value": "qui-officia-deserunt",
+            "content": "Qui officia deserunt"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "queryParamName": "industry",
+        "label": "Sit amet",
+        "options": [
+          {
+            "value": "sed-do-eiusmod",
+            "content": "Sed do eiusmod"
+          },
+          {
+            "value": "tempor-incididunt",
+            "content": "Tempor incididunt"
+          },
+          {
+            "value": "ut-labore-et-dolore",
+            "content": "Ut labore et dolore"
+          },
+          {
+            "value": "mollit-anim",
+            "content": "Mollit anim"
+          },
+          {
+            "value": "id-est-laborum",
+            "content": "Id est laborum"
+          },
+          {
+            "value": "sed-ut-perspiciatis",
+            "content": "Sed ut perspiciatis"
+          },
+          {
+            "value": "unde-omnis-iste",
+            "content": "Unde omnis iste"
+          },
+          {
+            "value": "natus-error-sit",
+            "content": "Natus error sit"
+          },
+          {
+            "value": "voluptatem-accusantium",
+            "content": "Voluptatem accusantium"
+          },
+          {
+            "value": "doloremque-laudantium",
+            "content": "Doloremque laudantium"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "queryParamName": "product",
+        "label": "Adipiscing elit",
+        "options": [
+          {
+            "value": "magna-aliqua",
+            "content": "Magna aliqua"
+          },
+          {
+            "value": "ut-enim-ad-minim-veniam",
+            "content": "Ut enim ad minim veniam"
+          },
+          {
+            "value": "quis-nostrud-exercitation",
+            "content": "Quis nostrud exercitation"
+          },
+          {
+            "value": "totam-rem-aperiam",
+            "content": "Totam rem aperiam"
+          },
+          {
+            "value": "eaque-ipsa",
+            "content": "Eaque ipsa"
+          },
+          {
+            "value": "quae-ab-illo-inventore",
+            "content": "Quae ab illo inventore"
+          }
+        ]
+      },
+      {
+        "type": "switch",
+        "queryParamName": "optionA",
+        "label": "Option A"
+      }
+    ],
+    "tabs": [
+      {
+        "value": "all",
+        "content": "All resources",
+        "count": 128
+      },
+      {
+        "value": "articles",
+        "content": "Articles",
+        "count": 121
+      },
+      {
+        "value": "reports",
+        "content": "Talks",
+        "count": 7
+      }
+    ],
+    "sortOptions": [
+      {
+        "value": "recent",
+        "content": "Newest first"
+      },
+      {
+        "value": "oldest",
+        "content": "Oldest first",
+        "ascending": true
+      }
+    ],
+    "value": {}
+  }
+}

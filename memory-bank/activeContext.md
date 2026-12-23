@@ -11,6 +11,10 @@ The Page Constructor library is currently focused on providing a comprehensive s
 
 ## Recent Changes
 
+Added the `CatalogEmptyState` sub-block for application-provided messages, configurable desktop grid columns and compact catalog filters.
+
+The optional catalog entry point exports CatalogPage and two reusable sub-blocks, CatalogCard and CatalogEmptyState. Filters, grid and pagination are internal components.
+
 Recent development has focused on:
 
 - **CardBanner component**: Added a vertical banner card with themed imagery, four content sizes, optional actions, and five background palettes.

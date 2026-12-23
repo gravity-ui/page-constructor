@@ -12,7 +12,8 @@ import data from './data.json';
 
 export default {
     component: BackgroundCard,
-    title: 'Components/Cards/BackgroundCard',
+    id: 'components-cards-backgroundcard',
+    title: 'Main Sub-blocks/Cards/BackgroundCard',
     argTypes: {
         backgroundColor: {
             control: {type: 'color'},
