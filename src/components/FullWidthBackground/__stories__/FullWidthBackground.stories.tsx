@@ -5,7 +5,8 @@ import FullWidthBackground, {FullWidthBackgroundProps} from '../FullWidthBackgro
 import data from './data.json';
 
 export default {
-    title: 'Components/FullWidthBackground',
+    id: 'components-fullwidthbackground',
+    title: 'Main Components/FullWidthBackground',
     component: FullWidthBackground,
 } as Meta;
 

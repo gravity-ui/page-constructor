@@ -1,0 +1,257 @@
+@import '@gravity-ui/uikit/styles/mixins.scss';
+@import '../../../../styles/variables';
+
+$block: '.#{$ns}catalog-card';
+$padding: var(--pc-indent-s, var(--pc-indent-private-s, 20px));
+$gap: var(--pc-indent-xs, var(--pc-indent-private-xs, 16px));
+$small: var(--pc-indent-xxxs, var(--pc-indent-private-xxxs, 8px));
+$tiny: var(--pc-indent-4xs, var(--pc-indent-private-4xs, 4px));
+$radius: var(--pc-border-radius, var(--pc-border-radius-l, 24px));
+$background: var(--pc-card-background-color, var(--g-color-base-float));
+$shadow: var(--pc-color-sfx-shadow, var(--g-color-sfx-shadow-light));
+
+#{$block} {
+    @include text-body-2();
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    padding-bottom: var(--pc-indent-m, var(--pc-indent-private-m, 32px));
+    border-radius: $radius;
+    color: var(--g-color-text-primary);
+    background-color: $background;
+    overflow-wrap: anywhere;
+
+    &_border_outline {
+        background-color: var(--pc-card-outlined-background-color, transparent);
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--pc-card-border-color, var(--g-color-line-generic));
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 1;
+        }
+    }
+
+    &_border_shadow {
+        box-shadow: var(--pc-shadow-base, 0 4px 24px #{$shadow}, 0 2px 8px #{$shadow});
+    }
+
+    @media (hover: hover) {
+        &_clickable:hover {
+            background-color: var(--pc-card-background-color-hover, #{$background});
+        }
+
+        &_clickable#{&}_border_outline:hover {
+            background-color: var(
+                --pc-card-outlined-background-color-hover,
+                var(--pc-card-outlined-background-color, transparent)
+            );
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &_clickable {
+                transition: transform 0.3s ease-out;
+
+                &:hover {
+                    transform: translateY(calc(-1 * #{$small}));
+                }
+            }
+        }
+    }
+
+    &__top {
+        display: flex;
+        flex-direction: column;
+        gap: $gap;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+
+        &:not(&_overlay) {
+            margin: $padding $padding 0;
+            height: 40px;
+        }
+
+        &_overlay {
+            position: absolute;
+            inset-block-end: $gap;
+            inset-inline-start: $gap;
+            box-sizing: border-box;
+            max-width: calc(100% - 2 * #{$gap});
+            padding: $small var(--pc-indent-xxs, var(--pc-indent-private-xxs, 12px));
+            border-radius: var(--pc-catalog-card-logo-plate-radius, 12px);
+            background-color: var(--g-color-base-background);
+        }
+
+        picture {
+            min-width: 0;
+        }
+    }
+
+    &__brand {
+        display: block;
+        height: auto;
+        max-height: 40px;
+        max-width: min(160px, 100%);
+        object-fit: contain;
+    }
+
+    &__media {
+        --_media-inset: #{$padding};
+
+        position: relative;
+        width: calc(100% - 2 * var(--_media-inset));
+        margin-inline: var(--_media-inset);
+        aspect-ratio: 16 / 9;
+        border-radius: var(--pc-card-image-with-margin-border-radius, 20px);
+        background-color: var(--g-color-base-generic);
+        overflow: hidden;
+
+        &:first-child {
+            margin-top: var(--_media-inset);
+        }
+
+        &_overlay {
+            --_media-inset: #{$tiny};
+        }
+
+        &_flush {
+            --_media-inset: 0px;
+
+            border-radius: $radius;
+        }
+    }
+
+    &__media_flush &__logo_overlay {
+        inset-block-end: $padding;
+        inset-inline-start: $padding;
+        max-width: calc(100% - 2 * #{$padding});
+    }
+
+    &__image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__body,
+    &__footer {
+        margin-inline: $padding;
+    }
+
+    &__body:first-child {
+        margin-top: $padding;
+    }
+
+    &__tags,
+    &__metadata {
+        display: flex;
+        flex-wrap: wrap;
+        min-width: 0;
+        gap: $small $gap;
+        color: var(--g-color-text-secondary);
+    }
+
+    &__tags {
+        margin-bottom: $small;
+        row-gap: $tiny;
+
+        span {
+            max-width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: map-get($gridBreakpoints, 'md')) {
+            flex-wrap: nowrap;
+
+            span:first-child {
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    &__title {
+        @include text-header-1();
+
+        margin: 0;
+    }
+
+    &__heading {
+        /* stylelint-disable-next-line value-no-vendor-prefix -- Required for multiline ellipsis. */
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    &__link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: $radius;
+        }
+
+        &:focus-visible::after {
+            outline: 2px solid var(--g-color-line-focus);
+        }
+    }
+
+    &__footer {
+        display: flex;
+        align-items: flex-end;
+        gap: $gap;
+        margin-top: auto;
+        padding-top: var(--pc-catalog-card-meta-gap, 56px);
+        color: var(--g-color-text-secondary);
+    }
+
+    &__metadata span {
+        max-width: 100%;
+    }
+
+    &__count,
+    &__save {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: $tiny;
+        margin-inline-start: auto;
+    }
+
+    &__save {
+        position: relative;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        &:hover,
+        &[aria-pressed='true'] {
+            color: var(--g-color-text-primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--g-color-line-focus);
+            outline-offset: 2px;
+        }
+    }
+}

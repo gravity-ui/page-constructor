@@ -1,0 +1,120 @@
+import {Controls, Meta, Primary, Title} from '@storybook/blocks';
+
+import * as Stories from './CatalogPage.stories.tsx';
+
+<Meta of={Stories} />
+
+<Title />
+
+A catalog page combines filters, a responsive grid of cards and pagination.
+The application owns the data, filter values and current page.
+
+## Using CatalogPage
+
+```tsx
+import {CatalogPage} from '@gravity-ui/page-constructor/catalog';
+
+<CatalogPage
+    filters={{...filterSettings, value, onChange: changeFilters}}
+    items={visibleCards}
+    grid={{columns: 3}}
+    pagination={{page, pageSize, total, onChange: replacePage, onShowMore: appendPage}}
+    emptyState={{title: 'No results', description: 'Try a different search.'}}
+    onSaveChange={updateBookmark}
+/>;
+```
+
+Give each card a stable `id`. The application receives `updateBookmark(id, saved)` and
+supplies updated cards. Omit the callback and card counts to hide bookmarks.
+
+Return to page one when the filters change. Replace the cards on a page number click.
+For **Show more**, append the next page to the existing cards and update `page` to the
+last loaded page.
+
+## URL query parameters
+
+Pass an optional `router` to make its decoded `query` the source of truth for the
+filter controls, page and page size. Without it, the page uses `filters.value` and
+the pagination props. Supply the default page size in `pagination.pageSize`.
+
+```tsx
+import {CatalogPage, readCatalogQuery} from '@gravity-ui/page-constructor/catalog';
+
+const {value, page, pageSize} = readCatalogQuery(query, filterSettings, 6);
+
+<CatalogPage {...pageProps} router={{query, updateQueryCallback}} />
+```
+
+Use the parsed values to load the initial items and restore results on Back or Forward.
+Pass the new query back to the component whenever the location changes. The page
+does not repeat interaction callbacks on history changes.
+
+`updateQueryCallback` receives a patch. Merge it with the current query, delete
+keys set to `null` and preserve unrelated parameters. Encode only when writing the URL.
+
+- A multi-select uses its `queryParamName` and a comma-separated string of option values.
+  For example, `{topic: 'lorem-ipsum,dolor-sit-amet'}` becomes
+  `topic=lorem-ipsum%2Cdolor-sit-amet`. Option IDs must not contain commas.
+- Switches and `saved` use `'true'` when enabled. Search, tabs and sorting use
+  `search`, `tab` and `sort`.
+- Changing filters resets `page`. Page one is omitted. Changing the page size updates
+  `perPage`. After **Show more**, the URL points to the last loaded page.
+
+Open the story in a new tab to see the preview URL change.
+
+## Loading
+
+Return the request promise from `filters.onChange`, `pagination.onChange` and
+`pagination.onShowMore`. CatalogPage shows a shimmer and disables pagination until the
+latest request settles. Synchronous handlers update the page immediately.
+
+```tsx
+async function appendPage(nextPage: number) {
+    const next = await fetchCards(nextPage);
+    setVisibleCards((current) => [...current, ...next]);
+    setPage(nextPage);
+}
+```
+
+Pass a preloaded first page in `items` or start with an empty array and provide
+`onInitialLoad`. This callback runs once on mount if there are no cards. Use
+`onLoadError` to handle failures. The application owns the data and should ignore
+stale responses when filters change quickly.
+
+The example displays the first page immediately. Subsequent requests simulate a
+one-second response time.
+
+## Optional registration
+
+Import the catalog configuration separately and pass it to the page that needs it.
+
+```tsx
+import {PageConstructor} from '@gravity-ui/page-constructor';
+import {catalogConfig} from '@gravity-ui/page-constructor/catalog';
+
+<PageConstructor content={content} custom={catalogConfig} />;
+```
+
+The configuration registers two sub-blocks. Use `catalog-card` in a slider or card layout
+and `catalog-empty-state` to display an application-provided message. Both are also available
+as React components (`CatalogCard` and `CatalogEmptyState`) from the same package path.
+
+```yaml
+blocks:
+    - type: slider-block
+      slidesToShow: 1
+      children:
+          - type: catalog-card
+            title: Sed do eiusmod tempor incididunt ut labore et dolore
+            url: /resources/sed-do-eiusmod
+          - type: catalog-card
+            title: Ut enim ad minim veniam, quis nostrud exercitation
+            url: /resources/ut-enim
+```
+
+`catalogSchemas` describes these two sub-blocks. Use the React `CatalogPage` API for interactive
+filters, grid settings and pagination. The Components section previews individual controls.
+
+<Primary />
+
+<Controls />

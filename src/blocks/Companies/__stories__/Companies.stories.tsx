@@ -7,7 +7,8 @@ import Companies from '../Companies';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Companies',
+    id: 'blocks-companies',
+    title: 'Main Blocks/Companies',
     component: Companies,
     parameters: {
         controls: {

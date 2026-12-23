@@ -1,0 +1,14 @@
+@import '../../../../styles/variables';
+
+.#{$ns}catalog-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--pc-indent-sm, var(--pc-indent-private-sm, 24px));
+
+    &__controls {
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

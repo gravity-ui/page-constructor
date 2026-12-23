@@ -14,7 +14,8 @@ import Slider, {SliderBlock, SliderProps} from '../Slider';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Slider',
+    id: 'blocks-slider',
+    title: 'Main Blocks/Slider',
     component: Slider,
 } as Meta;
 

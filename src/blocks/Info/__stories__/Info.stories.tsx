@@ -7,7 +7,8 @@ import Info from '../Info';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Info',
+    id: 'blocks-info',
+    title: 'Main Blocks/Info',
     component: Info,
 } as Meta;
 

@@ -6,7 +6,8 @@ import data from './data.json';
 
 export default {
     component: Media,
-    title: 'Components/Pics, video, DataLens/Media',
+    id: 'components-pics-video-datalens-media',
+    title: 'Main Components/Pics, video, DataLens/Media',
 } as Meta;
 
 const DefaultTemplate: StoryFn<MediaAllProps> = (args) => (

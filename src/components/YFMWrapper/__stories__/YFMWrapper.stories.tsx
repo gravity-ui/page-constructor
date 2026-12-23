@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: YFMWrapper,
-    title: 'Components/YFMWrapper',
+    id: 'components-yfmwrapper',
+    title: 'Main Components/YFMWrapper',
 } as Meta;
 
 const DefaultTemplate: StoryFn<YFMWrapperProps & ClassNameProps> = (args) => (

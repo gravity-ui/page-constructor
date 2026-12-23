@@ -8,7 +8,8 @@ import data from './data.json';
 
 export default {
     component: ExtendedFeatures,
-    title: 'Blocks/ExtendedFeatures',
+    id: 'blocks-extendedfeatures',
+    title: 'Main Blocks/ExtendedFeatures',
 } as Meta;
 
 const DefaultTemplate: StoryFn<ExtendedFeaturesBlockModel> = (args) => {

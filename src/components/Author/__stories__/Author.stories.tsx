@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: Author,
-    title: 'Components/Author',
+    id: 'components-author',
+    title: 'Main Components/Author',
 } as Meta;
 
 const DefaultTemplate: StoryFn<AuthorProps> = (args) => <Author {...args} />;

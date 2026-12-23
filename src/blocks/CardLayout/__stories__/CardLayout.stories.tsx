@@ -18,7 +18,8 @@ import CardLayout, {CardLayoutBlockProps} from '../CardLayout';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/CardLayout',
+    id: 'blocks-cardlayout',
+    title: 'Main Blocks/CardLayout',
     component: CardLayout,
 } as Meta;
 

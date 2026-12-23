@@ -12,7 +12,8 @@ import data from './data.json';
 
 export default {
     component: PriceCard,
-    title: 'Components/Cards/PriceCard',
+    id: 'components-cards-pricecard',
+    title: 'Main Sub-blocks/Cards/PriceCard',
     argTypes: {
         backgroundColor: {
             control: {type: 'color'},

@@ -6,7 +6,8 @@ import data from './data.json';
 
 export default {
     component: UnpublishedLabel,
-    title: 'Components/UnpublishedLabel',
+    id: 'components-unpublishedlabel',
+    title: 'Main Components/UnpublishedLabel',
 } as Meta;
 
 const DefaultTemplate: StoryFn<UnpublishedLabelProps> = (args) => <UnpublishedLabel {...args} />;

@@ -9,7 +9,8 @@ import './styles.scss';
 
 export default {
     component: Divider,
-    title: 'Components/Divider',
+    id: 'components-divider',
+    title: 'Main Sub-blocks/Divider',
 } as Meta;
 
 const DefaultTemplate: StoryFn<DividerProps> = (args) => (

@@ -9,7 +9,8 @@ import Content from '../ContentLayout';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/ContentLayout',
+    id: 'blocks-contentlayout',
+    title: 'Main Blocks/ContentLayout',
     component: Content,
 } as Meta;
 

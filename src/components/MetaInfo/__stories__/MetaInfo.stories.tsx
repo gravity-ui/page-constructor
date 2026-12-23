@@ -6,7 +6,8 @@ import data from './data.json';
 
 export default {
     component: MetaInfo,
-    title: 'Components/MetaInfo',
+    id: 'components-metainfo',
+    title: 'Main Components/MetaInfo',
 } as Meta;
 
 const DefaultTemplate: StoryFn<MetaInfpoProps> = (args) => <MetaInfo {...args} />;

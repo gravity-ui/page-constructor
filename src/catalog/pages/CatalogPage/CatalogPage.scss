@@ -1,0 +1,73 @@
+@import '../../../../styles/variables';
+
+.#{$ns}catalog-page {
+    box-sizing: border-box;
+    max-width: $contentWidth;
+    margin-inline: auto;
+    padding-inline: $gridContainerPadding + $gridGutter;
+    padding-block-end: var(--pc-indent-l, var(--pc-indent-private-l, 48px));
+
+    &_without-filters {
+        padding-block-start: var(--pc-indent-l, var(--pc-indent-private-l, 48px));
+    }
+
+    &__results {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--pc-indent-m, var(--pc-indent-private-m, 32px));
+    }
+
+    &__results[aria-busy='true'] > [role='list'] {
+        opacity: 0.7;
+    }
+
+    // Match the loading sweep in blog-constructor's Posts.
+    &__shimmer {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+
+        &_initial {
+            position: relative;
+            height: var(--pc-indent-m, var(--pc-indent-private-m, 32px));
+            background-color: var(--g-color-base-generic);
+            border-radius: var(--g-border-radius-m);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &::before {
+                content: '';
+                display: block;
+                width: 70%;
+                height: 100%;
+                background: linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0),
+                    rgba(255, 255, 255, 0.3),
+                    rgba(255, 255, 255, 0.5),
+                    rgba(255, 255, 255, 0.3),
+                    rgba(255, 255, 255, 0)
+                );
+                animation: #{$ns}catalog-shimmer 2s infinite linear;
+            }
+        }
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'sm')) {
+        padding-inline: $gridContainerMargin + $gridGutterMobile;
+        padding-block-end: var(--pc-indent-m, var(--pc-indent-private-m, 32px));
+    }
+}
+
+@keyframes #{$ns}catalog-shimmer {
+    from {
+        transform: translateX(-200%);
+    }
+
+    to {
+        transform: translateX(300%);
+    }
+}

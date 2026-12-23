@@ -8,7 +8,8 @@ import data from './data.json';
 
 export default {
     component: Share,
-    title: 'Blocks/Share',
+    id: 'blocks-share',
+    title: 'Main Blocks/Share',
     argTypes: {
         items: {
             control: {type: 'check'},

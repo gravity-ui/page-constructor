@@ -7,7 +7,8 @@ import PromoFeaturesBlock from '../PromoFeaturesBlock';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/PromoFeaturesBlock',
+    id: 'blocks-promofeaturesblock',
+    title: 'Main Blocks/PromoFeaturesBlock',
     component: PromoFeaturesBlock,
     args: {
         theme: 'default',

@@ -8,7 +8,8 @@ import './AnimateBlock.stories.scss';
 
 export default {
     component: AnimateBlock,
-    title: 'Components/AnimateBlock',
+    id: 'components-animateblock',
+    title: 'Main Components/AnimateBlock',
 } as Meta;
 
 const DefaultTemplate: StoryFn<AnimateBlockProps> = (args) => (

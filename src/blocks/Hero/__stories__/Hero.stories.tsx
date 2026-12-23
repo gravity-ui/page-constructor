@@ -9,7 +9,8 @@ import Hero from '../Hero';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Hero',
+    id: 'blocks-hero',
+    title: 'Main Blocks/Hero',
     component: Hero,
     parameters: {
         controls: {

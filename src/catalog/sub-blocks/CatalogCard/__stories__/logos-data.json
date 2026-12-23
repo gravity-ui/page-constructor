@@ -1,0 +1,14 @@
+[
+  {
+    "light": {"src": "/story-assets/icon_1_light.svg", "alt": "Square"},
+    "dark": {"src": "/story-assets/icon_1_dark.svg", "alt": "Square"}
+  },
+  {
+    "light": {"src": "/story-assets/strip_parallelogram_light.svg", "alt": "Landscape"},
+    "dark": {"src": "/story-assets/strip_parallelogram_dark.svg", "alt": "Landscape"}
+  },
+  {
+    "light": {"src": "/story-assets/icon_1-with-text_light.svg", "alt": "Wide"},
+    "dark": {"src": "/story-assets/icon_1-with-text_dark.svg", "alt": "Wide"}
+  }
+]

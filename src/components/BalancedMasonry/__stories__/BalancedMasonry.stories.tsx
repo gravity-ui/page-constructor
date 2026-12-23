@@ -10,7 +10,8 @@ import './BalancedMansonry.stories.scss';
 
 export default {
     component: BalancedMasonry,
-    title: 'Components/BalancedMasonry',
+    id: 'components-balancedmasonry',
+    title: 'Main Components/BalancedMasonry',
 } as Meta;
 
 const DefaultTemplate: StoryFn<BalancedMasonryProps> = ({children, ...args}) => (

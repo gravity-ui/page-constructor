@@ -1,0 +1,35 @@
+{
+  "default": {
+    "type": "catalog-card",
+    "title": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+    "url": "#reports",
+    "tags": ["Lorem ipsum", "Dolor sit amet"],
+    "metadata": ["October 12, 2026", "7 min read"],
+    "saveCount": 1,
+    "image": {
+      "light": {
+        "src": "/story-assets/img_8-12_light.png",
+        "disableCompress": true,
+        "alt": ""
+      },
+      "dark": {
+        "src": "/story-assets/img_8-12_dark.png",
+        "disableCompress": true,
+        "alt": ""
+      }
+    },
+    "logo": {
+      "light": {
+        "src": "/story-assets/icon_1-with-text_light.svg",
+        "disableCompress": true,
+        "alt": "Gravity UI"
+      },
+      "dark": {
+        "src": "/story-assets/icon_1-with-text_dark.svg",
+        "disableCompress": true,
+        "alt": "Gravity UI"
+      }
+    },
+    "saved": false
+  }
+}

@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: Table,
-    title: 'Components/Table',
+    id: 'components-table',
+    title: 'Main Components/Table',
 } as Meta;
 
 const DefaultTemplate: StoryFn<TableProps> = (args) => <Table {...args} />;

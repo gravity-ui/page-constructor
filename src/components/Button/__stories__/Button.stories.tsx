@@ -13,7 +13,8 @@ import './Button.stories.scss';
 
 export default {
     component: Button,
-    title: 'Components/Links and buttons/Button',
+    id: 'components-links-and-buttons-button',
+    title: 'Main Components/Links and buttons/Button',
 } as Meta;
 
 const THEMES_SIZES = [...THEMES, ...CONTRAST_THEMES].map((theme) =>

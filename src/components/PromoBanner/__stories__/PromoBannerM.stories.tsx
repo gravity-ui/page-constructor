@@ -7,7 +7,8 @@ import {MediumComparison, MediumExample} from './examples';
 import {createPromoBannerStories} from './helpers';
 
 export default {
-    title: 'Components/Banners/PromoBanner/PromoBannerM',
+    id: 'components-banners-promobanner-promobannerm',
+    title: 'Main Components/Banners/PromoBanner/PromoBannerM',
     component: PromoBannerM,
     argTypes: {
         theme: {control: 'radio', options: ['default', 'light', 'dark']},

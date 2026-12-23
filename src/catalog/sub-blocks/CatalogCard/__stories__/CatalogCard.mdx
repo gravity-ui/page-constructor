@@ -1,0 +1,43 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../../demo/StoryTemplate.mdx';
+import * as Stories from './CatalogCard.stories.tsx';
+
+<Meta of={Stories} />
+
+<StoryTemplate>
+
+A catalog card previews one item. Supply a `title` and an optional `url`. The bookmark works independently of the link.
+
+## Try the examples
+
+- **Default** lets you combine three border styles with three cover layouts. Switch `logoPosition` to `overlay` to adjust `inset`. Hide the logo to check that the cover stays in place.
+- **Long Content** shows how titles, tags and metadata fit at different viewport widths.
+- **Logo Sizes** compares three aspect ratios. Each card has its own bookmark.
+
+The `showLogo`, `showTags`, `showSaved` and `showReadingTime` controls belong to these examples. The last metadata entry in the examples is the reading time.
+
+## Configure a card
+
+- Choose `outline`, `shadow` or `none` for `border`.
+- Pass an `image` and a `logo` as image sources or light and dark variants. Supply monochrome logo assets for each theme. The card sizes logos using their natural proportions.
+- With `logoPosition="above"`, the logo occupies a 40 px row and the cover aligns with the text. In overlay mode, the cover has a 4 px inset by default. Set `inset={false}` for a full-width cover.
+- Omit `logo`, `tags` or individual `metadata` entries when they are unavailable. The title occupies up to three lines.
+- Pass `saved`, `saveCount` and `onSaveChange` to control a bookmark. A count without a callback is read-only. Omit both to hide the bookmark.
+
+```tsx
+<CatalogCard
+    title="Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+    url="/resources/lorem-ipsum"
+    image={cover}
+    logo={companyLogo}
+    logoPosition="overlay"
+    tags={['Lorem ipsum', 'Dolor sit amet']}
+    metadata={['October 12, 2026', '7 min read']}
+    saved={saved}
+    saveCount={saveCount}
+    onSaveChange={handleSaveChange}
+/>
+```
+
+</StoryTemplate>

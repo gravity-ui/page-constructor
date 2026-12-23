@@ -1,0 +1,258 @@
+@import '@gravity-ui/uikit/styles/mixins.scss';
+@import '../../../../styles/variables';
+
+$block: '.#{$ns}catalog-filters';
+$gap: var(--pc-indent-xs, var(--pc-indent-private-xs, 16px));
+$small: var(--pc-indent-xxxs, var(--pc-indent-private-xxxs, 8px));
+$selectMinWidth: 208px;
+
+#{$block} {
+    &__controls,
+    &__panel,
+    &__toolbar,
+    &__bar,
+    &__selection-content {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        gap: $gap;
+    }
+
+    &__controls,
+    &__panel,
+    &__selection-content {
+        flex-wrap: wrap;
+    }
+
+    &__toolbar_mobile-only,
+    &__expand {
+        display: none;
+    }
+
+    &__action {
+        --g-button-border-radius: var(--g-border-radius-xl);
+
+        flex-shrink: 0;
+
+        &_active {
+            --g-button-border-width: 0px;
+            --g-button-background-color: var(--g-color-text-primary);
+            --g-button-background-color-hover: var(--g-color-base-contrast-hover);
+            --g-button-text-color: var(--g-color-text-inverted-primary);
+            --g-button-text-color-hover: var(--g-color-text-inverted-primary);
+        }
+    }
+
+    &__search,
+    &__tabs {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__tabs {
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__icon {
+        display: flex;
+        color: var(--g-color-text-secondary);
+        padding-inline-end: $gap;
+    }
+
+    &__group {
+        flex: 1 0 0;
+        min-width: min(100%, #{$selectMinWidth});
+    }
+
+    &__popup {
+        --g-popup-border-radius: var(--g-border-radius-l);
+        --g-list-item-view-border-radius: var(--g-border-radius-s);
+
+        max-height: min(500px, 90vh);
+    }
+
+    &__toggle {
+        display: flex;
+        align-items: center;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    &__selection {
+        display: grid;
+        order: 1;
+        flex-basis: 100%;
+        min-width: 0;
+        grid-template-rows: 0fr;
+        // Include the flex row gap in the transition in both directions.
+        margin-block-start: calc(-1 * #{$gap});
+        transition-property: grid-template-rows, padding-block-start;
+        transition-timing-function: ease-in-out;
+
+        &_state_entering,
+        &_state_entered {
+            grid-template-rows: 1fr;
+            padding-block-start: $gap;
+        }
+
+        &:not(&_state_entered) {
+            overflow: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition-property: none;
+        }
+    }
+
+    &__selection-content {
+        --g-button-border-radius: var(--g-border-radius-m);
+
+        min-height: 0;
+        gap: var(--pc-indent-4xs, var(--pc-indent-private-4xs, 4px));
+    }
+
+    &__bar {
+        --g-color-line-brand: var(--g-color-text-primary);
+        --g-tabs-border-width: 0px;
+
+        justify-content: space-between;
+        box-shadow: inset 0 -1px var(--g-color-line-generic);
+
+        &:not(:first-child) {
+            padding-block-start: var(--pc-indent-l, var(--pc-indent-private-l, 48px));
+        }
+    }
+
+    &_accent_brand &__bar {
+        --g-color-line-brand: var(--g-color-base-brand);
+    }
+
+    @media (hover: hover) {
+        &__tab[aria-selected='false']:hover {
+            --g-tabs-item-border-width: 2px;
+
+            border-block-end-color: var(--g-color-line-generic);
+        }
+    }
+
+    &__sort-button {
+        --g-button-border-radius: var(--g-border-radius-m);
+
+        flex-shrink: 0;
+    }
+
+    &__sort {
+        flex: 0 0 $selectMinWidth;
+        min-width: 0;
+    }
+
+    @media (min-width: map-get($gridBreakpoints, 'lg')) {
+        &_split &__controls {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        &_split &__toolbar {
+            display: contents;
+        }
+
+        &_split &__panel {
+            grid-column: 1;
+        }
+    }
+
+    @media (min-width: map-get($gridBreakpoints, 'md')) {
+        &_compact &__toolbar {
+            flex: 1 1 280px;
+        }
+
+        &_compact &__panel {
+            display: contents;
+        }
+
+        &_compact &__group {
+            flex-basis: $selectMinWidth;
+            max-width: 220px;
+        }
+    }
+
+    @media (max-width: (map-get($gridBreakpoints, 'md') - 1px)) {
+        &__sort {
+            flex-basis: 100%;
+        }
+
+        &__toggle {
+            width: 100%;
+        }
+
+        &__group ~ &__selection {
+            order: 0;
+        }
+
+        &__bar:not(:first-child) {
+            padding-block-start: var(--pc-indent-m, var(--pc-indent-private-m, 32px));
+        }
+    }
+
+    @media (max-width: map-get($gridBreakpoints, 'sm')) {
+        &__toolbar,
+        &__expand {
+            display: flex;
+            position: relative;
+            gap: $small;
+        }
+
+        &__action,
+        &__sort-button {
+            --g-button-padding: 0px;
+            --g-button-icon-offset: 0px;
+
+            aspect-ratio: 1;
+        }
+
+        &__saved-label,
+        &__sort-label,
+        &:not(&_expanded) &__group,
+        &:not(&_expanded) &__sort,
+        &:not(&_expanded) &__toggle {
+            display: none;
+        }
+
+        &:not(&_expanded) &__panel {
+            display: contents;
+        }
+
+        &__count {
+            @include text-caption-2();
+
+            position: absolute;
+            inset-inline-end: -4px;
+            top: -4px;
+            display: grid;
+            place-items: center;
+            min-width: 18px;
+            aspect-ratio: 1;
+            background: var(--g-color-text-primary);
+            color: var(--g-color-text-inverted-primary);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        &__group {
+            flex-basis: 100%;
+        }
+
+        &__bar {
+            gap: $small;
+
+            &:not(:first-child) {
+                padding-block-start: var(--pc-indent-sm, var(--pc-indent-private-sm, 24px));
+            }
+        }
+    }
+}
