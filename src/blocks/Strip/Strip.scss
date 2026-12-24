@@ -229,6 +229,12 @@ $block: '.#{$ns}strip-block';
         }
     }
 
+    @media (min-width: map-get($gridBreakpoints, 'xxl')) {
+        &_with-col-sizes #{$class}__item {
+            grid-column: span var(--pc-strip-col-size-xxl);
+        }
+    }
+
     @include animate-fade(#{$class}__content);
 
     @media (prefers-reduced-motion: reduce) {

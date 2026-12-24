@@ -28,6 +28,7 @@ function NavigationColumns({columns, hasLogo, colSizes, columnsPerRow}: Navigati
         : DEFAULT_COL_SIZES_WITHOUT_LOGO;
     const resolvedColSizes: GridColumnSizesType = React.useMemo(
         () => ({
+            ...colSizes,
             all: colSizes?.all ?? defaultColSizes.all,
             sm: colSizes?.sm ?? defaultColSizes.sm,
             md: colSizes?.md ?? defaultColSizes.md,

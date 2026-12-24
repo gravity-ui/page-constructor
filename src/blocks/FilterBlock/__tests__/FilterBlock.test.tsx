@@ -17,8 +17,8 @@ const props: FilterBlockProps = {
         tags: ['one', 'two'],
         card: {type: SubBlockType.BasicCard, url: '/', title: `Card ${index}`},
     })),
-    colSizes: {all: 12, md: 6, lg: 4},
-    visibleRowsCount: {all: 3, md: 2, lg: 1},
+    colSizes: {all: 12, md: 6, lg: 4, xxl: 3},
+    visibleRowsCount: {all: 3, md: 2, lg: 1, xxl: 2},
     expandButtonText: 'Expand',
     collapseButtonText: 'Collapse',
 };
@@ -36,6 +36,8 @@ it.each([
     [769, 4],
     [1080, 4],
     [1081, 3],
+    [1247, 3],
+    [1248, 8],
 ])('shows complete rows at width %s', (width, count) => {
     renderBlock(props, width);
     expect(screen.getAllByText(/^Card /)).toHaveLength(count);

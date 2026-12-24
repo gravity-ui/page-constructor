@@ -18,6 +18,7 @@ export type StripItemStyle = React.CSSProperties & {
     '--pc-strip-col-size-md': number;
     '--pc-strip-col-size-lg': number;
     '--pc-strip-col-size-xl': number;
+    '--pc-strip-col-size-xxl': number;
 };
 
 export type StripImageMaskStyle = React.CSSProperties & {

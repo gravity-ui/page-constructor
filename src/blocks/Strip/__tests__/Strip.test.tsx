@@ -68,6 +68,7 @@ describe('Strip', () => {
             '--pc-strip-col-size-md': '4',
             '--pc-strip-col-size-lg': '4',
             '--pc-strip-col-size-xl': '4',
+            '--pc-strip-col-size-xxl': '4',
         });
     });
 

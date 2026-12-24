@@ -1,3 +1,5 @@
+import {GRID_COLUMN_SIZES} from '../constants';
+
 import {
     GridColumnClassParams,
     GridColumnClassPrefix,
@@ -53,16 +55,9 @@ export function getVisibleClasses(
         return getVisibilityClasses(visible, GridColumnVisibilityClass.Block);
     }
 
-    const breakpoints: GridColumnSize[] = [
-        GridColumnSize.Sm,
-        GridColumnSize.Md,
-        GridColumnSize.Lg,
-        GridColumnSize.Xl,
-    ];
-
     const classes: string[] = [];
 
-    const hasAnyFalse = breakpoints.some((bp) => visible[bp] === false);
+    const hasAnyFalse = GRID_COLUMN_SIZES.some((bp) => visible[bp] === false);
 
     if (!hasAnyFalse) {
         return '';
@@ -77,7 +72,7 @@ export function getVisibleClasses(
 
     let prevVisible = baseVisible;
 
-    for (const bp of breakpoints) {
+    for (const bp of GRID_COLUMN_SIZES) {
         const bpVisible = visible[bp] ?? prevVisible;
 
         if (bpVisible !== prevVisible) {

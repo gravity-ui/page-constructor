@@ -36,7 +36,7 @@ Renders a responsive grid of small icon items, each consisting of an image and a
 | `size` _required_  | `'s' \| 'm' \| 'l'`          | `'s'`       | Controls the rendered item/grid scale.                 |
 | `title`            | `string`                     | —           | Optional section heading (plain text).                 |
 | `description`      | `string`                     | —           | Optional plain-text subtitle rendered under the title. |
-| `colSizes`         | `{sm?, md?, lg?, xl?, all?}` | `{all: 12}` | Grid column sizes for the optional header.             |
+| `colSizes`         | `GridColumnSizesType` (1–12) | `{all: 12}` | Grid column sizes for the optional header.             |
 | `animated`         | `boolean`                    | —           | Enables an entrance animation.                         |
 
 ### `items[]`

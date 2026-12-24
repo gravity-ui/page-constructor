@@ -7,6 +7,8 @@
 
 /* stylelint-disable declaration-no-important */
 
+@use 'sass:math';
+
 @import '../../../styles/variables.scss';
 
 html {
@@ -150,7 +152,21 @@ html {
 .col-xl-11,
 .col-xl-12,
 .col-xl,
-.col-xl-auto {
+.col-xl-auto,
+.col-xxl-1,
+.col-xxl-2,
+.col-xxl-3,
+.col-xxl-4,
+.col-xxl-5,
+.col-xxl-6,
+.col-xxl-7,
+.col-xxl-8,
+.col-xxl-9,
+.col-xxl-10,
+.col-xxl-11,
+.col-xxl-12,
+.col-xxl,
+.col-xxl-auto {
     position: relative;
     width: 100%;
     min-height: 1px;
@@ -902,6 +918,49 @@ html {
     }
 }
 
+@media (min-width: map-get($gridBreakpoints, 'xxl')) {
+    .col-xxl {
+        flex-basis: 0;
+        flex-grow: 1;
+        max-width: 100%;
+    }
+
+    .col-xxl-auto {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+    }
+
+    @for $i from 1 through 12 {
+        .col-xxl-#{$i} {
+            $width: math.percentage(math.div($i, 12));
+
+            flex: 0 0 $width;
+            max-width: $width;
+        }
+    }
+
+    .order-xxl-first {
+        order: -1;
+    }
+
+    .order-xxl-last {
+        order: 13;
+    }
+
+    @for $i from 0 through 12 {
+        .order-xxl-#{$i} {
+            order: $i;
+        }
+    }
+
+    @for $i from 0 through 11 {
+        .offset-xxl-#{$i} {
+            margin-left: math.percentage(math.div($i, 12));
+        }
+    }
+}
+
 .d-none {
     display: none !important;
 }
@@ -1055,6 +1114,16 @@ html {
     }
     .d-xl-inline-flex {
         display: inline-flex !important;
+    }
+}
+
+@media (min-width: map-get($gridBreakpoints, 'xxl')) {
+    .d-xxl-none {
+        display: none !important;
+    }
+
+    .d-xxl-block {
+        display: block !important;
     }
 }
 
