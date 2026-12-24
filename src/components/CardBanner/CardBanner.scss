@@ -42,19 +42,18 @@ $block: '.#{$ns}card-banner';
 
     &__media {
         box-sizing: border-box;
-        height: 200px;
+        height: 225px;
         overflow: hidden;
     }
 
     &__media_padding {
-        height: calc(200px + 2 * var(--pc-image-padding));
-        padding: var(--pc-image-padding);
+        padding: var(--pc-image-padding) var(--pc-image-padding) 0;
     }
 
     &__media picture {
         display: block;
         width: 100%;
-        height: 200px;
+        height: 100%;
         overflow: hidden;
         border-radius: calc(var(--pc-border-radius) - var(--pc-image-padding));
     }

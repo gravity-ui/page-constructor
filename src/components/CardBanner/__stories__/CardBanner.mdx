@@ -23,6 +23,6 @@ Vertical card banner from the banner design system. Its width follows its contai
 
 With `theme="dark"`, `base` has a black background and white text. `contrast` uses `--pc-color-base-contrast`; pair it with `theme="dark"` for white text. `brand` keeps its brand background while the theme controls the text color. `outline` has a transparent fill. Choose contrast button themes explicitly on dark backgrounds.
 
-The image is 200 px tall. `hasPadding` and `hasRadius` default to `true`. Set `hasRadius: false` to remove both the inset and the bottom corner rounding. The top corners keep their radius of `calc(var(--pc-border-radius) - var(--pc-image-padding))`.
+The image container spans the card width and stays 225 px tall with or without padding. By default, `hasPadding` and `hasRadius` are `true`. The image has a 4 px inset at the top and sides and sits flush with the bottom of the container. Set `hasPadding: false` to remove the inset or `hasRadius: false` to remove both the inset and the bottom corner rounding. The top corners keep their radius of `calc(var(--pc-border-radius) - var(--pc-image-padding))`.
 
 </StoryTemplate>
