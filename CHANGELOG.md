@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.27.1](https://github.com/gravity-ui/page-constructor/compare/v8.27.0...v8.27.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* CardBanner styles and stories v8 ([#1593](https://github.com/gravity-ui/page-constructor/issues/1593)) ([7d04bce](https://github.com/gravity-ui/page-constructor/commit/7d04bce6e3a11d40a92ee8ddcdced24c39387d72))
+
 ## [8.27.0](https://github.com/gravity-ui/page-constructor/compare/v8.26.0...v8.27.0) (2026-12-19)
 
 
