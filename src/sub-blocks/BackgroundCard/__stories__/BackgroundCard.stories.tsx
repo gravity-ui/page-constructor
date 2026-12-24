@@ -24,9 +24,6 @@ export default {
             options: [undefined, 'dark', 'light'],
         },
     },
-    parameters: {
-        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
-    },
 } as Meta;
 
 const DefaultTemplate: StoryFn<BackgroundCardModel> = (args) => (
@@ -97,6 +94,9 @@ export const WithUrl = CardThemesTemplate.bind([]);
 export const ControlPosition = ControlPositionTemplate.bind([]);
 
 Default.args = data.default as BackgroundCardProps;
+Default.parameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
 
 VariousContent.args = data.props as BackgroundCardModel[];
 VariousContent.parameters = {

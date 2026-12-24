@@ -20,9 +20,6 @@ export default {
             control: {type: 'color'},
         },
     },
-    parameters: {
-        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
-    },
 } as Meta;
 
 const DefaultTemplate: StoryFn<PriceCardModel> = (args) => {
@@ -70,9 +67,15 @@ export const Link = DefaultTemplate.bind({});
 export const DifferentContent = DifferentContentTemplate.bind({});
 export const Themed = MultipleItemsTemplate.bind({});
 
+const formParameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
+
 Default.args = data.default as PriceCardModel;
+Default.parameters = formParameters;
 
 Link.args = data.link as PriceCardModel;
+Link.parameters = formParameters;
 
 DifferentContent.args = [
     data.default,

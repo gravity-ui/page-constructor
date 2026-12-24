@@ -22,9 +22,6 @@ const getCardWithIconTitle = (border: string) =>
 export default {
     component: BasicCard,
     title: 'Components/Cards/BasicCard',
-    parameters: {
-        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
-    },
 } as Meta;
 
 const DefaultTemplate: StoryFn<BasicCardModel> = (args) => {
@@ -133,6 +130,9 @@ export const HoverEffects = ListTemplate.bind({});
 const DefaultArgs = data.default as BasicCardModel;
 
 Default.args = DefaultArgs;
+Default.parameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
 
 WithIcon.args = [
     {

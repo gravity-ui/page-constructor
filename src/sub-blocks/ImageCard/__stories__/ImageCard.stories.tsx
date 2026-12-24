@@ -25,9 +25,6 @@ export default {
             control: {type: 'color'},
         },
     },
-    parameters: {
-        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
-    },
 } as Meta;
 
 const DefaultTemplate: StoryFn<ImageCardModel> = (args) => (
@@ -88,6 +85,9 @@ export const ControlPosition = ControlPositionTemplate.bind([]);
 export const Size = VariousTemplate.bind([]);
 
 Default.args = data.default as ImageCardModel;
+Default.parameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
 
 Margins.args = data.margins.map((marginData) => ({
     ...data.default,
