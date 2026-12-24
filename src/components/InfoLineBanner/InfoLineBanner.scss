@@ -2,6 +2,7 @@
 @import '../../../styles/variables';
 
 $block: '.#{$ns}info-line-banner';
+$closeButtonSize: 36px;
 
 #{$block} {
     position: relative;
@@ -33,13 +34,21 @@ $block: '.#{$ns}info-line-banner';
         min-width: 0;
         height: 40px;
         align-items: center;
-        justify-content: center;
-        gap: $indentXXXS;
-        padding: $indentXXXS 44px;
+        padding: $indentXXXS $indentSM;
         overflow: hidden;
         color: inherit;
         white-space: nowrap;
         cursor: pointer;
+
+        &::before,
+        &::after {
+            content: '';
+            flex: 1;
+        }
+
+        &_with-close::after {
+            min-width: $closeButtonSize;
+        }
 
         &:focus-visible {
             outline: 2px solid currentColor;
@@ -60,6 +69,10 @@ $block: '.#{$ns}info-line-banner';
         flex: 0 0 auto;
         align-items: center;
         justify-content: center;
+    }
+
+    &__prefix {
+        margin-right: $indentXXXS;
     }
 
     &__prefix_type_icon,
@@ -108,10 +121,10 @@ $block: '.#{$ns}info-line-banner';
 
         position: absolute;
         top: 50%;
-        right: $indentXXXS;
+        right: $indentSM;
         display: flex;
-        width: 24px;
-        height: 24px;
+        width: $closeButtonSize;
+        height: $closeButtonSize;
         align-items: center;
         justify-content: center;
         transform: translateY(-50%);
@@ -122,21 +135,27 @@ $block: '.#{$ns}info-line-banner';
         }
     }
 
+    &__link:hover,
+    &__close:hover {
+        opacity: 0.8;
+    }
+
     @media (max-width: map-get($gridBreakpoints, 'sm') - 1) {
         &__link {
-            display: flex;
             height: auto;
             min-height: 40px;
-            justify-content: flex-start;
-            gap: $indent4XS;
-            padding: $indentXXXS 52px $indentXXXS $indentXXS;
             overflow: visible;
             white-space: normal;
         }
 
+        &__prefix {
+            margin-right: $indent4XS;
+        }
+
         &__message {
             display: block;
-            flex: 1 1 auto;
+            width: 100%;
+            overflow-wrap: anywhere;
             text-wrap: balance;
         }
 
@@ -166,18 +185,14 @@ $block: '.#{$ns}info-line-banner';
             vertical-align: baseline;
         }
 
+        &__suffix_type_icon,
         &__suffix_type_icon svg {
             width: 16px;
             height: 16px;
         }
 
-        &__suffix_type_icon {
-            width: 16px;
-            height: 16px;
-        }
-
-        &__close {
-            right: $indentXXS;
+        &__arrow {
+            transform: scale(calc(16 / 24));
         }
     }
 }

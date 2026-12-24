@@ -55,8 +55,10 @@ test.describe('InfoLineBanner', () => {
         await expect(page.locator('.pc-info-line-banner__prefix > svg')).toHaveCSS('width', '16px');
         await expect(page.locator('.pc-info-line-banner__suffix')).toHaveCSS('width', '24px');
         await expect(page.locator('.pc-info-line-banner__suffix > svg')).toHaveCSS('width', '16px');
-        await expect(page.locator('.pc-info-line-banner__close')).toHaveCSS('right', '8px');
-        await expect(page.locator('.pc-info-line-banner__close > svg')).toHaveCSS('width', '16px');
+        const close = page.locator('.pc-info-line-banner__close');
+        await expect(close).toHaveCSS('width', '36px');
+        await expect(close).toHaveCSS('height', '36px');
+        await expect(close.locator('svg').first()).toHaveCSS('width', '16px');
         await defaultDelay();
         await expectScreenshot({skipTheme: 'dark'});
     });
@@ -70,6 +72,29 @@ test.describe('InfoLineBanner', () => {
         await page.setViewportSize({width: 576, height: 200});
         await expect(page.locator('.pc-info-line-banner__link')).toHaveCSS('white-space', 'normal');
     });
+
+    for (const showCloseButton of [true, false]) {
+        test(`keeps 24px insets with showCloseButton=${showCloseButton}`, async ({mount, page}) => {
+            await mount(
+                <InfoLineBanner
+                    text={bannerText.repeat(5)}
+                    url="https://example.com/conference"
+                    showCloseButton={showCloseButton}
+                />,
+            );
+
+            const link = page.locator('.pc-info-line-banner__link');
+            for (const width of [1440, 375]) {
+                await page.setViewportSize({width, height: 400});
+                const insets = await link.evaluate((element) => {
+                    const {left, right} = element.getBoundingClientRect();
+                    const message = element.children[0].getBoundingClientRect();
+                    return [message.left - left, right - message.right];
+                });
+                expect(insets).toEqual([24, showCloseButton ? 24 + 36 : 24]);
+            }
+        });
+    }
 
     test('mobile banner with shorter text', async ({
         mount,
@@ -112,8 +137,14 @@ test.describe('InfoLineBanner', () => {
         const bannerBounds = await page.locator('.pc-info-line-banner').boundingBox();
         expect(bannerBounds?.height).toBeGreaterThanOrEqual(52);
         expect(bannerBounds?.height).toBeLessThan(53);
+        await expect(page.locator('.pc-info-line-banner__prefix')).toHaveCSS('width', '24px');
         await expect(page.locator('.pc-info-line-banner__suffix')).toHaveCSS('width', '16px');
-        await expect(page.locator('.pc-info-line-banner__close')).toHaveCSS('right', '12px');
+        const arrow = await page.locator('.pc-info-line-banner__suffix > svg').boundingBox();
+        expect(arrow?.width).toBeCloseTo((16 * 2) / 3, 1);
+        const close = page.locator('.pc-info-line-banner__close');
+        await expect(close).toHaveCSS('right', '24px');
+        await expect(close).toHaveCSS('width', '36px');
+        await expect(close).toHaveCSS('height', '36px');
         await defaultDelay();
         await expectScreenshot({skipTheme: 'dark'});
     });
