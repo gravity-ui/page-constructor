@@ -8,3 +8,5 @@ export const isCompressible = (fileName: string) =>
     Object.values(AvailableForCompressExtension).some((ext) =>
         fileName.toLowerCase().endsWith(`.${ext}`),
     );
+
+export const checkWebP = (src: string) => (src.endsWith('.webp') ? src : src + '.webp');
