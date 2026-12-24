@@ -70,7 +70,7 @@ export const InfoLineBanner = ({
             data-qa={qa}
         >
             <a
-                className={b('link')}
+                className={b('link', {'with-close': showCloseButton})}
                 href={url}
                 onClick={handleClick}
                 {...getLinkProps(url, hostname, target)}
@@ -87,7 +87,9 @@ export const InfoLineBanner = ({
                     {mobileText && <span className={b('text', {mobile: true})}>{mobileText}</span>}
                     {suffix.type === 'icon' ? (
                         <span className={b('suffix', {type: 'icon'})} aria-hidden="true">
-                            {suffix.icon ?? <Icon data={ArrowRight} size={16} />}
+                            {suffix.icon ?? (
+                                <Icon className={b('arrow')} data={ArrowRight} size={16} />
+                            )}
                         </span>
                     ) : (
                         <span className={b('suffix', {type: 'text'})}>{suffix.text}</span>
