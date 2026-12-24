@@ -11,6 +11,7 @@ export type When = {
 export type Option = {
     content?: string;
     value: string;
+    disabledWhen?: When;
 };
 
 export type SectionField = {
@@ -30,6 +31,20 @@ export type SectionField = {
 export type SelectField = SelectBaseField &
     ({multiple?: false; defaultValue?: string} | {multiple: true; defaultValue?: string[]});
 
+export type AspectRatioField = {
+    type: 'aspectRatio';
+    name: string;
+    title: string;
+    when?: When;
+    disabledWhen?: When;
+};
+
+export type GravityIconField = {
+    type: 'gravityIcon';
+    name: string;
+    when?: When;
+};
+
 export type TextListField = {
     type: 'textListInput';
     addButtonText?: string;
@@ -44,9 +59,11 @@ export type SelectBaseField = {
     type: 'select';
     name: string;
     title: string;
-    options: Option[];
+    options: (Option & {clearField?: string})[];
     when?: When;
+    disabledWhen?: When;
     hasClear?: boolean;
+    unsetOnClear?: boolean;
     placeholder?: string;
 };
 
@@ -73,8 +90,10 @@ export type SegmentedRadioGroupField = {
     name: string;
     title: string;
     options: Option[];
-    defaultValue?: string;
     when?: When;
+    disabledWhen?: When;
+    unsetOnClear?: boolean;
+    defaultValue?: string;
 };
 
 export type TextColor =
@@ -107,6 +126,7 @@ export type SwitchField = {
     title: string;
     defaultValue?: boolean;
     when?: When;
+    disabledWhen?: When;
 };
 
 export type ColorField = {
@@ -120,6 +140,8 @@ export type ColorField = {
 export type Fields = (
     | SectionField
     | SelectField
+    | AspectRatioField
+    | GravityIconField
     | TextListField
     | TextField
     | MarkdownEditorField

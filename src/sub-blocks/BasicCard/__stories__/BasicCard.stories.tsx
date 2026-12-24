@@ -4,6 +4,7 @@ import {blockListTransform, blockTransform} from '../../../../.storybook/utils';
 import CardLayout from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {Grid} from '../../../gravity-blocks/grid';
 import {BasicCardModel, BasicCardProps, CardLayoutBlockModel} from '../../../models';
 import {IconPosition} from '../../../models/constructor-items/sub-blocks';
@@ -22,7 +23,7 @@ export default {
     component: BasicCard,
     title: 'Components/Cards/BasicCard',
     parameters: {
-        inputs: form,
+        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
     },
 } as Meta;
 

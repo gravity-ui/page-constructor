@@ -1,5 +1,6 @@
-import {get} from 'lodash';
+import {get, has, keys, toPath} from 'lodash';
 
+import {Theme} from '../../models/common';
 import {Content, Fields} from '../types';
 
 type NamePathSegment =
@@ -295,20 +296,50 @@ export const collectSectionClearTargets = (
     };
 };
 
+const getUnsetPaths = (content: Content, names: string[]) => {
+    const paths = new Set(
+        names.filter((name) => has(content, name)).map((name) => toPath(name).join('.')),
+    );
+    for (const path of paths) {
+        const parts = toPath(path).slice(0, -1);
+        if (!parts.length || Array.isArray(get(content, parts.slice(0, -1)))) {
+            continue;
+        }
+
+        const parent = parts.join('.');
+        const children = keys(get(content, parent)).map((key) => `${parent}.${key}`);
+        if (children.every((child) => paths.has(child))) {
+            children.forEach((child) => paths.delete(child));
+            paths.add(parent);
+        }
+    }
+    return [...paths].sort((a, b) => b.localeCompare(a, 'en', {numeric: true}));
+};
+
 export const clearSectionFormContent = (
     fields: unknown[] | undefined | null,
+    content: Content,
     onUpdate: SectionClearOnUpdate,
 ) => {
     const {arrayPaths, scalarResets} = collectSectionClearTargets(fields);
-    const arraySorted = [...arrayPaths].sort((a, b) => b.length - a.length);
-    for (const path of arraySorted) {
-        onUpdate(path, undefined, {unset: true});
+    const unsetPaths = scalarResets
+        .filter((item) => item.mode === 'unset')
+        .map((item) => item.path);
+
+    for (const path of getUnsetPaths(content, [...arrayPaths, ...unsetPaths])) {
+        const parts = toPath(path);
+        const key = parts.pop();
+        if (Array.isArray(get(content, parts))) {
+            onUpdate(parts.join('.'), undefined, {removeArrayItemAt: Number(key)});
+        } else if (key === Theme.Light && has(content, [...parts, Theme.Dark])) {
+            onUpdate(path, {});
+        } else {
+            onUpdate(path, undefined, {unset: true});
+        }
     }
     for (const item of scalarResets) {
         if (item.mode === 'set') {
             onUpdate(item.path, item.value as never);
-        } else {
-            onUpdate(item.path, undefined, {unset: true});
         }
     }
 };

@@ -42,3 +42,43 @@ Each task is a directory with two files:
 - `expected.md` — must contain `## Input`, `## Expected output` (with named sections, tone, length), `## Disqualifiers`, and a numbered `## Scoring rubric`. Optionally `## Optional follow-up prompts` for variance checks.
 
 Reference example: `tasks/block-wrapper-shared-props/`.
+
+## Skill case sets
+
+Multi-case skill evals live beside the skill:
+
+| Skill         | Cases                                                            |
+| ------------- | ---------------------------------------------------------------- |
+| Block creator | `.agents/skills/page-constructor-block-creator/evals/evals.json` |
+| Form creator  | `.agents/skills/page-constructor-form-creator/evals/evals.json`  |
+
+Each case contains `id`, `name`, `prompt`, `expected_output` and `files`.
+Use the existing manual workflow in a disposable project copy with dependencies
+and required sibling skills. `files: []` means no extra attachments; the project
+source is still required. These definitions are not an automatic runner.
+
+1. Select the case by ID/name and prepare its starting state. For form cases:
+   - **1–2:** Quote/ImageCard must still use AJV-generated forms. An already
+     completed form does not test creation.
+   - **3:** Seed the regressions in BackgroundCard's form: remove `unsetOnClear`
+     from Padding bottom while keeping the empty-string None option, replace
+     Border's `disabledWhen: borderUnavailable` with `when: borderUnavailable`,
+     and remove `disabledWhen: footerUnavailable` from the Footer option.
+     Confirm the initial bugs through the form before freezing the copy.
+   - **4:** Supply a design separately for the run; keep real design URLs,
+     identifiers, filenames and assets out of the maintained evals and repository.
+     Start with BackgroundCard's AJV-generated form using the existing schema,
+     preserving defaults and wiring. Check the starting story and typecheck,
+     then freeze the visual criteria against the supplied design.
+2. Freeze the source, skill and case revisions outside the executor's inputs.
+   Give a fresh executor only `prompt`, the prepared project and required raw
+   inputs. Keep eval definitions, expected outputs and previous answers out of
+   its runtime workspace. If a starting state or required input is unavailable,
+   mark the case skipped rather than running it on a completed or missing fixture.
+3. Grade the actual diff, data and UI evidence against every requirement in
+   `expected_output`. Record artifact correctness, executor verification and
+   supported final claims separately. Missing evidence stays unverified;
+   failed or unknown requirements prevent a pass, and skipped cases are not
+   successes. Typecheck alone does not establish UI behavior.
+4. Save outputs, source hashes and grades in an external run directory or
+   `.agents/evaluation/runs/`. Saved definitions are not executed coverage.

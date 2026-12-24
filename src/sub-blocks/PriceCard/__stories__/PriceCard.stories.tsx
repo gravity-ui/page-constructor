@@ -4,6 +4,7 @@ import {blockListTransform, blockTransform} from '../../../../.storybook/utils';
 import CardLayout from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {Grid} from '../../../gravity-blocks/grid';
 import {PriceCardModel, PriceCardProps} from '../../../models';
 import PriceCard from '../PriceCard';
@@ -20,7 +21,7 @@ export default {
         },
     },
     parameters: {
-        inputs: form,
+        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
     },
 } as Meta;
 

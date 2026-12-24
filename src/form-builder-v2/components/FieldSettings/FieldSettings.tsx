@@ -46,13 +46,15 @@ export const FieldSettings = ({field}: FieldSettingsProps) => {
 
     const commonRows = (
         <React.Fragment>
-            <Row label="Title">
-                <TextInput
-                    value={'title' in field ? (field.title ?? '') : ''}
-                    onUpdate={(value) => updateField(field.id, {title: value})}
-                    placeholder="Label shown above the field"
-                />
-            </Row>
+            {field.type !== 'gravityIcon' && (
+                <Row label="Title">
+                    <TextInput
+                        value={'title' in field ? (field.title ?? '') : ''}
+                        onUpdate={(value) => updateField(field.id, {title: value})}
+                        placeholder="Label shown above the field"
+                    />
+                </Row>
+            )}
             <Row label="Name">
                 <TextInput
                     value={'name' in field ? (field.name ?? '') : ''}
@@ -143,6 +145,15 @@ export const FieldSettings = ({field}: FieldSettingsProps) => {
                 commonRows={commonRows}
                 whenEditorSection={whenEditorSection}
             />
+        );
+    }
+
+    if (field.type === 'aspectRatio' || field.type === 'gravityIcon') {
+        return (
+            <React.Fragment>
+                {commonRows}
+                {whenEditorSection}
+            </React.Fragment>
         );
     }
 

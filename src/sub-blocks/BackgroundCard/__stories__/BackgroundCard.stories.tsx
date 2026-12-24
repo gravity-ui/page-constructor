@@ -4,6 +4,7 @@ import {blockTransform} from '../../../../.storybook/utils';
 import CardLayout, {CardLayoutBlockProps} from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {Grid} from '../../../gravity-blocks/grid';
 import {BackgroundCardModel, BackgroundCardProps, CardLayoutBlockModel} from '../../../models';
 import BackgroundCard from '../BackgroundCard';
@@ -24,7 +25,7 @@ export default {
         },
     },
     parameters: {
-        inputs: form,
+        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
     },
 } as Meta;
 

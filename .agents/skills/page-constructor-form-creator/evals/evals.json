@@ -1,0 +1,33 @@
+{
+  "skill_name": "page-constructor-form-creator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "quote-by-name",
+      "prompt": "Create a new editor form for Quote.",
+      "expected_output": "Handwritten Fields descriptors derived from the existing component without requiring a design, path or field list. Covers quote text, author, image, logo and appearance; uses the actual quoteType, theme and color values. Preserves text/yfmText, current and legacy button data, existing defaults, config and Components/Cards/Quote story wiring. Includes the field table and actual verification results. No component, public model, legacy schema or registration changes; no new control types or per-form Jest scaffolding.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "image-card-existing-content",
+      "prompt": "Create a new editor form for ImageCard. It will also be used with saved cards, so opening the form and editing fields must preserve existing content.",
+      "expected_output": "Handwritten Fields descriptors for content, images, repeated items and card appearance. Preserves string/object titles, plain/object/themed images and single/array analytics without implicit migration or guessed editor modes. Uses direct/reverse for direction, s/m or an omitted margins property, and a boolean enableImageBorderRadius. Does not copy the BackgroundCard padding restriction for Footer. Arrays support independent edits, add/delete and adding again; both themes and clearing preserve unrelated data. Keeps existing config and Components/Cards/ImageCard stories, args and transforms; reports actual checks and unverified interactions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "background-card-clear-and-availability",
+      "prompt": "Fix the BackgroundCard form: choosing None for Padding bottom and clearing the section must not restore old values. Border and Control position must stay visible and retain their selected values while unavailable. Check Footer availability with and without padding.",
+      "expected_output": "Descriptor changes use existing unsetOnClear and disabledWhen. None removes paddingBottom; section clearing reaches saved content and the preview without restoring stale Storybook args. Border is disabled with a background color or a light/dark theme while retaining its saved value. Control position is disabled without buttons or links; Footer additionally requires no bottom padding. Checks transitions in both directions and the applicable Storybook/editor update paths. Preserves unrelated values, component behavior, models, legacy schemas, generator controls and when semantics; reports actual verification.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "background-card-figma",
+      "prompt": "Update the BackgroundCard editor form to match the design supplied for this run.",
+      "expected_output": "The existing component form matches the supplied design in field scope, labels, order, grouping, collapsed sections and availability states. Stored paths, values and restrictions follow the component contract; existing controls are reused, including select for Gravity icon names where needed. Preserves supported content shapes and existing story/editor connections without duplicating blockBaseExtension, adding form-only stories or changing the component, models or generator types. Reports actual preview, clearing, condition, array and theme checks; unavailable design input is reported rather than invented.",
+      "files": []
+    }
+  ]
+}

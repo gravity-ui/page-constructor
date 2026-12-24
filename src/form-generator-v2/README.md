@@ -38,13 +38,18 @@ Permitted `operator` values (TypeScript union):
 '===' | '!==' | '||' | '&&';
 ```
 
+### Disabled controls
+
+`disabledWhen: When` disables `select`, `aspectRatio`, `segmentedRadioGroup`, `switch`, or an
+individual select/segmented option when conditions match, preserving saved values.
+
 ---
 
 ## `section`
 
 Collapsible group **or** repeating card group, depending on whether `index` is set.
 
-- **Static mode** (`index` absent): renders a collapsible panel with a toggle.
+- **Static mode** (`index` absent): renders a collapsible panel with a toggle. With `title: ''`, it renders only the child fields; a `when` on the section can hide them together without clearing their saved values.
 - **Array mode** (`index` present): renders a list of items, one per array entry, with add/delete controls. Field name paths use `{{indexName}}` placeholders that are replaced with the row index at render time.
 
 | Property        | Type                | Required | Description                                                                                                               |
@@ -56,10 +61,12 @@ Collapsible group **or** repeating card group, depending on whether `index` is s
 | `opened`        | `boolean`           | no       | Initial expanded state. Static mode only.                                                                                 |
 | `index`         | `string`            | no       | Placeholder id used in `{{index}}` inside child `name` paths (e.g. `'index'`, `'index1'`). Presence activates array mode. |
 | `withAddButton` | `boolean`           | no       | Show "Add" button to append a row. Array mode only.                                                                       |
-| `itemTitle`     | `string`            | no       | Header text template for each array item — may include `{{indexName}}`. Array mode only.                                  |
+| `itemTitle`     | `string`            | no       | Row title template. The add button uses the next row's title. The index starts at 0.                                      |
 | `itemView`      | `'card' \| 'clear'` | no       | `card` = bordered Card with padding; `clear` = flat div. Array mode only. Defaults to `clear`.                            |
 
 **Array mode example** — `buttons[{{index}}].text` with `index: 'index'` resolves to `buttons[0].text`, `buttons[1].text`, etc.
+
+A `textInput` bound to the array item itself, such as `metaInfo[{{index}}]`, starts new rows with an empty string. Other rows start with an empty object.
 
 ---
 
@@ -219,6 +226,7 @@ to store a string; set `multiple: true` to store a `string[]` of option values.
 | `multiple`     | `boolean`                                  | no       | Enable multiple selection. Defaults to `false`.                     |
 | `defaultValue` | `string` or `string[]`                     | no       | String for single selection; string array when `multiple: true`.    |
 | `hasClear`     | `boolean`                                  | no       | Show a clear button.                                                |
+| `unsetOnClear` | `boolean`                                  | no       | Remove the data path when cleared; defaults to `false`.             |
 | `placeholder`  | `string`                                   | no       | Placeholder. Defaults to `Not selected`.                            |
 | `when`         | `When`                                     | no       | Visibility.                                                         |
 
@@ -262,9 +270,48 @@ Resulting content:
 ```
 
 Clearing a single select stores `''`; clearing a multiple select stores `[]`.
+With `unsetOnClear: true`, clearing removes the data path; in a single select,
+choosing an option with `value: ''` does the same.
+An option in a single select can set `clearField` to remove another content path
+when selected, for example to remove a button's image settings on **None**.
+
 These explicit empty values take precedence over `defaultValue`. If a value is
 missing or `null`, the select displays its default without overwriting existing
 user input when that default changes.
+
+---
+
+## `aspectRatio`
+
+Use the Ratio field to choose a video aspect ratio or enter a custom one:
+
+```ts
+const fields: Fields = [{type: 'aspectRatio', name: 'media.ratio', title: 'Ratio'}];
+```
+
+The options are **Auto**, **16:9**, **4:3**, **1:1**, **9:16**, and **Custom**.
+**Auto** stores `'auto'`. Presets and valid custom values store height divided by
+width: **16:9** stores `0.5625`. **Custom** opens a **Value** input; enter a ratio
+such as `21:9` and press Enter or leave the input to save it. Clearing the select
+removes the data path. If an empty field becomes enabled after `disabledWhen`
+stops matching, it stores `'auto'`.
+
+---
+
+## `gravityIcon`
+
+```ts
+const fields: Fields = [{type: 'gravityIcon', name: 'gravityIcon'}];
+```
+
+**Gravity** opens a searchable icon grid and a color selector. Selecting it
+for the first time stores `{name: 'ChartColumn', color: 'brand'}`. **URL** removes
+the Gravity icon. Define the URL inputs and icon position separately, as in
+[BasicCard](../sub-blocks/BasicCard/form.ts).
+
+Changing the name preserves a string value. Changing its color converts it to
+an object. Themed icons have separate Light and Dark controls; editing one
+leaves the other intact.
 
 ---
 
@@ -278,6 +325,7 @@ Segmented control (mutually exclusive options).
 | `name`         | `string`                                     | yes      | Path in `content`.                                          |
 | `title`        | `string`                                     | yes      | Label.                                                      |
 | `options`      | `Array<{ value: string; content?: string }>` | yes      | Segments.                                                   |
+| `unsetOnClear` | `boolean`                                    | no       | The empty segment represents an absent property.            |
 | `defaultValue` | `string`                                     | no       | Written into `content` on mount if the path is still empty. |
 | `when`         | `When`                                       | no       | Visibility.                                                 |
 

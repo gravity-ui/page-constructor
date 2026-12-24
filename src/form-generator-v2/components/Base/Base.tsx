@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import {Content, OnUpdate, When} from '../../types';
+import {matchesConditions} from '../../utils/conditions';
 import {getValueByPath} from '../../utils/fields';
 
 import './Base.scss';
@@ -15,50 +16,10 @@ type BaseProps = {
 };
 
 const Base = ({when, content, children, name, onUpdate, defaultValue}: BaseProps) => {
-    const verifiedConditions = React.useMemo(() => {
-        if (!when) {
-            return true;
-        }
-
-        let result = null;
-        let currentOperator = null;
-
-        for (let i = 0; i < when.length; i++) {
-            const condition = when[i];
-
-            if (condition.operator && !condition.field) {
-                currentOperator = condition.operator;
-                continue;
-            }
-
-            let currentResult = false;
-            if (condition.field) {
-                const fieldValue = getValueByPath(content, condition.field);
-                const value = condition.value;
-
-                switch (condition.operator) {
-                    case '===':
-                        currentResult = fieldValue === value;
-                        break;
-                    case '!==':
-                        currentResult = fieldValue !== value;
-                        break;
-                }
-            }
-
-            if (result === null) {
-                result = currentResult;
-            } else if (currentOperator === '||') {
-                result = result || currentResult;
-            } else if (currentOperator === '&&') {
-                result = result && currentResult;
-            }
-
-            currentOperator = null;
-        }
-
-        return Boolean(result);
-    }, [content, when]);
+    const verifiedConditions = React.useMemo(
+        () => (when ? matchesConditions(content, when) : true),
+        [content, when],
+    );
 
     const isShow = React.useMemo(
         () => Boolean(!when || !content || verifiedConditions),
