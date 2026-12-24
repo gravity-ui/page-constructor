@@ -4,6 +4,7 @@ import {blockListTransform, blockTransform} from '../../../../.storybook/utils';
 import CardLayout from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {Grid} from '../../../gravity-blocks/grid';
 import {PriceCardModel, PriceCardProps} from '../../../models';
 import PriceCard from '../PriceCard';
@@ -18,9 +19,6 @@ export default {
         backgroundColor: {
             control: {type: 'color'},
         },
-    },
-    parameters: {
-        inputs: form,
     },
 } as Meta;
 
@@ -69,9 +67,15 @@ export const Link = DefaultTemplate.bind({});
 export const DifferentContent = DifferentContentTemplate.bind({});
 export const Themed = MultipleItemsTemplate.bind({});
 
+const formParameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
+
 Default.args = data.default as PriceCardModel;
+Default.parameters = formParameters;
 
 Link.args = data.link as PriceCardModel;
+Link.parameters = formParameters;
 
 DifferentContent.args = [
     data.default,

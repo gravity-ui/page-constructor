@@ -1,11 +1,9 @@
-import * as React from 'react';
-
 import {ThemeProvider} from '@gravity-ui/uikit';
 import {useArgs} from '@storybook/preview-api';
 import {Decorator} from '@storybook/react';
 
 import FormGenerator from '../../../src/form-generator-v2/FormGenerator';
-import type {Fields} from '../../../src/form-generator-v2/types';
+import type {Content, Fields} from '../../../src/form-generator-v2/types';
 
 import {GLOBAL_KEY} from './constants';
 
@@ -17,6 +15,15 @@ export const withFormAddon: Decorator = (Story, context) => {
     if (!isActive || !inputs) {
         return <Story />;
     }
+
+    const updateContent = (content: Content) => {
+        const clearedArgs = Object.fromEntries(
+            Object.keys(args)
+                .filter((key) => !Object.hasOwn(content, key))
+                .map((key) => [key, undefined]),
+        );
+        updateArgs({...clearedArgs, ...content});
+    };
 
     return (
         <ThemeProvider theme="dark">
@@ -56,7 +63,7 @@ export const withFormAddon: Decorator = (Story, context) => {
                     <FormGenerator
                         blockConfig={inputs}
                         contentConfig={args}
-                        onUpdate={updateArgs}
+                        onUpdate={updateContent}
                     />
                 </div>
             </div>

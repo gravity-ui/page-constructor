@@ -9,13 +9,14 @@ import './Fields.scss';
 
 const b = formGeneratorCn('fields');
 
-type FieldsProps = ClassNameProps & {
+type FieldsProps = {
     fields: FieldsType;
     content: Content;
     onUpdate: OnUpdate;
 };
-const Fields = ({fields, content, onUpdate, className}: FieldsProps) => (
-    <div className={b(null, className)}>
+
+export const FieldsContent = ({fields, content, onUpdate}: FieldsProps) => (
+    <React.Fragment>
         {fields.map((field, index) => {
             const Component = componentMap[field.type] as React.ComponentType<
                 Record<string, unknown>
@@ -37,6 +38,12 @@ const Fields = ({fields, content, onUpdate, className}: FieldsProps) => (
                 />
             );
         })}
+    </React.Fragment>
+);
+
+const Fields = ({className, ...props}: FieldsProps & ClassNameProps) => (
+    <div className={b(null, className)}>
+        <FieldsContent {...props} />
     </div>
 );
 

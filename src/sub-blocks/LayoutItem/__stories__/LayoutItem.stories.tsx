@@ -4,6 +4,8 @@ import {blockTransform} from '../../../../.storybook/utils';
 import CardLayout from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
+import {ProjectSettingsContext} from '../../../gravity-blocks/context/projectSettingsContext';
 import {Grid} from '../../../gravity-blocks/grid';
 import {LayoutItemModel, LayoutItemProps} from '../../../models';
 import LayoutItem from '../LayoutItem';
@@ -14,9 +16,13 @@ import data from './data.json';
 export default {
     title: 'Components/Cards/LayoutItem',
     component: LayoutItem,
-    parameters: {
-        inputs: form,
-    },
+    decorators: [
+        (Story) => (
+            <ProjectSettingsContext.Provider value={{disableCompress: true}}>
+                <Story />
+            </ProjectSettingsContext.Provider>
+        ),
+    ],
 } as Meta;
 
 const DefaultTemplate: StoryFn<LayoutItemModel> = (args) => (
@@ -118,30 +124,46 @@ export const WithIcon = WithIconTemplate.bind({});
 export const ControlPosition = ControlPositionTemplate.bind({});
 export const Sizes = VariousContentTemplate.bind({});
 
-Default.args = data.default.content as unknown as LayoutItemModel;
+const formParameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
+
+Default.args = {
+    ...data.default.content,
+    _mediaType: 'image',
+} as unknown as LayoutItemModel;
+Default.parameters = formParameters;
 
 WithContentList.args = {
     ...data.default.content,
+    _mediaType: 'image',
     content: {
         ...data.default.content.content,
         list: data.withList.content.list,
     },
 } as unknown as LayoutItemModel;
+WithContentList.parameters = formParameters;
 
 Fullscreen.args = {
     ...data.default.content,
     ...data.fullscreen.content,
+    _mediaType: 'image',
 } as unknown as LayoutItemModel;
+Fullscreen.parameters = formParameters;
 
 MetaInfo.args = {
     ...data.default.content,
     ...data.metaInfo.content,
+    _mediaType: 'image',
 } as unknown as LayoutItemModel;
+MetaInfo.parameters = formParameters;
 
 Youtube.args = {
     ...data.default.content,
     ...data.youtube.content,
+    _mediaType: 'youtube',
 } as unknown as LayoutItemModel;
+Youtube.parameters = formParameters;
 
 const WITH_ICON_ITEMS: Record<string, LayoutItemModel> = {
     iconTop: {

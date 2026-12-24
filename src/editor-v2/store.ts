@@ -33,6 +33,9 @@ function pruneEmptyObjectAncestors(root: object, unsetPath: string) {
         const parentPath = segments.slice(0, depth);
         const parentVal = _.get(root, parentPath);
         if (_.isPlainObject(parentVal) && Object.keys(parentVal as object).length === 0) {
+            if (Array.isArray(_.get(root, parentPath.slice(0, -1)))) {
+                break;
+            }
             _.unset(root, parentPath);
         }
     }

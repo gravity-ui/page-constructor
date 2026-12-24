@@ -4,6 +4,7 @@ import {blockListTransform, blockTransform} from '../../../../.storybook/utils';
 import CardLayout from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {Grid} from '../../../gravity-blocks/grid';
 import {BasicCardModel, BasicCardProps, CardLayoutBlockModel} from '../../../models';
 import {IconPosition} from '../../../models/constructor-items/sub-blocks';
@@ -21,9 +22,6 @@ const getCardWithIconTitle = (border: string) =>
 export default {
     component: BasicCard,
     title: 'Components/Cards/BasicCard',
-    parameters: {
-        inputs: form,
-    },
 } as Meta;
 
 const DefaultTemplate: StoryFn<BasicCardModel> = (args) => {
@@ -132,6 +130,9 @@ export const HoverEffects = ListTemplate.bind({});
 const DefaultArgs = data.default as BasicCardModel;
 
 Default.args = DefaultArgs;
+Default.parameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
 
 WithIcon.args = [
     {

@@ -2,6 +2,7 @@ import {Select as SelectUIKIT} from '@gravity-ui/uikit';
 
 import {CommonProps, SelectField} from '../../types';
 import {formGeneratorCn} from '../../utils/cn';
+import {matchesConditions} from '../../utils/conditions';
 import {getValueByPath} from '../../utils/fields';
 import Base from '../Base/Base';
 import BaseInput from '../BaseInput/BaseInput';
@@ -11,25 +12,65 @@ import './Select.scss';
 type SelectProps = CommonProps & SelectField;
 
 const b = formGeneratorCn('select');
-const Select = ({
-    title,
-    name,
-    options,
-    when,
-    content,
-    onUpdate,
-    hasClear,
-    defaultValue,
-    placeholder,
-    multiple,
-}: SelectProps) => {
-    const stored = getValueByPath(content, name) ?? defaultValue;
+const Select = (props: SelectProps) => {
+    const {
+        title,
+        name,
+        options,
+        when,
+        content,
+        onUpdate,
+        hasClear,
+        defaultValue,
+        placeholder,
+        multiple,
+        disabledWhen,
+        unsetOnClear,
+    } = props;
+    const disabled = Boolean(disabledWhen && matchesConditions(content, disabledWhen));
+    const resolvedOptions = options.map((option) => ({
+        value: option.value,
+        content: option.content || option.value,
+        disabled: Boolean(option.disabledWhen && matchesConditions(content, option.disabledWhen)),
+    }));
+    const selected = getValueByPath(content, name) ?? defaultValue;
+
     let value: string[] = [];
     if (multiple) {
-        value = Array.isArray(stored) ? stored : [];
-    } else if (stored !== undefined && stored !== null && stored !== '') {
-        value = [String(stored)];
+        value = Array.isArray(selected) ? selected : [];
+    } else if (selected !== undefined && selected !== null && selected !== '') {
+        value = [String(selected)];
+    } else if (unsetOnClear && options.some((option) => option.value === '')) {
+        value = [''];
     }
+
+    const handleUpdate = (nextValue: string[]) => {
+        const [first] = nextValue;
+        if (
+            disabled ||
+            nextValue.some((item) =>
+                resolvedOptions.some(
+                    (option) => option.value === item && option.disabled && !value.includes(item),
+                ),
+            )
+        ) {
+            return;
+        }
+        const shouldUnset = unsetOnClear && (nextValue.length === 0 || (!multiple && first === ''));
+        if (shouldUnset) {
+            onUpdate(name, undefined, {unset: true});
+        } else if (multiple) {
+            onUpdate(name, nextValue);
+        } else {
+            onUpdate(name, first ?? '');
+        }
+        if (!multiple) {
+            const clearField = options.find((option) => option.value === first)?.clearField;
+            if (clearField) {
+                onUpdate(clearField, undefined, {unset: true});
+            }
+        }
+    };
 
     return (
         <Base
@@ -41,22 +82,12 @@ const Select = ({
         >
             <BaseInput title={title}>
                 <SelectUIKIT
+                    placeholder={placeholder || 'Not selected'}
                     name={name}
                     multiple={multiple}
-                    options={options.map((option) => ({
-                        value: option.value,
-                        content: option.content || option.value,
-                    }))}
-                    placeholder={placeholder || 'Not selected'}
-                    onUpdate={(v) => {
-                        if (multiple) {
-                            onUpdate(name, v);
-                        } else if (v.length > 0) {
-                            onUpdate(name, v[0]);
-                        } else {
-                            onUpdate(name, '');
-                        }
-                    }}
+                    options={resolvedOptions}
+                    disabled={disabled}
+                    onUpdate={handleUpdate}
                     value={value}
                     hasClear={hasClear}
                     className={b()}

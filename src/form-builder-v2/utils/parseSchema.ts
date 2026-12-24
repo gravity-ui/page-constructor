@@ -6,6 +6,8 @@ const VALID_TYPES = new Set([
     'textArea',
     'markdownEditor',
     'select',
+    'aspectRatio',
+    'gravityIcon',
     'segmentedRadioGroup',
     'switch',
     'colorInput',
@@ -22,6 +24,8 @@ const TYPES_REQUIRING_NAME = new Set([
     'textArea',
     'markdownEditor',
     'select',
+    'aspectRatio',
+    'gravityIcon',
     'segmentedRadioGroup',
     'switch',
     'colorInput',
@@ -41,6 +45,26 @@ const validateTextField = (obj: Record<string, unknown>, here: string): void => 
     }
 };
 
+const validateDefaultValue = (
+    {type, multiple, defaultValue}: Record<string, unknown>,
+    here: string,
+): void => {
+    if (defaultValue === undefined) {
+        return;
+    }
+
+    if (type === 'textListInput' || (type === 'select' && multiple === true)) {
+        if (
+            !Array.isArray(defaultValue) ||
+            !defaultValue.every((value) => typeof value === 'string')
+        ) {
+            throw new Error(`${here}: "defaultValue" must be an array of strings`);
+        }
+    } else if (type === 'select' && typeof defaultValue !== 'string') {
+        throw new Error(`${here}: "defaultValue" must be a string`);
+    }
+};
+
 const validateField = (obj: Record<string, unknown>, here: string): void => {
     const type = obj.type as string;
 
@@ -50,6 +74,10 @@ const validateField = (obj: Record<string, unknown>, here: string): void => {
 
     if (TEXT_FIELD_TYPES.has(type)) {
         validateTextField(obj, here);
+    }
+
+    if (type === 'aspectRatio' && typeof obj.title !== 'string') {
+        throw new Error(`${here}: field of type "${type}" requires "title" string`);
     }
 
     if (TYPES_WITH_OPTIONS.has(type)) {
@@ -70,18 +98,7 @@ const validateField = (obj: Record<string, unknown>, here: string): void => {
     if (type === 'select' && obj.multiple !== undefined && typeof obj.multiple !== 'boolean') {
         throw new Error(`${here}: "multiple" must be a boolean`);
     }
-    if (obj.defaultValue !== undefined) {
-        if (type === 'textListInput' || (type === 'select' && obj.multiple === true)) {
-            if (
-                !Array.isArray(obj.defaultValue) ||
-                !obj.defaultValue.every((value) => typeof value === 'string')
-            ) {
-                throw new Error(`${here}: "defaultValue" must be an array of strings`);
-            }
-        } else if (type === 'select' && typeof obj.defaultValue !== 'string') {
-            throw new Error(`${here}: "defaultValue" must be a string`);
-        }
-    }
+    validateDefaultValue(obj, here);
 
     if (type === 'text' && typeof obj.text !== 'string') {
         throw new Error(`${here}: field of type "text" requires "text" string`);

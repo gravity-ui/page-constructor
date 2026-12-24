@@ -4,6 +4,7 @@ import {blockTransform} from '../../../../.storybook/utils';
 import CardLayout from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {Grid} from '../../../gravity-blocks/grid';
 import {
     CardLayoutBlockModel,
@@ -23,9 +24,6 @@ export default {
         backgroundColor: {
             control: {type: 'color'},
         },
-    },
-    parameters: {
-        inputs: form,
     },
 } as Meta;
 
@@ -87,6 +85,9 @@ export const ControlPosition = ControlPositionTemplate.bind([]);
 export const Size = VariousTemplate.bind([]);
 
 Default.args = data.default as ImageCardModel;
+Default.parameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
 
 Margins.args = data.margins.map((marginData) => ({
     ...data.default,

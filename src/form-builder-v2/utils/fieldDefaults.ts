@@ -14,6 +14,10 @@ export const createDefaultField = (type: BuilderFieldType, name: string, id: str
             return {type, name, title: 'Switch', id};
         case 'colorInput':
             return {type, name, title: 'Color', defaultValue: '#000000', id};
+        case 'aspectRatio':
+            return {type, name, title: 'Ratio', id};
+        case 'gravityIcon':
+            return {type, name, id};
         case 'select':
             return {
                 type,

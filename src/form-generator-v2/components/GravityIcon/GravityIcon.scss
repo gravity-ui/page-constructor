@@ -1,0 +1,47 @@
+.pc-fg-gravity-icon {
+    &__selected,
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    &__icon {
+        display: flex;
+        height: 100%;
+        justify-content: center;
+    }
+
+    &__search-icon {
+        margin-inline-start: 8px;
+        color: var(--g-color-text-secondary);
+    }
+
+    &__popup {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+
+        .g-select-list {
+            max-height: 100px;
+            margin: 0;
+        }
+
+        [role='listbox'] {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 5px;
+            width: 100%;
+        }
+
+        [role='option'] {
+            border-radius: var(--g-border-radius-m);
+        }
+
+        .g-select-list__option {
+            justify-content: center;
+            padding: 0;
+        }
+    }
+}

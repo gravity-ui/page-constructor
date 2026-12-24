@@ -34,7 +34,10 @@ Ask the user (or infer from context) which of the three kinds they want:
 | **Sub-block** | `src/sub-blocks/<Name>/` | BasicCard, Quote, Divider | `blocks` (namespaced config) |
 | **Component** | `src/components/<Name>/` | Button, Title, Image      | nothing (imported directly)  |
 
-For an editor form on an existing block, preserve its directory, types and registrations; extend the existing config instead of scaffolding a duplicate entity. Read [references/forms.md](references/forms.md) and the current form/config first.
+For a standalone editor form on an existing component, use
+`page-constructor-form-creator` at `.agents/skills/page-constructor-form-creator/SKILL.md`. Forms
+shipped with a new block/sub-block remain part of this workflow; read
+[references/forms.md](references/forms.md).
 
 Then **before writing files**:
 
@@ -70,7 +73,7 @@ Blocks/sub-blocks use the following structure; some existing card configs use `.
     <Name>.mdx
 ```
 
-`index.ts` exports a config, not the React component. Its `schema.inputs` references `form`, `schema.default` references `defaultValue`, and `schema.previewImg` references the icon. This `schema` property is editor metadata, not an AJV JSON schema, and remains required for new configs. New entities do not create `schema.ts`, AJV registrations or `index_deprecated.ts`. Preserve existing old aliases and AJV schemas when maintaining old blocks. Write a new form as valid `Fields` descriptors, using Media as the main example. Banner and BackgroundCard currently generate descriptors from their existing AJV schemas; preserve such existing form dependencies without creating a new AJV schema solely for form generation. A namespaced content discriminator does not require a new package export in `package.json`.
+`index.ts` exports a config, not the React component. Its `schema.inputs` references `form`, `schema.default` references `defaultValue`, and `schema.previewImg` references the icon. This `schema` property is editor metadata, not an AJV JSON schema, and remains required for new configs. New entities do not create `schema.ts`, AJV registrations or `index_deprecated.ts`. Preserve existing old aliases and AJV schemas when maintaining old blocks. Write a new form as valid `Fields` descriptors, using Media as the main example. Inspect existing form dependencies before editing. Preserve legacy schemas without creating a new AJV schema solely for form generation. A namespaced content discriminator does not require a new package export in `package.json`.
 
 ### 3. Wire it up
 

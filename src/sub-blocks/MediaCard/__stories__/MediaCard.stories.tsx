@@ -1,6 +1,7 @@
 import {Meta, StoryFn} from '@storybook/react';
 
 import {blockTransform} from '../../../../.storybook/utils';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {MediaCardModel, MediaCardProps} from '../../../models';
 import MediaCard from '../MediaCard';
 import {form} from '../form';
@@ -16,7 +17,7 @@ export default {
         },
     },
     parameters: {
-        inputs: form,
+        inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
     },
 } as Meta;
 

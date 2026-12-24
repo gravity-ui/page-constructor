@@ -19,7 +19,6 @@ const preview: Preview = {
     decorators: [withLang, withMobile, withContextProvider, withPageConstructorProvider],
 
     parameters: {
-        inputs: {disable: true},
         resultPanel: {disable: true},
         layout: 'fullscreen',
         docs: {

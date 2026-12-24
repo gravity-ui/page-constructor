@@ -1,6 +1,8 @@
 import type {
+    AspectRatioField,
     ColorField,
     DividerField,
+    GravityIconField,
     MarkdownEditorField,
     SectionField,
     SegmentedRadioGroupField,
@@ -15,6 +17,8 @@ type LeafField =
     | TextField
     | MarkdownEditorField
     | SelectField
+    | AspectRatioField
+    | GravityIconField
     | TextListField
     | SegmentedRadioGroupField
     | Text

@@ -16,7 +16,7 @@ import {
     sectionHasContentData,
 } from '../../utils/fields';
 import Base from '../Base/Base';
-import Fields from '../Fields/Fields';
+import Fields, {FieldsContent} from '../Fields/Fields';
 
 import {SectionOpenContext} from './SectionOpenContext';
 
@@ -46,22 +46,13 @@ const Section = ({
 }: SectionProp) => {
     const isGroupMode = index !== undefined;
 
-    const parentContext = React.useContext(SectionOpenContext);
-    const nestingLevel = parentContext?.nestingLevel ?? 0;
+    const {nestingLevel} = React.useContext(SectionOpenContext);
 
     // --- Static section state ---
-    const [isOpened, setOpened] = React.useState(opened);
+    const [isOpened, setOpened] = React.useState(opened ?? isGroupMode);
     const [confirmDialogOpen, setConfirmDialogOpen] = React.useState(false);
     const hasData = sectionHasContentData(fields, content);
     const showArrowTogler = hasData || isOpened;
-
-    const handleConfirmClear = () => {
-        if (onUpdate) {
-            clearSectionFormContent(fields, onUpdate);
-        }
-        setConfirmDialogOpen(false);
-        setOpened(false);
-    };
 
     // --- Group mode state ---
     const [rowKeys, setRowKeys] = React.useState<string[]>([]);
@@ -113,12 +104,33 @@ const Section = ({
         fields ? JSON.parse(JSON.stringify(fields).replaceAll(`{{${index}}}`, String(i))) : fields;
 
     const handleAdd = () => {
+        if (rowKeys.length === 0) {
+            setOpened(true);
+        }
         if (arrayPath && onUpdate) {
-            const next = Array.isArray(valuesInside) ? [...valuesInside, {}] : [{}];
+            const itemPath = `${arrayPath}[{{${index}}}]`;
+            const isTextItem = fields.some(
+                (field) => field.type === 'textInput' && field.name === itemPath,
+            );
+            const newItem = isTextItem ? '' : {};
+            const next = Array.isArray(valuesInside) ? [...valuesInside, newItem] : [newItem];
             onUpdate(arrayPath, next);
             return;
         }
         setRowKeys((prev) => [...prev, makeRowKey()]);
+    };
+
+    const handleConfirmClear = () => {
+        if (isGroupMode) {
+            if (arrayPath && onUpdate) {
+                onUpdate(arrayPath, undefined, {unset: true});
+            }
+            setRowKeys([]);
+        } else if (onUpdate) {
+            clearSectionFormContent(fields, content, onUpdate);
+        }
+        setConfirmDialogOpen(false);
+        setOpened(false);
     };
 
     const deleteItem = (itemIndex: number) => () => {
@@ -145,19 +157,46 @@ const Section = ({
         setRowKeys((prev) => prev.filter((_key, keyIndex) => keyIndex !== itemIndex));
     };
 
+    const clearControl = (
+        <React.Fragment>
+            <div className={b('dropdown', {opened: isOpened})}>
+                <DropdownMenu
+                    icon={<Icon data={EllipsisVertical} width={16} height={16} />}
+                    items={[
+                        {
+                            text: 'Clear all fields',
+                            action: () => setConfirmDialogOpen(true),
+                        },
+                    ]}
+                />
+            </div>
+            <Dialog open={confirmDialogOpen} onClose={() => setConfirmDialogOpen(false)} size="s">
+                <Dialog.Header caption="Clear all fields in this block?" />
+                <Dialog.Body>
+                    <Text variant="body-1">
+                        All field values will be deleted, and the block settings will be reset to
+                        their default state.
+                    </Text>
+                </Dialog.Body>
+                <Dialog.Footer
+                    textButtonApply="Approve"
+                    textButtonCancel="Cancel"
+                    onClickButtonApply={handleConfirmClear}
+                    onClickButtonCancel={() => setConfirmDialogOpen(false)}
+                />
+            </Dialog>
+        </React.Fragment>
+    );
+
     // --- Group mode render ---
     if (isGroupMode) {
         const hasGroupLabel = Boolean(title);
         const isEmpty = rowKeys.length === 0;
-        const isGroupOpen = isOpened ?? true;
         const resolvedItemTitle = (i: number) => {
             const src = itemTitle || title;
             return src ? src.replaceAll(`{{${index}}}`, String(i)) : undefined;
         };
-        const labelTemplate = itemTitle || title;
-        const addButtonLabel = labelTemplate
-            ? labelTemplate.replaceAll(`{{${index}}}`, String(rowKeys.length))
-            : 'Add';
+        const addButtonLabel = resolvedItemTitle(rowKeys.length) ?? 'Add';
 
         const renderItem = (rowKey: string, rowIndex: number) => {
             const cardTitle = resolvedItemTitle(rowIndex);
@@ -168,7 +207,11 @@ const Section = ({
                             {cardTitle}
                         </Text>
                     )}
-                    <Button view="flat" onClick={deleteItem(rowIndex)}>
+                    <Button
+                        view="flat"
+                        aria-label={cardTitle ? `Remove ${cardTitle}` : 'Remove item'}
+                        onClick={deleteItem(rowIndex)}
+                    >
                         <Icon width={16} height={16} data={TrashBin} />
                     </Button>
                 </div>
@@ -207,7 +250,7 @@ const Section = ({
                             >
                                 {!isEmpty && (
                                     <ArrowToggle
-                                        direction={isGroupOpen ? 'top' : 'bottom'}
+                                        direction={isOpened ? 'top' : 'bottom'}
                                         className={b('arrow')}
                                     />
                                 )}
@@ -216,11 +259,12 @@ const Section = ({
                                 </Text>
                                 {isEmpty && <Plus width={16} height={16} className={b('plus')} />}
                             </button>
+                            {!isEmpty && clearControl}
                         </div>
                     )}
                     <div
                         className={b('children', {
-                            opened: !isEmpty && (!hasGroupLabel || isGroupOpen),
+                            opened: !isEmpty && (!hasGroupLabel || isOpened),
                         })}
                     >
                         <div className={b('children-inner')}>
@@ -234,6 +278,14 @@ const Section = ({
                         </div>
                     </div>
                 </div>
+            </Base>
+        );
+    }
+
+    if (!title) {
+        return (
+            <Base when={when} content={content}>
+                <FieldsContent fields={fields} content={content} onUpdate={onUpdate} />
             </Base>
         );
     }
@@ -261,22 +313,12 @@ const Section = ({
                                 {title}
                             </Text>
                         </button>
-                        <div className={b('dropdown', {opened: isOpened})}>
-                            <DropdownMenu
-                                icon={<Icon data={EllipsisVertical} width={16} height={16} />}
-                                items={[
-                                    {
-                                        text: 'Clear all fields',
-                                        action: () => setConfirmDialogOpen(true),
-                                    },
-                                ]}
-                            />
-                        </div>
+                        {clearControl}
                     </div>
                     <div className={b('children', {opened: isOpened})}>
                         <div className={b('children-inner')}>
                             <SectionOpenContext.Provider
-                                value={{isOpen: isOpened ?? false, nestingLevel: nestingLevel + 1}}
+                                value={{isOpen: isOpened, nestingLevel: nestingLevel + 1}}
                             >
                                 <Fields
                                     className={b('fields')}
@@ -288,25 +330,6 @@ const Section = ({
                         </div>
                     </div>
                 </div>
-                <Dialog
-                    open={confirmDialogOpen}
-                    onClose={() => setConfirmDialogOpen(false)}
-                    size="s"
-                >
-                    <Dialog.Header caption="Clear all fields in this block?" />
-                    <Dialog.Body>
-                        <Text variant="body-1">
-                            All field values will be deleted, and the block settings will be reset
-                            to their default state.
-                        </Text>
-                    </Dialog.Body>
-                    <Dialog.Footer
-                        textButtonApply="Approve"
-                        textButtonCancel="Cancel"
-                        onClickButtonApply={handleConfirmClear}
-                        onClickButtonCancel={() => setConfirmDialogOpen(false)}
-                    />
-                </Dialog>
             </React.Fragment>
         </Base>
     );

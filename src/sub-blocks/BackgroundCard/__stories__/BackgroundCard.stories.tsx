@@ -4,6 +4,7 @@ import {blockTransform} from '../../../../.storybook/utils';
 import CardLayout, {CardLayoutBlockProps} from '../../../blocks/CardLayout/CardLayout';
 import {BlockBase} from '../../../components';
 import {ConstructorRow} from '../../../containers/PageConstructor/components/ConstructorRow';
+import {blockBaseExtension} from '../../../gravity-blocks';
 import {Grid} from '../../../gravity-blocks/grid';
 import {BackgroundCardModel, BackgroundCardProps, CardLayoutBlockModel} from '../../../models';
 import BackgroundCard from '../BackgroundCard';
@@ -22,9 +23,6 @@ export default {
             control: {type: 'radio', labels: {undefined: 'default'}},
             options: [undefined, 'dark', 'light'],
         },
-    },
-    parameters: {
-        inputs: form,
     },
 } as Meta;
 
@@ -96,6 +94,9 @@ export const WithUrl = CardThemesTemplate.bind([]);
 export const ControlPosition = ControlPositionTemplate.bind([]);
 
 Default.args = data.default as BackgroundCardProps;
+Default.parameters = {
+    inputs: [...(blockBaseExtension().settings.blockInputs ?? []), ...form],
+};
 
 VariousContent.args = data.props as BackgroundCardModel[];
 VariousContent.parameters = {
