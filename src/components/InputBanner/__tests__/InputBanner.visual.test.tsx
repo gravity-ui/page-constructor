@@ -15,6 +15,46 @@ import {
 } from './helpers';
 
 test.describe('InputBanner', () => {
+    test('shrinks the card and fades between panels on submit', async ({mount, page}) => {
+        await page.setViewportSize({width: 415, height: 900});
+        const banner = await mount(<Default />);
+        const card = banner.locator('.pc-input-banner__card');
+        await page.evaluate(() => document.fonts.ready);
+        await banner.locator('input[type="email"]').fill('reader@example.com');
+        await banner.locator('.g-checkbox__indicator').click();
+
+        const transitionState = await card.evaluate(async (element) => {
+            const before = element.getBoundingClientRect().height;
+            element.querySelector('form')?.requestSubmit();
+            await Promise.resolve();
+
+            const panels = Array.from(element.querySelectorAll('.pc-input-banner__panel'));
+            const transitions = panels.flatMap((panel) => panel.getAnimations());
+            const crossfadeTime = 125;
+            for (const transition of transitions) {
+                transition.currentTime = crossfadeTime;
+            }
+            const middle = element.getBoundingClientRect().height;
+            const opacities = panels.map((panel) => Number(getComputedStyle(panel).opacity));
+            transitions.forEach((transition) => transition.finish());
+            const after = element.getBoundingClientRect().height;
+            return {before, middle, after, opacities};
+        });
+
+        expect(transitionState.middle).toBeLessThan(transitionState.before);
+        expect(transitionState.middle).toBeGreaterThan(transitionState.after);
+        for (const opacity of transitionState.opacities) {
+            expect(opacity).toBeGreaterThan(0);
+            expect(opacity).toBeLessThan(1);
+        }
+
+        await page.emulateMedia({reducedMotion: 'reduce'});
+        await banner.locator('.pc-input-banner__button_success').click();
+        expect(await card.evaluate((element) => element.getBoundingClientRect().height)).toBe(
+            transitionState.before,
+        );
+    });
+
     test('keeps a longer submit button inside the form', async ({mount, page}) => {
         await page.setViewportSize({width: 1368, height: 900});
         await mount(<LongButton />);
@@ -95,10 +135,10 @@ test.describe('InputBanner', () => {
         await expect(brandTitle).toHaveCSS('color', white);
         await expect(brandPanel.locator('.pc-content__text .yfm p')).toHaveCSS('color', white);
         await expect(brandPanel.locator('.g-text-input__content')).toHaveCSS('border-color', white);
-        const checkboxBorder = await brandPanel
-            .locator('.g-checkbox__indicator')
-            .evaluate((indicator) => getComputedStyle(indicator, '::before').borderColor);
-        expect(checkboxBorder).toBe(white);
+        const checkbox = brandPanel.locator('.g-checkbox__indicator');
+        const checkboxBorder = () =>
+            checkbox.evaluate((indicator) => getComputedStyle(indicator, '::before').border);
+        expect(await checkboxBorder()).toBe(`1px solid ${white}`);
         const outlineCard = page.locator(
             '.pc-input-banner_background_outline .pc-input-banner__card',
         );
@@ -114,6 +154,11 @@ test.describe('InputBanner', () => {
 
         await defaultDelay();
         await expectScreenshot({skipTheme: 'dark'});
+
+        await checkbox.click();
+        await page.mouse.move(0, 0);
+        expect(await checkboxBorder()).toBe(`1px solid ${white}`);
+        await expect(checkbox.locator('.g-checkbox__icon')).toHaveCSS('color', white);
 
         await contrastCard.evaluate((card: HTMLElement) =>
             card.style.setProperty('--pc-color-base-contrast', '#123456'),

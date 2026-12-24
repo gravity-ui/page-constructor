@@ -29,6 +29,14 @@ $block: '.#{$ns}input-banner';
         background-color: var(--g-color-base-brand);
     }
 
+    &_background_brand &__checkbox:not(.g-checkbox_disabled) {
+        --g-color-text-brand-contrast: var(--g-color-text-light-primary);
+
+        .g-checkbox__indicator::before {
+            border: 1px solid var(--g-color-text-light-primary);
+        }
+    }
+
     &_background_brand &__theme.g-root_theme_dark,
     &_background_contrast &__theme.g-root_theme_dark,
     &_background_dark &__theme {
@@ -64,36 +72,30 @@ $block: '.#{$ns}input-banner';
         --g-color-text-light-primary: var(--g-color-private-white-1000-solid);
     }
 
-    &__panels {
-        display: grid;
-        grid-template-rows: 1fr 0fr;
-        transition: grid-template-rows 350ms $ease-out-cubic;
-    }
-
-    &_state_success &__panels {
-        grid-template-rows: 0fr 1fr;
-    }
-
     &__panel {
+        display: grid;
+        grid-template-rows: 1fr;
+        align-items: start;
+
+        &[aria-hidden='true'] {
+            grid-template-rows: 0fr;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    &__panel_success {
+        align-items: end;
+    }
+
+    &__layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 420px;
         align-items: center;
         column-gap: 72px;
         min-height: 0;
         overflow: hidden;
-        transition: opacity 250ms ease;
-    }
-
-    &__panel_success {
-        opacity: 0;
-    }
-
-    &_state_success &__panel_default {
-        opacity: 0;
-    }
-
-    &_state_success &__panel_success {
-        opacity: 1;
     }
 
     &__content,
@@ -189,7 +191,7 @@ $block: '.#{$ns}input-banner';
     }
 
     @media (max-width: map-get($gridBreakpoints, 'lg') - 1) {
-        &__panel {
+        &__layout {
             grid-template-columns: minmax(0, 1fr);
             row-gap: $indentM;
         }
@@ -229,10 +231,20 @@ $block: '.#{$ns}input-banner';
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        &__panels,
+    @media (prefers-reduced-motion: no-preference) {
         &__panel {
-            transition: none;
+            $heightTransition: grid-template-rows 250ms $ease-out-cubic 100ms;
+
+            transition:
+                $heightTransition,
+                opacity 200ms ease-in-out 100ms;
+
+            &[aria-hidden='true'] {
+                transition:
+                    $heightTransition,
+                    opacity 150ms ease-in-out,
+                    visibility 150ms;
+            }
         }
     }
 }

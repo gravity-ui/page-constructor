@@ -86,8 +86,8 @@ export const InputBanner = ({
                 data-qa={qa && `${qa}-card`}
             >
                 <ThemeProvider theme={resolvedTheme} scoped rootClassName={b('theme')}>
-                    <div className={b('panels')}>
-                        <div className={b('panel', {default: true})} aria-hidden={isSuccess}>
+                    <div className={b('panel', {default: true})} aria-hidden={isSuccess}>
+                        <div className={b('layout')}>
                             <Content
                                 className={b('content')}
                                 title={content.title}
@@ -129,12 +129,10 @@ export const InputBanner = ({
                                 )}
                             </form>
                         </div>
+                    </div>
+                    <div className={b('panel', {success: true})} aria-hidden={!isSuccess}>
                         {successContent && (
-                            <div
-                                className={b('panel', {success: true})}
-                                aria-hidden={!isSuccess}
-                                role="status"
-                            >
+                            <div className={b('layout')} role="status">
                                 <Content
                                     className={b('content')}
                                     title={successContent.title}

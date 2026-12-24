@@ -7,7 +7,7 @@ import {useTheme} from '../../../context/theme';
 import {Theme as PageTheme} from '../../../models/common';
 import {getThemedValue} from '../../../utils';
 import InputBanner from '../InputBanner';
-import type {InputBannerProps} from '../types';
+import type {InputBannerProps, InputBannerState} from '../types';
 
 import data from './data.json';
 
@@ -56,6 +56,7 @@ const formatContent = <T extends InputBannerProps['content']>(content: T) => ({
 });
 
 export const BannerExample = (args: InputBannerProps) => {
+    const [state, setState] = React.useState<InputBannerState>('default');
     const pageTheme = useTheme();
     const {content, successContent, background = 'base', theme = 'default'} = args;
     const hasDarkOutline =
@@ -72,7 +73,19 @@ export const BannerExample = (args: InputBannerProps) => {
     const props = {...args, content: formatContent(content), style};
 
     const example = successContent ? (
-        <InputBanner {...props} successContent={formatContent(successContent)} />
+        <InputBanner
+            {...props}
+            state={args.state ?? state}
+            onSubmit={args.onSubmit ?? (() => setState('success'))}
+            successContent={{
+                ...formatContent(successContent),
+                button: successContent.button && {
+                    ...successContent.button,
+                    ...(background === 'brand' && {theme: args.button.theme}),
+                    onClick: successContent.button.onClick ?? (() => setState('default')),
+                },
+            }}
+        />
     ) : (
         <InputBanner {...props} />
     );
