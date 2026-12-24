@@ -12,6 +12,7 @@ import type {InputBannerProps} from '../types';
 import data from './data.json';
 
 export const contentSizes = ['xl', 'l', 'm', 's'] as const;
+const lightBackgroundColor = '#e7ebf4';
 export const darkBackgroundColor = '#262626';
 export const monochromeButton = {text: data.default.submitText, theme: 'monochrome'} as const;
 
@@ -64,9 +65,10 @@ export const BannerExample = (args: InputBannerProps) => {
         theme === 'default' &&
         pageTheme === PageTheme.Dark &&
         getThemedValue(background, pageTheme) === 'base';
-    const style = hasDarkBase
-        ? {'--pc-color-base-neutral': darkBackgroundColor, ...args.style}
-        : args.style;
+    const style = {
+        '--pc-color-base-neutral': hasDarkBase ? darkBackgroundColor : lightBackgroundColor,
+        ...args.style,
+    };
     const props = {...args, content: formatContent(content), style};
 
     const example = successContent ? (

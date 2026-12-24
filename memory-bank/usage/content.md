@@ -23,6 +23,8 @@ graph TD
 
     %% Components that use Content
     MediaBaseContent[MediaBaseContent Component]
+    PromoBannerL[PromoBannerL Component]
+    PromoBannerM[PromoBannerM Component]
 
     %% Sub-blocks that use Content
     BasicCard[BasicCard Sub-block]
@@ -42,6 +44,8 @@ graph TD
 
     %% Usage relationships - Components
     MediaBaseContent --> Content
+    PromoBannerL --> Content
+    PromoBannerM --> Content
 
     %% Usage relationships - Sub-blocks
     BasicCard --> Content

@@ -65,6 +65,14 @@ Renders a two-column block: a content panel on the left (title, text, links, but
 | `link`             | `LinkProps`        | —        | Link rendered below the text.                    |
 | `listStyle`        | `'dash' \| 'disk'` | `'dash'` | Marker style for lists inside the text.          |
 
+### Headings inside expanded items
+
+Markdown headings in an item's `text` have anchor buttons that appear on hover or keyboard focus. Copying the heading's URL and showing a confirmation follow the application's shared YFM integration, just like in Content.
+
+Use a custom ID, for example `### Installation {#foldable-installation}`, to link to a heading via `#foldable-installation`. Keep heading IDs unique within the page.
+
+Opening a URL with a heading's hash automatically expands its item and scrolls to the heading after the opening animation. Hash changes on the current page work the same way.
+
 ### Common properties
 
 Inherits common block properties: `anchor`, `visible`, `indent` (`{top?, bottom?}`), `qa`, `className`, `animated`, `theme` (`'light' | 'dark'`), `when`, `context`. See the root README for details.
