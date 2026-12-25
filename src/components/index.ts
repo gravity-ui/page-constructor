@@ -26,6 +26,7 @@ export {default as Icon} from './Icon/Icon';
 export {default as Image} from './Image/Image';
 export {default as ImageBase} from './ImageBase/ImageBase';
 export {default as InfoLineBanner} from './InfoLineBanner/InfoLineBanner';
+export {default as InputBanner} from './InputBanner/InputBanner';
 export {default as InnerForm} from './InnerForm/InnerForm';
 export {default as Link} from './Link/Link';
 export {default as Links} from './Links/Links';

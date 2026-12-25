@@ -13,6 +13,8 @@ The Page Constructor library is currently focused on providing a comprehensive s
 
 Recent development has focused on:
 
+- **InputBanner Component**: Added a configurable form banner with responsive light/dark layouts and a controlled, animated success state.
+
 - **CardBanner component**: Added a vertical banner card with themed imagery, four content sizes, optional actions, and five background palettes.
 
 - **PromoBanner**: Split the L/M layouts into independent `PromoBannerL` and `PromoBannerM` implementations in one folder, with shared types/utilities/styles, separate Storybook groups, and independent XL/L/M/S content sizes. No base renderer or `layout` prop. Replaced `variant` with `background`, accepting four CSS presets, CSS color strings, and `{light, dark}` string values; custom text follows the page theme with no `textColor` override. The palette comparison story is now `Background`.
