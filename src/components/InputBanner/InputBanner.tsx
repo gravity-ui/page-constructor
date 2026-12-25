@@ -86,7 +86,11 @@ export const InputBanner = ({
                 data-qa={qa && `${qa}-card`}
             >
                 <ThemeProvider theme={resolvedTheme} scoped rootClassName={b('theme')}>
-                    <div className={b('panel', {default: true})} aria-hidden={isSuccess}>
+                    <fieldset
+                        className={b('panel', {default: true})}
+                        aria-hidden={isSuccess}
+                        disabled={isSuccess}
+                    >
                         <div className={b('layout')}>
                             <Content
                                 className={b('content')}
@@ -104,7 +108,6 @@ export const InputBanner = ({
                                         size={input.size ?? 'xl'}
                                         name={inputName}
                                         onUpdate={handleInputUpdate}
-                                        disabled={isSuccess || input.disabled}
                                     />
                                     <Button
                                         {...button}
@@ -113,7 +116,6 @@ export const InputBanner = ({
                                         extraProps={{
                                             ...button.extraProps,
                                             type: 'submit',
-                                            disabled: isSuccess || button.extraProps?.disabled,
                                         }}
                                     />
                                 </div>
@@ -124,13 +126,16 @@ export const InputBanner = ({
                                         size={checkbox.size ?? 'xl'}
                                         name={checkboxName}
                                         onUpdate={handleCheckboxUpdate}
-                                        disabled={isSuccess || checkbox.disabled}
                                     />
                                 )}
                             </form>
                         </div>
-                    </div>
-                    <div className={b('panel', {success: true})} aria-hidden={!isSuccess}>
+                    </fieldset>
+                    <fieldset
+                        className={b('panel', {success: true})}
+                        aria-hidden={!isSuccess}
+                        disabled={!isSuccess}
+                    >
                         {successContent && (
                             <div className={b('layout')} role="status">
                                 <Content
@@ -153,15 +158,12 @@ export const InputBanner = ({
                                         extraProps={{
                                             ...successContent.button.extraProps,
                                             type: 'button',
-                                            disabled:
-                                                !isSuccess ||
-                                                successContent.button.extraProps?.disabled,
                                         }}
                                     />
                                 )}
                             </div>
                         )}
-                    </div>
+                    </fieldset>
                 </ThemeProvider>
             </div>
         </div>

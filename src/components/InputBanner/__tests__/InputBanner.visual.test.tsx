@@ -24,10 +24,20 @@ test.describe('InputBanner', () => {
         await banner.locator('.g-checkbox__indicator').click();
 
         const transitionState = await card.evaluate(async (element) => {
+            const input = element.querySelector('.g-text-input__content');
+            if (!input) {
+                throw new Error('InputBanner field was not rendered');
+            }
+            const inputColors = () => {
+                const {backgroundColor, borderColor, color} = getComputedStyle(input);
+                return {backgroundColor, borderColor, color};
+            };
+            const colorsBefore = inputColors();
             const before = element.getBoundingClientRect().height;
             element.querySelector('form')?.requestSubmit();
             await Promise.resolve();
 
+            const colorsOnSubmit = inputColors();
             const panels = Array.from(element.querySelectorAll('.pc-input-banner__panel'));
             const transitions = panels.flatMap((panel) => panel.getAnimations());
             const crossfadeTime = 125;
@@ -38,9 +48,12 @@ test.describe('InputBanner', () => {
             const opacities = panels.map((panel) => Number(getComputedStyle(panel).opacity));
             transitions.forEach((transition) => transition.finish());
             const after = element.getBoundingClientRect().height;
-            return {before, middle, after, opacities};
+            return {before, middle, after, opacities, colorsBefore, colorsOnSubmit};
         });
 
+        expect(transitionState.colorsOnSubmit).toEqual(transitionState.colorsBefore);
+        await expect(banner.locator('input[type="email"]')).toBeDisabled();
+        await expect(banner.locator('form button')).toBeDisabled();
         expect(transitionState.middle).toBeLessThan(transitionState.before);
         expect(transitionState.middle).toBeGreaterThan(transitionState.after);
         for (const opacity of transitionState.opacities) {

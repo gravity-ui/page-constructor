@@ -76,6 +76,10 @@ $block: '.#{$ns}input-banner';
         display: grid;
         grid-template-rows: 1fr;
         align-items: start;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
 
         &[aria-hidden='true'] {
             grid-template-rows: 0fr;
