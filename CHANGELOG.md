@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.3.0](https://github.com/gravity-ui/page-constructor/compare/v9.2.1...v9.3.0) (2026-12-25)
+
+
+### Features
+
+* **server:** collect images for preloading ([#1596](https://github.com/gravity-ui/page-constructor/issues/1596)) ([f0ce0f7](https://github.com/gravity-ui/page-constructor/commit/f0ce0f740ac367e8e3a150bb32d954609a03491d))
+* support xxl size in grid ([#1594](https://github.com/gravity-ui/page-constructor/issues/1594)) ([e02310e](https://github.com/gravity-ui/page-constructor/commit/e02310e7130a1cf1b56afc3ca37e800b8e970eb2))
+
 ## [9.2.1](https://github.com/gravity-ui/page-constructor/compare/v9.2.0...v9.2.1) (2026-12-18)
 
 
