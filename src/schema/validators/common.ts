@@ -1,4 +1,5 @@
 import {ImageProps} from '../../components/Image/schema';
+import {GridColumnSize} from '../../grid/types';
 import {
     CustomControlsButtonPositioning,
     CustomControlsType,
@@ -12,7 +13,7 @@ import {AnalyticsEvents} from './event';
 
 export const mediaDirection = ['media-content', 'content-media'];
 export const textSize = ['xs', 's', 'sm', 'm', 'l'];
-export const containerSizesArray = ['sm', 'md', 'lg', 'xl', 'all'];
+export const containerSizesArray = Object.values(GridColumnSize);
 export const sliderSizesArray = ['sm', 'md', 'lg', 'xl'];
 export const contentSizes = ['s', 'm', 'l', 'xl'];
 export const contentTextWidth = ['s', 'm', 'l'];

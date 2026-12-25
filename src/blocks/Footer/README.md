@@ -74,7 +74,7 @@ A configurable page footer assembled from optional floors: navigation columns, c
 | -------------------- | ------------------------------------------------------------------------------------------ | ------------------------------- | ------------------------------------------------------- |
 | `columns` _required_ | `Array<{title *required*, links *required*: LinkProps[]}>`                                 | —                               | Link columns.                                           |
 | `logo`               | `{image *required*: ImageProps \| {light, dark}, url?, alt?, placement?: 'left' \| 'top'}` | —                               | Optional footer logo. `placement` defaults to `'left'`. |
-| `colSizes`           | `{sm?, md?, lg?, xl?, all?}`                                                               | `{all: 6, sm: 4, md: 3, lg: 3}` | Grid sizes per column.                                  |
+| `colSizes`           | `{sm?, md?, lg?, xl?, xxl?, all?}`                                                         | `{all: 6, sm: 4, md: 3, lg: 3}` | Grid sizes per column.                                  |
 | `columnsPerRow`      | `number` (1–12)                                                                            | —                               | Switches to a fixed percentage-width-per-column layout. |
 
 ### `contacts` (FooterContacts)

@@ -58,7 +58,7 @@ Renders a set of tab buttons that switch between rich content panels. Each tab p
 | `direction`        | `'media-content' \| 'content-media'`                            | `'media-content'` | Column order within each tab panel on desktop.  |
 | `centered`         | `boolean`                                                       | —                 | Centers the title and the tab buttons row.      |
 | `contentSize`      | `'s' \| 'm' \| 'l' \| 'xl'`                                     | `'s'`             | Content/media scale used inside each tab panel. |
-| `tabsColSizes`     | `{sm?, md?, lg?, xl?, all?}` (values are column numbers `1–12`) | —                 | Grid column sizes for the tab buttons row.      |
+| `tabsColSizes`     | `{sm?, md?, lg?, xl?, xxl?, all?}` (column widths from 1 to 12) | —                 | Grid column sizes for the tab buttons row.      |
 | `animated`         | `boolean`                                                       | —                 | Enables an entrance/scroll animation.           |
 
 ### `items[]` (`TabsItem`)

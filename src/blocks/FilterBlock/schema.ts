@@ -2,6 +2,7 @@ import {
     AnimatableProps,
     BlockBaseProps,
     BlockHeaderProps,
+    containerSizesArray,
     containerSizesObject,
 } from '../../schema/validators/common';
 import {AnalyticsEventSchema} from '../../schema/validators/event';
@@ -64,10 +65,7 @@ export const FilterProps = {
             type: 'object',
             additionalProperties: false,
             properties: Object.fromEntries(
-                ['all', 'sm', 'md', 'lg', 'xl'].map((size) => [
-                    size,
-                    {type: 'integer', minimum: 1},
-                ]),
+                containerSizesArray.map((size) => [size, {type: 'integer', minimum: 1}]),
             ),
         },
         expandButtonText: {type: 'string'},

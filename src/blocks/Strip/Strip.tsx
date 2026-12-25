@@ -171,6 +171,7 @@ export const StripBlock = ({
               '--pc-strip-col-size-md': mdColumnSize,
               '--pc-strip-col-size-lg': lgColumnSize,
               '--pc-strip-col-size-xl': xlColumnSize,
+              '--pc-strip-col-size-xxl': colSizes.xxl ?? xlColumnSize,
           }
         : undefined;
     const hasMeasuredColumnSizes = Boolean(colSizes) && (layout === 'wrap' || viewportWidth > 0);

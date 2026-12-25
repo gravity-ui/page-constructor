@@ -151,13 +151,18 @@ Union type for all image formats
 
 # <a name="colSizes">`ColSizes`</a>
 
-grid width, the value ranges from 1 to 12 columns. If 12 columns, block takes up the entire width of the row
+Each value sets the width in columns, from 1 to 12. A value of 12 fills the row.
+Each setting applies until the next configured breakpoint.
 
 - `all: number` — On all screens.
-- `sm: number` — On a screen wider than 577px.
-- `md: number` — On a screen wider than 769px.
-- `lg: number` — On a screen wider than 1081px.
-- `xl: number` — On a screen wider than 1185px.
+- `sm: number` — From 577px.
+- `md: number` — From 769px.
+- `lg: number` — From 1081px.
+- `xl: number` — From 1185px.
+- `xxl: number` — From 1248px.
+
+For example, `{all: 12, xl: 4, xxl: 3}` fits one card per row below 1185px,
+three from 1185px to 1247px, and four from 1248px.
 
 ---
 

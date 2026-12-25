@@ -48,7 +48,7 @@ Renders a responsive grid of feature cards, each with an icon, title, text, an o
 | `title`       | `string \| TitleProps`                            | —                         | Block heading (string or [Title](?path=/docs/documentation-types--docs#title-block-title) options). |
 | `description` | `string`                                          | —                         | YFM subtitle shown under the title.                                                                 |
 | `items`       | `ExtendedFeaturesItem[]`                          | —                         | Array of feature cards (see below).                                                                 |
-| `colSizes`    | `{all?, sm?, md?, lg?, xl?}` (each `number` 1–12) | `{all: 12, sm: 6, md: 4}` | Column width per breakpoint for a single feature.                                                   |
+| `colSizes`    | `{all?, sm?, md?, lg?, xl?, xxl?}` (numbers 1–12) | `{all: 12, sm: 6, md: 4}` | Column width per breakpoint for a single feature.                                                   |
 | `animated`    | `boolean`                                         | —                         | Enables entrance animation for the block.                                                           |
 
 ### `ExtendedFeaturesItem`

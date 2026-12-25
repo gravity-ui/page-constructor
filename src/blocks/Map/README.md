@@ -46,7 +46,7 @@ A media-and-content block that embeds an interactive Yandex Map inside a card, p
 | `border`            | `'shadow' \| 'line' \| 'none'`       | —       | Map card border.                                                           |
 | `disableShadow`     | `boolean` (deprecated)               | —       | Use `border: 'none'` instead.                                              |
 | `mediaOnly`         | `boolean`                            | —       | Renders only the map, without content.                                     |
-| `mediaOnlyColSizes` | `{sm?, md?, lg?, xl?, all?}`         | —       | Column sizes when `mediaOnly` is `true`.                                   |
+| `mediaOnlyColSizes` | `{sm?, md?, lg?, xl?, xxl?, all?}`   | —       | Column sizes when `mediaOnly` is `true`.                                   |
 | `additionalInfo`    | `string` (YFM)                       | —       | Gray supplementary text.                                                   |
 | `links`             | `LinkProps[]`                        | —       | Array of link objects.                                                     |
 | `buttons`           | `ButtonProps[]`                      | —       | Array of button objects.                                                   |

@@ -111,8 +111,8 @@ breakpoints. An item can also specify `url`, `urlTitle`, and `target`. Setting t
 `var(--g-color-text-primary)`. With reduced-motion enabled, the marquee becomes a static wrapping
 list.
 
-`colSizes` follows the `CardLayout` contract. It accepts `all`, `sm`, `md`, `lg`, and `xl` values
-from 1 to 12; omitted breakpoints inherit the preceding value. Below the first configured
+`colSizes` follows the `CardLayout` contract. It accepts `all`, `sm`, `md`, `lg`, `xl`, and `xxl` values
+from 1 to 12. Omitted breakpoints inherit the preceding value. Below the first configured
 breakpoint, a card occupies all 12 columns.
 
 The marquee starts only when the original card row is wider than its viewport. A short row stays

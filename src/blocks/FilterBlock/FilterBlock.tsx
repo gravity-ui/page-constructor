@@ -4,11 +4,11 @@ import {Button} from '@gravity-ui/uikit';
 
 import {AnimateBlock, Title} from '../../components';
 import ButtonTabs, {ButtonTabsItemProps} from '../../components/ButtonTabs/ButtonTabs';
-import {BREAKPOINTS} from '../../constants';
+import {BREAKPOINTS, GRID_COLUMN_SIZES} from '../../constants';
 import {ConstructorItem} from '../../containers/PageConstructor/components/ConstructorItem';
 import {useWindowWidth} from '../../context/windowWidthContext';
 import {Col, Row} from '../../grid';
-import {GridColumnSize, GridColumnSizesType} from '../../grid/types';
+import {GridColumnSizesType} from '../../grid/types';
 import {useAnalytics} from '../../hooks';
 import {FilterBlockProps} from '../../models';
 import {block, getBlockKey} from '../../utils';
@@ -19,13 +19,6 @@ import {i18n} from './i18n';
 import './FilterBlock.scss';
 
 const b = block('filter-block');
-
-const GRID_COLUMN_SIZES = [
-    GridColumnSize.Sm,
-    GridColumnSize.Md,
-    GridColumnSize.Lg,
-    GridColumnSize.Xl,
-] as const;
 
 type ResponsiveValueParams = {
     values: GridColumnSizesType;

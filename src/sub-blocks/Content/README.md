@@ -47,7 +47,7 @@ Accepted as `textContent` of: `content-layout-block`.
 | `buttons`         | `ButtonProps[]`                                   | —                  | Array of [buttons](?path=/docs/documentation-types--docs#button).                                   |
 | `list`            | `ContentItem[]`                                   | —                  | Array of icon-content items (each requires `icon` or `gravityIcon`).                                |
 | `controlPosition` | `'default' \| 'bottom'`                           | `'default'`        | Position of buttons/links.                                                                          |
-| `colSizes`        | `{all?, sm?, md?, lg?, xl?}` (each `number` 1–12) | `{all: 12, sm: 8}` | Column width per breakpoint.                                                                        |
+| `colSizes`        | `{all?, sm?, md?, lg?, xl?, xxl?}` (numbers 1–12) | `{all: 12, sm: 8}` | Column width per breakpoint.                                                                        |
 
 ## Themed values
 

@@ -46,7 +46,7 @@ Accepted as a child of: `card-layout-block`, `slider-block`, `slider-old-block`.
 | `list`             | `ContentItem[]`                                   | —                   | Array of icon-content items (each requires `icon` or `gravityIcon`).                                   |
 | `border`           | `'line' \| 'shadow' \| 'none'`                    | —                   | Card border style. Overridden to `'none'` when `backgroundColor` is set or `theme` is not `default`.   |
 | `controlPosition`  | `'content' \| 'footer'`                           | `'content'`         | Position of buttons/links. `'footer'` only applies when `paddingBottom` is unset.                      |
-| `colSizes`         | `{all?, sm?, md?, lg?, xl?}` (each `number` 1–12) | `{all: 12, md: 12}` | Column width per breakpoint.                                                                           |
+| `colSizes`         | `{all?, sm?, md?, lg?, xl?, xxl?}` (numbers 1–12) | `{all: 12, md: 12}` | Column width per breakpoint.                                                                           |
 | `url`              | `string`                                          | —                   | Wraps the whole card in a link.                                                                        |
 | `urlTitle`         | `string`                                          | —                   | `title` attribute for the card link.                                                                   |
 | `background`       | `ImageObjectProps \| {light, dark}`               | —                   | Decorative background image (themed).                                                                  |

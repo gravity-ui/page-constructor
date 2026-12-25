@@ -17,6 +17,7 @@ export enum GridColumnSize {
     Md = 'md',
     Lg = 'lg',
     Xl = 'xl',
+    Xxl = 'xxl',
     All = 'all',
 }
 
