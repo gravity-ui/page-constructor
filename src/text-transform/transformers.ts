@@ -5,6 +5,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import shuffle from 'lodash/shuffle';
 
 import {ConstructorBlock, PageContent} from '../models/constructor';
+import {PreloadImage, PreloadImagesConfig, collectImages} from '../utils/collect-images';
 
 import {Transformer} from './common';
 import {BlocksConfig, config} from './config';
@@ -21,6 +22,7 @@ export type ContentTransformerProps = {
         customConfig?: {};
         vars?: ContentVariables;
         plugins?: MarkdownItPluginCb[];
+        preloadImages?: PreloadImagesConfig;
     };
 };
 
@@ -88,17 +90,29 @@ function transformBlock(
     return block;
 }
 
-export const contentTransformer = ({content, options}: ContentTransformerProps) => {
-    const {lang, customConfig = {}, vars, plugins = []} = options;
+type TransformedContent = {blocks: ConstructorBlock[]};
+
+export function contentTransformer(
+    props: ContentTransformerProps & {options: {preloadImages: PreloadImagesConfig}},
+): TransformedContent & {images: PreloadImage[]};
+export function contentTransformer(
+    props: ContentTransformerProps,
+): TransformedContent & {images?: PreloadImage[]};
+export function contentTransformer({content, options}: ContentTransformerProps) {
+    const {lang, customConfig = {}, vars, plugins = [], preloadImages} = options;
     const {blocks = []} = (
         vars ? filterContent(content as FilterableContent, vars) : content
     ) as PageContent;
 
-    const transformedBlocks = transformBlocks(blocks, lang, customConfig, {
-        plugins,
-    });
+    const result = {blocks: transformBlocks(blocks, lang, customConfig, {plugins})};
+    if (!preloadImages) {
+        return result;
+    }
 
-    return {
-        blocks: transformedBlocks,
-    };
-};
+    try {
+        return {...result, images: collectImages(result, preloadImages)};
+    } catch {
+        // A failed preload optimization must not prevent the page from rendering.
+        return {...result, images: []};
+    }
+}

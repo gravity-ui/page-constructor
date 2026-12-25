@@ -5,7 +5,7 @@ import {ProjectSettingsContext} from '../../context/projectSettingsContext';
 import {useImageSize} from '../../hooks';
 import {Device, ImageDeviceProps, ImageObjectProps, QAProps} from '../../models';
 import {getQaAttrubutes} from '../../utils';
-import {isCompressible} from '../../utils/imageCompress';
+import {checkWebP, isCompressible} from '../../utils/imageCompress';
 import ImageBase from '../ImageBase/ImageBase';
 
 export interface ImageProps extends Partial<ImageObjectProps>, Partial<ImageDeviceProps>, QAProps {
@@ -23,10 +23,6 @@ export interface DeviceSpecificFragmentProps extends QAProps {
     maxBreakpoint?: number;
     minBreakpoint?: number;
 }
-
-const checkWebP = (src: string) => {
-    return src.endsWith('.webp') ? src : src + '.webp';
-};
 
 export const EMPTY_IMG =
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiPjwvc3ZnPg==';

@@ -8,6 +8,53 @@ This chapter provides documentaion for server utilities for transforming content
 
 - createItemsParser: A flexible utility for transforming specific fields in complex data structures, supporting nested fields and arrays.
 
+## Collecting images for preloading
+
+Pass `options.preloadImages` to collect images from the final blocks after filtering and transformation. If you omit it, `contentTransformer` returns only `{blocks}` and skips image collection.
+
+If image collection fails, `contentTransformer` returns the transformed blocks and `images: []`. Errors from block transformation still propagate.
+
+```ts
+import {collectImages, contentTransformer} from '@gravity-ui/page-constructor/server';
+
+const {blocks, images} = contentTransformer({
+  content,
+  options: {lang: 'en', preloadImages: {limit: 3}},
+});
+```
+
+If your application modifies blocks later or needs page-level images, call `collectImages` once on the final content instead. Both APIs accept the same options.
+
+```ts
+const images = collectImages(finalContent, {
+  limit: 3,
+  theme: 'dark',
+  customPaths: [
+    'cover',
+    'cards[].illustration.src',
+    {
+      blockType: 'custom-hero-block',
+      path: 'media',
+      sources: {desktop: 'desktop.src', tablet: 'tablet.src', mobile: 'mobile.src'},
+      mobileMaxWidth: 480,
+      tabletMaxWidth: 960,
+      independentSources: true,
+    },
+  ],
+});
+```
+
+The collector walks the content in order and stops after `limit` distinct desktop URLs. A non-positive or non-integer limit returns `[]`. Each result has a `src` and may include `mobile`, `tablet` and their maximum widths in pixels. The application creates preload links and chooses media queries and priorities.
+
+### Image paths and overrides
+
+- Defaults match `image`, `images`, `background`, `background.image`, `background.url`, `backgroundImage`, `media.image`, `logo`, `previewImg` and `poster`. The last two keep their original URLs.
+- Paths match at any depth. Use dots for fields and `[]` for array items. A string is shorthand for `{path}`. A `blockType` restricts the match to objects with that `type` at the start of the path.
+- `customPaths` follow the defaults. A block-specific rule wins, then the longer path, then the last matching rule.
+- Values can be URLs or objects with `src` or `desktop` and optional `mobile` and `tablet`. Use `sources` for field paths relative to the matched object. The desktop source is required.
+- `theme` defaults to `light`. The collector falls back to `light` if the dark variant is missing. It skips icons and images marked `hide: true`, `loading: 'lazy'` or `fetchPriority: 'low'`.
+- By default a desktop URL ending in `.jpg`, `.jpeg` or `.png` enables WebP for all variants. Use `independentSources: true` to check each variant separately. Set `disableCompress: true` in the options, a path rule or the content to keep original URLs.
+
 ## Server utils
 
 The package provides a set of server utilities for transforming your content.
