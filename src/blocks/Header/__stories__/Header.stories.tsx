@@ -34,6 +34,7 @@ const VariantsTemplate: StoryFn<Record<number, HeaderBlockModel>> = (args) => (
 );
 
 export const Default = DefaultTemplate.bind({});
+export const WithOvertitle = DefaultTemplate.bind({});
 export const Size = VariantsTemplate.bind([]);
 export const Centered = VariantsTemplate.bind([]);
 export const Image = VariantsTemplate.bind([]);
@@ -47,6 +48,14 @@ export const MediaViewFit = VariantsTemplate.bind([]);
 export const VideoIframe = DefaultTemplate.bind({});
 
 Default.args = data.default as HeaderBlockModel;
+
+WithOvertitle.args = {
+    ...data.default,
+    overtitle: 'Header overtitle',
+} as HeaderBlockModel;
+WithOvertitle.argTypes = {
+    overtitle: {control: 'text', type: 'string'},
+};
 
 Size.args = SIZES as HeaderBlockModel[];
 Size.parameters = {

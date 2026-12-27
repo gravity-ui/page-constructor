@@ -15,7 +15,7 @@ $block: '.#{$ns}error-boundary';
 
         background-color: var(--g-color-base-background);
         border-radius: $borderRadius;
-        box-shadow: $editorShadow;
+        box-shadow: var(--pc-shadow-base);
     }
 
     &__header {

@@ -262,6 +262,7 @@ task('styles-global', () => {
             sass
                 .sync({
                     loadPaths: ['node_modules'],
+                    charset: false,
                 })
                 .on('error', sass.logError),
         )
@@ -271,7 +272,7 @@ task('styles-global', () => {
 task('styles-components', () => {
     return src([`src/**/*.scss`, `!src/**/__stories__/**/*.scss`, '!src/widget/**/*.scss'])
         .pipe(
-            sass.sync({loadPaths: ['node_modules']}).on('error', function (error) {
+            sass.sync({loadPaths: ['node_modules'], charset: false}).on('error', function (error) {
                 sass.logError.call(this, error);
                 process.exit(1);
             }),

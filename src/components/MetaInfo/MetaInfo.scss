@@ -4,13 +4,15 @@
 $block: '.#{$ns}meta-info';
 
 #{$block} {
-    @include text-size(body-2);
+    @include text-body-2;
 
     display: flex;
     align-items: center;
 
     &__item {
         @include add-specificity(&) {
+            @include text-body-2();
+
             &:not(:first-child) {
                 margin-left: $indentXS;
             }

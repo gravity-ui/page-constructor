@@ -1,6 +1,6 @@
 {
   "name": "@gravity-ui/page-constructor",
-  "version": "9.2.1",
+  "version": "10.0.0-alpha-t.0",
   "description": "Gravity UI Page Constructor",
   "license": "MIT",
   "type": "commonjs",
