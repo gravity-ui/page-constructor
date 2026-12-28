@@ -74,6 +74,10 @@ Each child is rendered inside a grid column sized by `colSizes`.
 
 `background` (and any themed value on children) accepts either a plain value or a `{light, dark}` object resolved against the active runtime theme.
 
+## Outer corner radius
+
+The background uses `--pc-outer-border-radius`. Set this CSS variable on a theme or container to override the outer radius. Otherwise, it is calculated as `min(base × 2, base + 8px)`, where `base` is `--pc-border-radius`, falling back to `--pc-border-radius-l`. For base radii of `0`, `8px`, `16px`, and `24px`, the outer radii are `0`, `16px`, `24px`, and `32px`, respectively. The `--pc-border-radius-xl` scale token remains independent.
+
 ## Storybook
 
 [CardLayout](https://preview.gravity-ui.com/page-constructor/?path=/docs/blocks-cardlayout--docs)

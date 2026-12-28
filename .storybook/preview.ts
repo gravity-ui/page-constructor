@@ -13,6 +13,7 @@ import {withPageConstructorProvider} from './decorators/withPageConstructorProvi
 import {withContextProvider} from './decorators/withContextProvider';
 import {DocsDecorator} from './decorators/docs';
 
+import '../src/grid/styles/bootstrap.scss';
 import '../styles/styles.scss';
 import '../styles/root.scss';
 

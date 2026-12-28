@@ -2,7 +2,7 @@ import omit from 'lodash/omit';
 
 import {BackgroundImageProps} from '../../components/Image/schema';
 import {YandexFormProps} from '../../components/YandexForm/schema';
-import {BlockBaseProps, withDevice, withTheme} from '../../schema/validators/common';
+import {BlockBaseProps, BorderProps, withDevice, withTheme} from '../../schema/validators/common';
 import {ContentBase} from '../../sub-blocks/Content/schema';
 import {HubspotFormProps} from '../../sub-blocks/HubspotForm/schema';
 
@@ -28,6 +28,7 @@ export const FormBlock = {
         required: ['formData'],
         properties: {
             ...BlockBaseProps,
+            border: BorderProps,
             title: {
                 type: 'string',
             },

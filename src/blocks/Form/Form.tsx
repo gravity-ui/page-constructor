@@ -27,6 +27,7 @@ const colSizes = {[GridColumnSize.Lg]: 6, [GridColumnSize.All]: 12};
 const Form = (props: FormBlockProps) => {
     const {
         formData,
+        border = 'shadow',
         title,
         textContent,
         direction = FormBlockDirection.Center,
@@ -117,6 +118,7 @@ const Form = (props: FormBlockProps) => {
                             <div
                                 className={b('full-form', {
                                     hidden: !contentLoaded,
+                                    border: withBackground ? undefined : border,
                                 })}
                             >
                                 {customFormNode || (

@@ -48,13 +48,28 @@ A Yandex form variant:
 
 ## Properties
 
-| Property              | Type                                                                                       | Default    | Description                                                                              |
-| --------------------- | ------------------------------------------------------------------------------------------ | ---------- | ---------------------------------------------------------------------------------------- |
-| `formData` _required_ | `{yandex?: YandexFormProps \| {light, dark}, hubspot?: HubspotFormProps \| {light, dark}}` | —          | The form to embed. Exactly one of `yandex` or `hubspot` is expected.                     |
-| `title`               | `string`                                                                                   | —          | Block title rendered above the form.                                                     |
-| `textContent`         | `ContentBase` (without `size`, `centered`, `colSizes`)                                     | —          | Title, text (YFM), links, buttons, list items for the content column.                    |
-| `direction`           | `'content-form' \| 'form-content' \| 'center'`                                             | `'center'` | Layout direction of the content column relative to the form.                             |
-| `background`          | `ImageProps`                                                                               | —          | Background image or CSS style; `style` supports `{desktop, mobile}` breakpoints. Themed. |
+| Property              | Type                                                                                       | Default    | Description                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------ | ---------- | ---------------------------------------------------------------------------------------------- |
+| `formData` _required_ | `{yandex?: YandexFormProps \| {light, dark}, hubspot?: HubspotFormProps \| {light, dark}}` | —          | The form to embed. Exactly one of `yandex` or `hubspot` is expected.                           |
+| `title`               | `string`                                                                                   | —          | Block title rendered above the form.                                                           |
+| `textContent`         | `ContentBase` (without `size`, `centered`, `colSizes`)                                     | —          | Title, text (YFM), links, buttons, list items for the content column.                          |
+| `direction`           | `'content-form' \| 'form-content' \| 'center'`                                             | `'center'` | Layout direction of the content column relative to the form.                                   |
+| `background`          | `ImageProps`                                                                               | —          | Background image or CSS style; `style` supports `{desktop, mobile}` breakpoints. Themed.       |
+| `border`              | `CardBorder` (`'shadow' \| 'line' \| 'none'`)                                              | `'shadow'` | Form container appearance, including its title. Applies only when the block has no background. |
+
+### Form border
+
+`border` applies only when the block has no background; the default is `shadow`. It styles the form container, including its title, without enclosing the adjacent text column.
+
+- `shadow` preserves the default shadow.
+- `line` adds a `1px solid var(--g-color-line-generic)` border without a shadow.
+- `none` removes the border and shadow, preserving the fill and corner radius.
+
+When a background color or image is present, `border` is ignored. Background detection respects the current theme and device.
+
+### Outer corner radius
+
+The block and its background media use `--pc-outer-border-radius`. Set this CSS variable on a theme or container to override the outer radius. Otherwise, it is calculated as `min(base × 2, base + 8px)`, where `base` is `--pc-border-radius`, falling back to `--pc-border-radius-l`. For base radii of `0`, `8px`, `16px`, and `24px`, the outer radii are `0`, `16px`, `24px`, and `32px`, respectively. The form container itself keeps the base radius.
 
 ### `formData.yandex` (YandexFormProps)
 

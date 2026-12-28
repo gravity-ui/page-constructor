@@ -89,19 +89,24 @@ test('FilterBlock with few cards has no toggle', async ({mount, page}) => {
     }
 });
 
-for (const width of [1280, 375]) {
+for (const [width, count] of [
+    [1280, 8],
+    [375, 3],
+]) {
     test(`FilterBlock toggle appearance at ${width}px`, async ({
         mount,
         page,
         expectScreenshot,
         defaultDelay,
     }) => {
-        await page.setViewportSize({width, height: 900});
-        await mount(
+        // Keep the whole component in the viewport to avoid resizing during screenshot capture.
+        await page.setViewportSize({width, height: 1400});
+        const component = await mount(
             <div style={{width: width - 40}}>
                 <Collapsible expandButtonText="Expand" collapseButtonText="Collapse" />
             </div>,
         );
+        await expect(component.locator('.pc-card-layout-block__item')).toHaveCount(count);
         await defaultDelay();
         const toggle = page.getByRole('button', {name: 'Expand', exact: true});
         await expect(toggle).toHaveAttribute('aria-expanded', 'false');
