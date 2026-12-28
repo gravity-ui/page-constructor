@@ -9,7 +9,8 @@ import data from './data.json';
 
 export default {
     component: Control,
-    title: 'Components/Links and buttons/Control',
+    id: 'components-links-and-buttons-control',
+    title: 'Main Components/Links and buttons/Control',
 } as Meta;
 
 const DefaultTemplate: StoryFn<ControlProps> = (args) => <Control {...args} />;

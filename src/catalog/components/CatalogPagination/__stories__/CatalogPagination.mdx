@@ -1,0 +1,19 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../../demo/StoryTemplate.mdx';
+import * as Stories from './CatalogPagination.stories.tsx';
+
+<Meta of={Stories} />
+
+<StoryTemplate>
+
+See CatalogPage for an interactive list with both pagination modes. Configure these settings in its `pagination` prop.
+
+Pass the one-based `page`, `pageSize` and total item count `total`.
+
+- `onChange(page, pageSize)` requests a replacement page. Changing page size returns to page one.
+- `onShowMore(nextPage)` requests more items to append. Omit this callback to hide the button. Return the request promise so `CatalogPage` can display its loading state.
+- `pageSizeOptions` and `showInput` enable the page size selector and page number input.
+- Set `showPagination` to false for a standalone “Show more” button. Set `accent` to `brand` for the action button style.
+
+</StoryTemplate>

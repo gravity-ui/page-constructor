@@ -1,0 +1,30 @@
+@import '@gravity-ui/uikit/styles/mixins.scss';
+@import '../../../../styles/variables';
+
+$gap: var(--pc-indent-xs, var(--pc-indent-private-xs, 16px));
+
+.#{$ns}catalog-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: $gap;
+    gap: $gap;
+    color: var(--g-color-text-primary);
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    &__title,
+    &__description {
+        width: 100%;
+        max-width: 400px;
+        margin: 0;
+    }
+
+    &__title {
+        @include text-display-2();
+    }
+
+    &__description {
+        @include text-body-3();
+    }
+}

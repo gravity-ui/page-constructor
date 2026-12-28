@@ -15,7 +15,8 @@ const SIZES = ['l', 'm', 's'].map((width) => ({
 }));
 
 export default {
-    title: 'Blocks/Header',
+    id: 'blocks-header',
+    title: 'Main Blocks/Header',
     component: Header,
 } as Meta;
 

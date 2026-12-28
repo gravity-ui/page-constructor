@@ -6,7 +6,8 @@ import data from './data.json';
 
 export default {
     component: ReactPlayer,
-    title: 'Components/Pics, video, DataLens/ReactPlayer',
+    id: 'components-pics-video-datalens-reactplayer',
+    title: 'Main Components/Pics, video, DataLens/ReactPlayer',
 } as Meta;
 
 const DefaultTemplate: StoryFn<ReactPlayerBlockProps> = (args) => (

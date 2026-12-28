@@ -25,7 +25,8 @@ const transformAndRender = (args: SliderOldBlockModel) => {
 };
 
 export default {
-    title: 'Blocks/SliderOld (deprecated)',
+    id: 'blocks-sliderold-deprecated',
+    title: 'Main Blocks/SliderOld (deprecated)',
     component: SliderOld,
     decorators: [
         (Story) => (

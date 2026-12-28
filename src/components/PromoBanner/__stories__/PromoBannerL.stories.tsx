@@ -7,7 +7,8 @@ import {LargeComparison, LargeExample} from './examples';
 import {createPromoBannerStories} from './helpers';
 
 export default {
-    title: 'Components/Banners/PromoBanner/PromoBannerL',
+    id: 'components-banners-promobanner-promobannerl',
+    title: 'Main Components/Banners/PromoBanner/PromoBannerL',
     component: PromoBannerL,
     argTypes: {
         theme: {control: 'radio', options: ['default', 'light', 'dark']},

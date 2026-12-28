@@ -8,7 +8,8 @@ import FilterBlock from '../FilterBlock';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/FilterBlock',
+    id: 'blocks-filterblock',
+    title: 'Main Blocks/FilterBlock',
     component: FilterBlock,
     argTypes: {
         allTag: {

@@ -9,7 +9,8 @@ import data from './data.json';
 
 export default {
     component: Link,
-    title: 'Components/Links and buttons/Link',
+    id: 'components-links-and-buttons-link',
+    title: 'Main Components/Links and buttons/Link',
 } as Meta;
 
 const THEMES_SIZES = ['normal', 'underline', 'back', 'file-link'].map((theme) =>

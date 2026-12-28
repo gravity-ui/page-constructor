@@ -10,7 +10,8 @@ import Icons from '../Icons';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Icons',
+    id: 'blocks-icons',
+    title: 'Main Blocks/Icons',
     component: Icons,
 } as Meta;
 

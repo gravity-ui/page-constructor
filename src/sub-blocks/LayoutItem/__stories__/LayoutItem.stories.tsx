@@ -11,7 +11,8 @@ import LayoutItem from '../LayoutItem';
 import data from './data.json';
 
 export default {
-    title: 'Components/Cards/LayoutItem',
+    id: 'components-cards-layoutitem',
+    title: 'Main Sub-blocks/Cards/LayoutItem',
     component: LayoutItem,
 } as Meta;
 

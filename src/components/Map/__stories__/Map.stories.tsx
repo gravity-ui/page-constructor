@@ -14,7 +14,8 @@ const maxMapWidth = 500;
 
 export default {
     component: Map,
-    title: 'Components/Map',
+    id: 'components-map',
+    title: 'Main Components/Map',
 } as Meta;
 
 const YMapTemplate: StoryFn<MapProps> = (args: MapProps) => (

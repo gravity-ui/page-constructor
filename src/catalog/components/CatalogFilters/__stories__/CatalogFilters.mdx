@@ -1,0 +1,56 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../../demo/StoryTemplate.mdx';
+import * as Stories from './CatalogFilters.stories.tsx';
+
+<Meta of={Stories} />
+
+<StoryTemplate>
+
+The application owns the selection, filters the results and supplies the tab counts. Pass the current selection as `value`. Each interaction calls `onChange(nextValue)` with the full selection. Reset all returns an empty object.
+
+## Try the examples
+
+- **Default** includes search, Saved, three multi-selects, a switch, tabs and sorting. Select several options or search to see example counts. Use `showTabs` and `showSort` independently. Turn off `showSaved` to preview a catalog without bookmarks.
+- **Many Filters** shows how five multi-selects and four switches wrap. Use `visibleFilters` to toggle individual controls. The examples clear values when you hide their controls.
+- **Compact** places sorting after the multi-selects. Turn off `showSearch` to keep just the multi-selects and sorting.
+
+Resize any example using the viewport toolbar. On mobile, open Filters to edit the selection in place. Close the panel to see the count. Selected values remain removable in either state.
+
+## Configure the filters on CatalogPage
+
+Omit `search`, `saved`, `tabs` or `sortOptions` to remove that control. The first tab and sort option are the defaults. With two sort options, one click switches between them. With more than two options, users choose from a menu. Sorting appears on the right with tabs and on the left without them. Set `compact` for an inline sort select.
+
+Set `accent` to `brand` for a brand-colored active tab indicator. Both `indent.top` and `indent.bottom` default to `l`.
+
+Use the `filters` array to add or remove multi-selects and switches. Multi-selects appear first. Each group keeps its configuration order. Give each filter a unique `queryParamName`. The keys `search`, `saved`, `tab`, `sort`, `page` and `perPage` are reserved for the built-in controls.
+
+```tsx
+const filterSettings = {
+    search: {placeholder: 'Search resources'},
+    saved: {label: 'Saved'},
+    sortOptions: [
+        {value: 'recent', content: 'Newest first'},
+        {value: 'oldest', content: 'Oldest first', ascending: true},
+    ],
+    filters: [
+        {
+            type: 'select',
+            queryParamName: 'topics',
+            label: 'Lorem ipsum dolor',
+            options: [{value: 'lorem', content: 'Lorem ipsum'}],
+        },
+        {type: 'switch', queryParamName: 'optionA', label: 'Option A'},
+        {type: 'switch', queryParamName: 'optionB', label: 'Option B'},
+    ],
+    value,
+    onChange: setValue,
+} satisfies CatalogFiltersProps;
+
+<CatalogPage {...pageProps} filters={filterSettings} />;
+```
+
+Each multi-select returns an array of option values. Each switch returns a boolean.
+For example, selecting **Lorem ipsum** and enabling **Option B** produces `{topics: ['lorem'], optionB: true}`.
+
+</StoryTemplate>

@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: HubspotForm,
-    title: 'Components/HubspotForm',
+    id: 'components-hubspotform',
+    title: 'Main Sub-blocks/HubspotForm',
 } as Meta;
 
 const DefaultTemplate: StoryFn<HubspotFormProps> = (args) => (

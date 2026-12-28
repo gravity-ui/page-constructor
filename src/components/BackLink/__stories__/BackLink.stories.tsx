@@ -9,7 +9,8 @@ import data from './data.json';
 
 export default {
     component: BackLink,
-    title: 'Components/Links and buttons/BackLink',
+    id: 'components-links-and-buttons-backlink',
+    title: 'Main Components/Links and buttons/BackLink',
 } as Meta;
 
 const DefaultTemplate: StoryFn<BackLinkProps> = (args) => <BackLink {...args} />;

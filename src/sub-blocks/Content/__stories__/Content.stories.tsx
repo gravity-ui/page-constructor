@@ -10,7 +10,8 @@ import data from './data.json';
 
 export default {
     component: Content,
-    title: 'Components/Content',
+    id: 'components-content',
+    title: 'Main Sub-blocks/Content',
 } as Meta;
 
 const DefaultTemplate: StoryFn<ContentBlockProps> = (args) => (

@@ -13,7 +13,8 @@ import MapBlock from '../Map';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Map',
+    id: 'blocks-map',
+    title: 'Main Blocks/Map',
     component: MapBlock,
 } as Meta;
 

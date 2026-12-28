@@ -6,7 +6,8 @@ import data from './data.json';
 
 export default {
     component: FullscreenImage,
-    title: 'Components/Pics, video, DataLens/FullscreenImage',
+    id: 'components-pics-video-datalens-fullscreenimage',
+    title: 'Main Components/Pics, video, DataLens/FullscreenImage',
 } as Meta;
 
 const DefaultTemplate: StoryFn<FullscreenImageProps> = (args) => (

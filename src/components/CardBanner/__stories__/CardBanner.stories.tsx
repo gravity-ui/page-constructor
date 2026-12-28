@@ -25,7 +25,8 @@ const storyData: CardBannerProps = {
 };
 
 export default {
-    title: 'Components/Banners/CardBanner',
+    id: 'components-banners-cardbanner',
+    title: 'Main Components/Banners/CardBanner',
     component: CardBanner,
     argTypes: {
         contentSize: {control: 'radio', options: contentSizes},

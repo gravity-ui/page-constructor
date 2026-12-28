@@ -17,7 +17,8 @@ import data from './data.json';
 import cardLayoutData from '../../CardLayout/__stories__/data.json';
 
 export default {
-    title: 'Blocks/Strip',
+    id: 'blocks-strip',
+    title: 'Main Blocks/Strip',
     component: Strip,
     parameters: {
         controls: {

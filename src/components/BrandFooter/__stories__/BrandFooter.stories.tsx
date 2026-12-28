@@ -4,7 +4,8 @@ import {ClassNameProps} from '../../../models';
 import BrandFooter from '../BrandFooter';
 
 export default {
-    title: 'Components/BrandFooter',
+    id: 'components-brandfooter',
+    title: 'Main Components/BrandFooter',
     component: BrandFooter,
 } as Meta;
 

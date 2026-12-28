@@ -9,7 +9,8 @@ import Media from '../Media';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Media',
+    id: 'blocks-media',
+    title: 'Main Blocks/Media',
     component: Media,
 } as Meta;
 

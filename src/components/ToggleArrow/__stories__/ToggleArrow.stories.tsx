@@ -6,7 +6,8 @@ import data from './data.json';
 
 export default {
     component: ToggleArrow,
-    title: 'Components/ToggleArrow',
+    id: 'components-togglearrow',
+    title: 'Main Components/ToggleArrow',
 } as Meta;
 
 const DefaultTemplate: StoryFn<ToggleArrowProps> = (args) => <ToggleArrow {...args} />;

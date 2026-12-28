@@ -11,7 +11,8 @@ import ExampleStub from './components/ExmapleStub';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Form',
+    id: 'blocks-form',
+    title: 'Main Blocks/Form',
     component: FormBlock,
 } as Meta;
 

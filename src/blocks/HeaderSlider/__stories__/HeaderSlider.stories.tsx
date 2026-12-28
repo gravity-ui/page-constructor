@@ -6,7 +6,8 @@ import HeaderSlider from '../HeaderSlider';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/HeaderSlider',
+    id: 'blocks-headerslider',
+    title: 'Main Blocks/HeaderSlider',
     component: HeaderSlider,
 } as Meta;
 

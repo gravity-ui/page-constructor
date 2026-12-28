@@ -7,7 +7,8 @@ import Banner from '../Banner';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Banner',
+    id: 'blocks-banner',
+    title: 'Main Blocks/Banner',
     component: Banner,
 } as Meta;
 

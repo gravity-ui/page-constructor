@@ -8,7 +8,7 @@ Storybook is used in the Page Constructor project for component documentation an
 
 ## Components with Storybook Stories
 
-### Base Components
+### Main Components
 
 The following components in the src/components directory have Storybook stories:
 
@@ -20,7 +20,7 @@ The following components in the src/components directory have Storybook stories:
 6. **BalancedMasonry**: Creates a balanced masonry layout. ✅ [Usage documented](usage/balancedMasonry.md)
 7. **BrandFooter**: Displays a branded footer. ✅ [Usage documented](usage/brandFooter.md)
 8. **Button**: Renders styled buttons with various themes and sizes. ✅ [Usage documented](usage/button.md)
-9. **CardBanner**: Vertical banner card with themed image and background variants. ✅ [Usage documented](usage/cardBanner.md) — `Components/Banners/CardBanner`
+9. **CardBanner**: Vertical banner card with themed image and background variants. ✅ [Usage documented](usage/cardBanner.md) — `Main Components/Banners/CardBanner`
 10. **ContentList**: Displays a list of content items. ✅ [Usage documented](usage/contentList.md)
 11. **Control**: Provides form control elements. ✅ [Usage documented](usage/control.md)
 12. **ErrorWrapper**: Handles error display and fallbacks. ✅ [Usage documented](usage/errorWrapper.md)
@@ -31,12 +31,12 @@ The following components in the src/components directory have Storybook stories:
 17. **HeaderBreadcrumbs**: Displays breadcrumb navigation in headers. ✅ [Usage documented](usage/headerBreadcrumbs.md)
 18. **Image**: Renders images with various options. ✅ [Usage documented](usage/image.md)
 19. **Link**: Provides styled link components. ✅ [Usage documented](usage/link.md)
-20. **InfoLineBanner**: Configurable announcement strip (`Components/Banners/InfoLineBanner`). ✅ [Usage documented](usage/infoLineBanner.md)
+20. **InfoLineBanner**: Configurable announcement strip (`Main Components/Banners/InfoLineBanner`). ✅ [Usage documented](usage/infoLineBanner.md)
 21. **Map**: Integrates map functionality. ✅ [Usage documented](usage/map.md)
 22. **Media**: Handles various media types. ✅ [Usage documented](usage/media.md)
 23. **MetaInfo**: Displays metadata information. ✅ [Usage documented](usage/metaInfo.md)
 24. **OverflowScroller**: Creates scrollable containers for overflowing content. ✅ [Usage documented](usage/overflowScroller.md)
-25. **PromoBannerL / PromoBannerM**: Separate promotional components under `Components/Banners/PromoBanner/PromoBannerL` and `Components/Banners/PromoBanner/PromoBannerM`, both with a `Buttons` story comparing action counts and themes. ✅ [L usage](usage/promoBannerL.md) · [M usage](usage/promoBannerM.md) · [Shared behavior](usage/promoBanner.md)
+25. **PromoBannerL / PromoBannerM**: Separate promotional components under `Main Components/Banners/PromoBanner/PromoBannerL` and `Main Components/Banners/PromoBanner/PromoBannerM`, both with a `Buttons` story comparing action counts and themes. ✅ [L usage](usage/promoBannerL.md) · [M usage](usage/promoBannerM.md) · [Shared behavior](usage/promoBanner.md)
 26. **ReactPlayer**: Wraps the react-player library for video playback. ✅ [Usage documented](usage/reactPlayer.md)
 27. **Table**: Renders table components. ✅ [Usage documented](usage/table.md)
 28. **Title**: Displays styled title elements. ✅ [Usage documented](usage/title.md)
@@ -46,7 +46,7 @@ The following components in the src/components directory have Storybook stories:
 32. **YandexForm**: Integrates with Yandex Forms. ✅ [Usage documented](usage/yandexForm.md)
 33. **YFMWrapper**: Renders Yandex Flavored Markdown content. ✅ [Usage documented](usage/yfmWrapper.md)
 
-### Blocks
+### Main Blocks
 
 The following blocks in the src/blocks directory have Storybook stories:
 
@@ -71,13 +71,21 @@ The following blocks in the src/blocks directory have Storybook stories:
 19. **Table**: Displays tabular data in a block format.
 20. **Tabs**: Provides tabbed navigation for content.
 
+### Catalog Page
+
+- `Catalog Page/Components/CatalogFilters`
+- `Catalog Page/Components/CatalogPagination`
+- `Catalog Page/Sub-blocks/CatalogCard`
+- `Catalog Page/Sub-blocks/CatalogEmptyState`
+- `Catalog Page/Pages/CatalogPage`
+
 ### Indents
 
 The following component in the src/Indents directory has Storybook stories:
 
 1. **Indents**: A component for managing spacing and indentation in layouts.
 
-### Sub-blocks
+### Main Sub-blocks
 
 The following sub-blocks in the src/sub-blocks directory have Storybook stories:
 
@@ -121,8 +129,12 @@ Each component with Storybook integration typically has:
    - A .mdx file for documentation (primarily for blocks)
 
 2. Stories are organized using the Storybook component hierarchy, for example:
-   - Components/Links and buttons/Button for the Button component
-   - Blocks/Banner for the Banner block
+   - Main Blocks/Banner for the Banner block
+   - Main Components/Links and buttons/Button for the Button component
+   - Main Sub-blocks/Cards/BasicCard for the BasicCard sub-block
+   - Catalog Page/Pages/CatalogPage for the complete catalog
+
+Existing stories use explicit metadata IDs to preserve links when section titles change.
 
 ## Storybook Template
 

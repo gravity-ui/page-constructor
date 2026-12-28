@@ -6,7 +6,8 @@ import data from './data.json';
 
 export default {
     component: VideoBlock,
-    title: 'Components/Pics, video, DataLens/VideoBlock',
+    id: 'components-pics-video-datalens-videoblock',
+    title: 'Main Components/Pics, video, DataLens/VideoBlock',
 } as Meta;
 
 const DefaultTemplate: StoryFn<VideoBlockProps> = (args) => (

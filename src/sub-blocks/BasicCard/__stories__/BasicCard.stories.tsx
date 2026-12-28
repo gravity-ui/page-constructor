@@ -19,7 +19,8 @@ const getCardWithIconTitle = (border: string) =>
 
 export default {
     component: BasicCard,
-    title: 'Components/Cards/BasicCard',
+    id: 'components-cards-basiccard',
+    title: 'Main Sub-blocks/Cards/BasicCard',
 } as Meta;
 
 const DefaultTemplate: StoryFn<BasicCardModel> = (args) => {

@@ -8,7 +8,8 @@ import data from './data.json';
 
 export default {
     component: MediaCard,
-    title: 'Components/Cards/MediaCard',
+    id: 'components-cards-mediacard',
+    title: 'Main Sub-blocks/Cards/MediaCard',
     argTypes: {
         color: {
             control: {type: 'color'},

@@ -19,6 +19,16 @@
         "default": "./build/cjs/index.js"
       }
     },
+    "./catalog": {
+      "import": {
+        "types": "./build/esm/catalog/index.d.ts",
+        "default": "./build/esm/catalog/index.js"
+      },
+      "require": {
+        "types": "./build/cjs/catalog/index.d.ts",
+        "default": "./build/cjs/catalog/index.js"
+      }
+    },
     "./editor": {
       "types": "./build/esm/editor/index.d.ts",
       "require": "./build/cjs/editor/index.js",
@@ -50,6 +60,9 @@
     "*": {
       "index.d.ts": [
         "./build/esm/index.d.ts"
+      ],
+      "catalog": [
+        "./build/esm/catalog/index.d.ts"
       ],
       "editor": [
         "./build/esm/editor/index.d.ts"

@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: BackgroundImage,
-    title: 'Components/Pics, video, DataLens/BackgroundImage',
+    id: 'components-pics-video-datalens-backgroundimage',
+    title: 'Main Components/Pics, video, DataLens/BackgroundImage',
 } as Meta;
 
 const DefaultTemplate: StoryFn<BackgroundImageProps> = (args) => (

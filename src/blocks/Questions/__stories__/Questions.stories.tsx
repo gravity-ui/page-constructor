@@ -7,7 +7,8 @@ import QuestionsBlock from '../Questions';
 import data from './data.json';
 
 export default {
-    title: 'Blocks/Questions',
+    id: 'blocks-questions',
+    title: 'Main Blocks/Questions',
     component: QuestionsBlock,
 } as Meta;
 

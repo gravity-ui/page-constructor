@@ -1,0 +1,17 @@
+{
+  "search": {
+    "type": "catalog-empty-state",
+    "title": "No results for your search",
+    "description": "Check the spelling or try different keywords."
+  },
+  "filters": {
+    "type": "catalog-empty-state",
+    "title": "No results match your filters",
+    "description": "Change or reset your filters to see more resources."
+  },
+  "saved": {
+    "type": "catalog-empty-state",
+    "title": "You haven’t saved anything yet",
+    "description": "Select the bookmark on a card to save it here."
+  }
+}

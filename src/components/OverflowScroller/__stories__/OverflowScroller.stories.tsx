@@ -4,7 +4,8 @@ import OverflowScroller, {OverflowScrollerProps} from '../OverflowScroller';
 
 export default {
     component: OverflowScroller,
-    title: 'Components/OverflowScroller',
+    id: 'components-overflowscroller',
+    title: 'Main Components/OverflowScroller',
 } as Meta;
 
 const DefaultTemplate: StoryFn<OverflowScrollerProps> = (args) => (

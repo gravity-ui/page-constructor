@@ -7,7 +7,8 @@ import Quote from '../Quote';
 import data from './data.json';
 
 export default {
-    title: 'Components/Cards/Quote',
+    id: 'components-cards-quote',
+    title: 'Main Sub-blocks/Cards/Quote',
     component: Quote,
     argTypes: {
         color: {control: 'color'},

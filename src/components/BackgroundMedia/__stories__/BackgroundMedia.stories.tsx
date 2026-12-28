@@ -7,7 +7,8 @@ import data from './data.json';
 
 export default {
     component: BackgroundMedia,
-    title: 'Components/Pics, video, DataLens/BackgroundMedia',
+    id: 'components-pics-video-datalens-backgroundmedia',
+    title: 'Main Components/Pics, video, DataLens/BackgroundMedia',
     argTypes: {
         color: {
             control: {type: 'color'},

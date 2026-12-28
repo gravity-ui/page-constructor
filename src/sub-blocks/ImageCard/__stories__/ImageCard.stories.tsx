@@ -17,7 +17,8 @@ import data from './data.json';
 
 export default {
     component: ImageCard,
-    title: 'Components/Cards/ImageCard',
+    id: 'components-cards-imagecard',
+    title: 'Main Sub-blocks/Cards/ImageCard',
     argTypes: {
         backgroundColor: {
             control: {type: 'color'},
