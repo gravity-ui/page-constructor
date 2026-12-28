@@ -50,7 +50,16 @@ test.describe('CardBanner', () => {
     });
 
     test('image and text-only variants', async ({mount, expectScreenshot, defaultDelay}) => {
-        await mount(<Image />);
+        const examples = await mount(<Image />);
+        const media = examples.locator('.pc-card-banner__media');
+        await expect(media).toHaveCount(3);
+        for (const container of await media.all()) {
+            expect(await container.boundingBox()).toMatchObject({width: 400, height: 225});
+            await expect(container).toHaveCSS('padding-bottom', '0px');
+        }
+
+        const inset = examples.locator('section').filter({hasText: 'With padding'});
+        expect(await inset.locator('img').boundingBox()).toMatchObject({width: 392, height: 221});
         await defaultDelay();
         await expectScreenshot({skipTheme: 'dark'});
     });
