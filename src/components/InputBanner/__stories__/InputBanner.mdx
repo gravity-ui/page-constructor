@@ -1,0 +1,18 @@
+import {Meta} from '@storybook/blocks';
+
+import {StoryTemplate} from '../../../demo/StoryTemplate.mdx';
+import * as InputBannerStories from './InputBanner.stories.tsx';
+
+<Meta of={InputBannerStories} />
+<StoryTemplate>
+
+## Parameters
+
+- `content` — `{title, description?}` for the form panel. Pass inline YFM output for the title and block YFM output for the description. `contentSize` controls the typography of both panels (`l` by default).
+- `input`, `button` — required form controls. `button` submits the form; `checkbox` is optional. Set `button.theme` to change the button appearance.
+- `onSubmit(value, checkboxChecked, event)` — reports form values. The parent controls `state` (`default` or `success`); `successContent` (`{title, description?, button?}`) is required for the success state.
+- `theme` — `default` follows the page theme. `light` selects the light palette. `dark` uses light text and makes the `base` background black.
+- `background` — `base` (default), `contrast`, `brand`, `outline`, a CSS color, or `{light, dark}`. `contrast` uses `--pc-color-base-contrast` with a black fallback, and `brand` uses `--g-color-base-brand`. `outline` keeps its transparent fill and border. A single CSS color applies to both themes; an object selects a color for the active banner theme.
+- `style`, `className`, `qa` — CSS overrides and test hooks.
+
+</StoryTemplate>
