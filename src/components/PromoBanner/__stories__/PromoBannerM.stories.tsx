@@ -4,14 +4,14 @@ import PromoBannerM from '../PromoBannerM';
 
 import {mediumDefaultArgs, mediumStoryData} from './exampleData';
 import {MediumComparison, MediumExample} from './examples';
-import {createPromoBannerStories} from './helpers';
+import {contentSizes, createPromoBannerStories} from './helpers';
 
 export default {
     title: 'Components/Banners/PromoBanner/PromoBannerM',
     component: PromoBannerM,
     argTypes: {
         theme: {control: 'radio', options: ['default', 'light', 'dark']},
-        contentSize: {control: 'radio', options: ['xl', 'l', 'm', 's']},
+        contentSize: {control: 'radio', options: contentSizes},
     },
 } as Meta;
 
@@ -33,4 +33,3 @@ export const Image = stories.Image;
 export const Buttons = stories.Buttons;
 export const Background = stories.Background;
 export const Theme = stories.Theme;
-export const Spacing = stories.Spacing;

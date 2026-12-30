@@ -4,14 +4,14 @@ import PromoBannerL from '../PromoBannerL';
 
 import {largeDefaultArgs, largeStoryData} from './exampleData';
 import {LargeComparison, LargeExample} from './examples';
-import {createPromoBannerStories} from './helpers';
+import {contentSizes, createPromoBannerStories} from './helpers';
 
 export default {
     title: 'Components/Banners/PromoBanner/PromoBannerL',
     component: PromoBannerL,
     argTypes: {
         theme: {control: 'radio', options: ['default', 'light', 'dark']},
-        contentSize: {control: 'radio', options: ['xl', 'l', 'm', 's']},
+        contentSize: {control: 'radio', options: contentSizes},
         position: {control: 'radio', options: ['default', 'reverse']},
     },
 } as Meta;
@@ -33,4 +33,3 @@ export const Position = stories.createComparisonStory(
 );
 export const Background = stories.Background;
 export const Theme = stories.Theme;
-export const Spacing = stories.Spacing;
