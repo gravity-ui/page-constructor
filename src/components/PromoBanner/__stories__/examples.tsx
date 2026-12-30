@@ -11,10 +11,6 @@ import type {PromoBannerMProps} from '../types';
 
 import type {ComparisonArgs} from './exampleData';
 
-export interface ComparisonProps<Props> extends ComparisonArgs<Props> {
-    showSpacing?: boolean;
-}
-
 function createPromoBannerExamples<Props extends PromoBannerMProps & React.Attributes>(
     Component: React.ComponentType<Props>,
 ) {
@@ -59,18 +55,13 @@ function createPromoBannerExamples<Props extends PromoBannerMProps & React.Attri
         );
     };
 
-    const Comparison = ({variants, showSpacing = false}: ComparisonProps<Props>) => {
+    const Comparison = ({variants}: ComparisonArgs<Props>) => {
         const pageTheme = useTheme();
         return (
-            <div
-                style={{
-                    maxWidth: 1328,
-                    margin: '0 auto',
-                    ...(showSpacing && {display: 'grid', gap: 32}),
-                }}
-            >
-                {variants.map(({label, props, buttonsOnDarkPage}) => {
-                    const example = (
+            <div style={{maxWidth: 1328, margin: '0 auto'}}>
+                {variants.map(({label, props, buttonsOnDarkPage}) => (
+                    <section key={label}>
+                        <h3 style={{margin: '0 48px'}}>{label}</h3>
                         <BannerExample
                             {...props}
                             buttons={
@@ -79,22 +70,8 @@ function createPromoBannerExamples<Props extends PromoBannerMProps & React.Attri
                                     : props.buttons
                             }
                         />
-                    );
-                    return (
-                        <section key={label}>
-                            <h3 style={{margin: showSpacing ? '0 24px 16px' : '0 48px'}}>
-                                {label}
-                            </h3>
-                            {showSpacing ? (
-                                <div style={{backgroundColor: 'var(--g-color-base-generic)'}}>
-                                    {example}
-                                </div>
-                            ) : (
-                                example
-                            )}
-                        </section>
-                    );
-                })}
+                    </section>
+                ))}
             </div>
         );
     };
