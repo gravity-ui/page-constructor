@@ -10,7 +10,7 @@ import type {CardBannerProps} from '../types';
 
 import data from './data.json';
 
-const contentSizes = ['xl', 'l', 'm', 's'] as const;
+const contentSizes = ['l', 'm', 's'] as const;
 const lightBackgroundColor = '#e7ebf4';
 const darkBackgroundColor = '#262626';
 const primaryAction = {...data.primaryAction, theme: 'action'} as const;

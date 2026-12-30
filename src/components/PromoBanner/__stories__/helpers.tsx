@@ -12,26 +12,10 @@ import {
     prepareExample,
     prepareVariants,
 } from './exampleData';
-import type {ComparisonProps} from './examples';
 
 import data from './data.json';
 
-const contentSizes: PromoBannerContentSize[] = ['xl', 'l', 'm', 's'];
-const spacingVariants = [
-    {label: 'Default', style: {}},
-    {
-        label: 'Custom spacing',
-        style: {
-            '--pc-promo-banner-padding': '24px 32px 64px',
-        },
-    },
-    {
-        label: 'Without spacing',
-        style: {
-            '--pc-promo-banner-padding': '0px',
-        },
-    },
-];
+export const contentSizes: PromoBannerContentSize[] = ['l', 'm', 's'];
 const imageVariants = [
     {label: 'With padding', hasPadding: true, hasRadius: true},
     {label: 'Without padding', hasPadding: false, hasRadius: true},
@@ -52,16 +36,15 @@ const buttonVariants: {label: string; buttons: StoryButtons}[] = [
 ];
 export function createPromoBannerStories<Props extends PromoBannerMProps & React.Attributes>(
     BannerExample: React.ComponentType<Props>,
-    Comparison: React.ComponentType<ComparisonProps<Props>>,
+    Comparison: React.ComponentType<ComparisonArgs<Props>>,
     storyData: Props,
     getWithoutImageProps?: (args: Props) => Props,
 ) {
     function createComparisonStory(
         variants: ComparisonArgs<Props>['variants'],
-        showSpacing = false,
     ): StoryFn<ComparisonArgs<Props>> {
         const Story: StoryFn<ComparisonArgs<Props>> = ({variants: examples}) => (
-            <Comparison variants={prepareVariants(examples)} showSpacing={showSpacing} />
+            <Comparison variants={prepareVariants(examples)} />
         );
         Story.args = {variants};
         Story.argTypes = {variants: {control: 'object'}};
@@ -115,12 +98,5 @@ export function createPromoBannerStories<Props extends PromoBannerMProps & React
                 props: {...storyData, theme: 'dark', background: 'base', buttons: contrastButtons},
             },
         ]),
-        Spacing: createComparisonStory(
-            spacingVariants.map(({label, style}) => ({
-                label,
-                props: {...storyData, style: {...storyData.style, ...style}},
-            })),
-            true,
-        ),
     };
 }
